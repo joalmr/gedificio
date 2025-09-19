@@ -1,0 +1,181 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Nueva Área Común">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Nueva Área Común</h1>
+            <p class="mt-2 text-gray-600">Configura una nueva área común para el edificio</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/areas-comunes" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Áreas
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <form class="p-6 space-y-6">
+          <!-- Información Básica -->
+          <div>
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Información Básica</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Nombre del Área *</label>
+                <input type="text" required placeholder="Ej: Piscina, Salón Social, Gimnasio" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Tipo de Reserva *</label>
+                <select required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  <option value="">Seleccionar tipo</option>
+                  <option value="dia_completo">Día Completo</option>
+                  <option value="por_horas">Por Horas</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-4">
+              <label class="block text-sm font-medium text-gray-700">Descripción</label>
+              <textarea rows="3" placeholder="Describe las características y servicios del área..." class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+            </div>
+          </div>
+
+          <!-- Configuración de Horarios -->
+          <div>
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Horarios de Funcionamiento</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Hora de Apertura *</label>
+                <input type="time" required value="06:00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Hora de Cierre *</label>
+                <input type="time" required value="22:00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuración de Capacidad y Costos -->
+          <div>
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Capacidad y Costos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Capacidad Máxima *</label>
+                <input type="number" required min="1" placeholder="Número de personas" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Costo por Día/Hora</label>
+                <input type="number" min="0" step="1000" placeholder="0 para gratuito" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Moneda</label>
+                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  <option value="COP">COP (Pesos Colombianos)</option>
+                  <option value="USD">USD (Dólares)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reglas de Anticipación -->
+          <div>
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Reglas de Anticipación</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Anticipación Mínima (horas) *</label>
+                <input type="number" required min="1" value="24" placeholder="24" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                <p class="mt-1 text-sm text-gray-500">Tiempo mínimo antes de la reserva</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Anticipación Máxima (días)</label>
+                <input type="number" min="1" value="30" placeholder="30" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                <p class="mt-1 text-sm text-gray-500">Tiempo máximo para reservar con anticipación</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duración de Reservas (solo para áreas por horas) -->
+          <div id="duracion-reservas" style="display: none;">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Duración de Reservas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Duración Mínima (horas)</label>
+                <input type="number" min="1" value="1" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Duración Máxima (horas)</label>
+                <input type="number" min="1" value="8" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuraciones Adicionales -->
+          <div>
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Configuraciones Adicionales</h2>
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <input type="checkbox" id="permite-juegos" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                <label for="permite-juegos" class="ml-2 block text-sm text-gray-700">
+                  Permitir configuración de juegos específicos (ej: billar, ping pong)
+                </label>
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="activo" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                <label for="activo" class="ml-2 block text-sm text-gray-700">
+                  Área activa (disponible para reservas)
+                </label>
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="requiere-aprobacion" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                <label for="requiere-aprobacion" class="ml-2 block text-sm text-gray-700">
+                  Requiere aprobación del administrador para reservas
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
+            <a href="/areas-comunes" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Cancelar
+            </a>
+            <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Crear Área Común
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Mostrar/ocultar sección de duración según el tipo de reserva
+    document.addEventListener('DOMContentLoaded', function() {
+      const tipoReserva = document.querySelector('select[required]') as HTMLSelectElement;
+      const duracionSection = document.getElementById('duracion-reservas');
+      
+      function toggleDuracionSection() {
+        if (tipoReserva && duracionSection) {
+          if (tipoReserva.value === 'por_horas') {
+            duracionSection.style.display = 'block';
+          } else {
+            duracionSection.style.display = 'none';
+          }
+        }
+      }
+      
+      if (tipoReserva) {
+        tipoReserva.addEventListener('change', toggleDuracionSection);
+        toggleDuracionSection(); // Ejecutar al cargar
+      }
+    });
+  </script>
+</Layout>

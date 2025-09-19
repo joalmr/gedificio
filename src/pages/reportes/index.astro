@@ -1,0 +1,249 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para estadísticas generales
+const estadisticasGenerales = {
+  totalReservasEsteMes: 156,
+  totalUsuariosActivos: 89,
+  areasMasUsadas: [
+    { nombre: 'Piscina', reservas: 45 },
+    { nombre: 'Salón Social', reservas: 32 },
+    { nombre: 'Gimnasio', reservas: 28 }
+  ],
+  ingresosTotales: 2450000
+};
+---
+
+<Layout title="Reportes y Consultas">
+  <div class="min-h-screen bg-base-200">
+    <!-- Header -->
+    <div class="hero bg-base-100 shadow-sm mb-8">
+      <div class="hero-content text-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between w-full">
+          <div class="text-left">
+            <h1 class="text-3xl font-bold flex items-center gap-3">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+              Reportes y Consultas
+            </h1>
+            <p class="mt-2 text-base-content/70">Analiza el uso de áreas comunes y genera reportes detallados</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/" class="btn btn-outline btn-sm">
+              Volver al Inicio
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Estadísticas Generales -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="stats shadow border border-base-300">
+          <div class="stat">
+            <div class="stat-figure text-primary">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+            </div>
+            <div class="stat-title">Reservas Este Mes</div>
+            <div class="stat-value text-primary">{estadisticasGenerales.totalReservasEsteMes}</div>
+          </div>
+        </div>
+
+        <div class="stats shadow border border-base-300">
+          <div class="stat">
+            <div class="stat-figure text-success">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m22 21-3-3m0 0a5.5 5.5 0 1 0-7.8-7.8 5.5 5.5 0 0 0 7.8 7.8Z"></path>
+              </svg>
+            </div>
+            <div class="stat-title">Usuarios Activos</div>
+            <div class="stat-value text-success">{estadisticasGenerales.totalUsuariosActivos}</div>
+          </div>
+        </div>
+
+        <div class="stats shadow border border-base-300">
+          <div class="stat">
+            <div class="stat-figure text-warning">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v20m8-9H4"></path>
+              </svg>
+            </div>
+            <div class="stat-title">Ingresos Totales</div>
+            <div class="stat-value text-warning">${estadisticasGenerales.ingresosTotales.toLocaleString()}</div>
+          </div>
+        </div>
+
+        <div class="stats shadow border border-base-300">
+          <div class="stat">
+            <div class="stat-figure text-secondary">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v5h5"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v5l4 2"></path>
+              </svg>
+            </div>
+            <div class="stat-title">Área Más Usada</div>
+            <div class="stat-value text-secondary">{estadisticasGenerales.areasMasUsadas[0].nombre}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipos de Reportes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <!-- Reportes de Uso por Área -->
+        <div class="card bg-base-100 shadow border border-base-300">
+          <div class="card-body">
+            <div class="flex items-center mb-4">
+              <div class="avatar placeholder mr-4">
+                <div class="bg-primary text-primary-content rounded-lg w-12 h-12">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-5 5-4-4-3 3"></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="card-title">Reportes de Uso por Área</h3>
+                <p class="text-base-content/70">Estadísticas de utilización de áreas comunes</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <p class="text-base-content/70">
+                Genera reportes detallados sobre el uso de cada área común, incluyendo:
+              </p>
+              <ul class="list-disc list-inside text-base-content/70 space-y-1">
+                <li>Estadísticas de ocupación por período</li>
+                <li>Horas totales de uso</li>
+                <li>Períodos de mayor y menor demanda</li>
+                <li>Filtros por área, fecha y tipo de usuario</li>
+              </ul>
+              <div class="card-actions justify-end pt-4">
+                <a href="/reportes/uso-areas" class="btn btn-primary">
+                  Ver Reportes de Uso
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reportes de Usuarios Activos -->
+        <div class="card bg-base-100 shadow border border-base-300">
+          <div class="card-body">
+            <div class="flex items-center mb-4">
+              <div class="avatar placeholder mr-4">
+                <div class="bg-success text-success-content rounded-lg w-12 h-12">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m22 21-3-3m0 0a5.5 5.5 0 1 0-7.8-7.8 5.5 5.5 0 0 0 7.8 7.8Z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="card-title">Usuarios Activos</h3>
+                <p class="text-base-content/70">Ranking y estadísticas de usuarios</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <p class="text-base-content/70">
+                Consulta estadísticas detalladas de usuarios más activos:
+              </p>
+              <ul class="list-disc list-inside text-base-content/70 space-y-1">
+                <li>Ranking por cantidad de reservas</li>
+                <li>Estadísticas por unidad habitacional</li>
+                <li>Filtros por período y tipo de usuario</li>
+                <li>Identificación de usuarios inactivos</li>
+              </ul>
+              <div class="card-actions justify-end pt-4">
+                <a href="/reportes/usuarios-activos" class="btn btn-success">
+                  Ver Usuarios Activos
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reportes Financieros -->
+        <div class="card bg-base-100 shadow border border-base-300">
+          <div class="card-body">
+            <div class="flex items-center mb-4">
+              <div class="avatar placeholder mr-4">
+                <div class="bg-warning text-warning-content rounded-lg w-12 h-12">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v20m8-9H4"></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="card-title">Reportes Financieros</h3>
+                <p class="text-base-content/70">Ingresos y análisis financiero</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <p class="text-base-content/70">
+                Genera reportes financieros detallados del sistema:
+              </p>
+              <ul class="list-disc list-inside text-base-content/70 space-y-1">
+                <li>Ingresos totales por período</li>
+                <li>Desglose por área común</li>
+                <li>Comparativas entre períodos</li>
+                <li>Proyecciones basadas en tendencias</li>
+              </ul>
+              <div class="card-actions justify-end pt-4">
+                <a href="/reportes/financieros" class="btn btn-warning">
+                  Ver Reportes Financieros
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historial de Reservas -->
+        <div class="card bg-base-100 shadow border border-base-300">
+          <div class="card-body">
+            <div class="flex items-center mb-4">
+              <div class="avatar placeholder mr-4">
+                <div class="bg-secondary text-secondary-content rounded-lg w-12 h-12">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v5h5"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v5l4 2"></path>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="card-title">Historial de Reservas</h3>
+                <p class="text-base-content/70">Consulta completa de reservas</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <p class="text-base-content/70">
+                Accede al historial completo de reservas del sistema:
+              </p>
+              <ul class="list-disc list-inside text-base-content/70 space-y-1">
+                <li>Reservas activas, completadas y canceladas</li>
+                <li>Filtros por fecha, área y estado</li>
+                <li>Detalles completos de cada reserva</li>
+                <li>Descarga de comprobantes</li>
+              </ul>
+              <div class="card-actions justify-end pt-4">
+                <a href="/reportes/historial-reservas" class="btn btn-secondary">
+                  Ver Historial
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

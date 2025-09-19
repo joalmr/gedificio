@@ -1,0 +1,43 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Nueva Reserva - Sistema de Reservas">
+	<div class="min-h-screen bg-gray-50">
+		<!-- Header -->
+		<header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+				<div class="flex items-center justify-between">
+					<div>
+						<h1 class="text-3xl font-bold text-gray-900">
+							Nueva Reserva
+						</h1>
+						<p class="mt-2 text-gray-600">
+							Complete el formulario para crear una nueva reserva
+						</p>
+					</div>
+					<nav class="flex space-x-4">
+						<a
+							href="/reservas"
+							class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors"
+						>
+							Volver a Reservas
+						</a>
+					</nav>
+				</div>
+			</div>
+		</header>
+
+		<!-- Contenido Principal -->
+		<main>
+			<!-- <NewReservation client:only="solid-js" /> -->
+		</main>
+	</div>
+</Layout>
+
+<!-- <style>
+  main {
+    width: 100%;
+    min-height: 100vh;
+  }
+</style> -->

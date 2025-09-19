@@ -1,0 +1,486 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+// Datos de ejemplo del área (en implementación real se obtendría por ID)
+const area = {
+  id: 1,
+  nombre: 'Piscina',
+  descripcion: 'Área de piscina y zona húmeda',
+  tipoReserva: 'horas',
+  capacidadMaxima: 20,
+  horarioInicio: '06:00',
+  horarioFin: '22:00',
+  activa: true
+};
+
+// Usuarios con permisos para esta área
+const usuariosConPermisos = [
+  {
+    id: 1,
+    nombre: 'Juan Carlos Pérez',
+    email: 'juan.perez@email.com',
+    tipoUsuario: 'propietario',
+    unidad: 'Apto 101',
+    permiso: {
+      puedeReservar: true,
+      horasPorDia: 4,
+      reservasPorMes: 8,
+      fechaInicio: '2024-01-01',
+      fechaVencimiento: '2024-12-31',
+      activo: true,
+      heredado: false,
+      usadoEsteMes: 3,
+      horasUsadasHoy: 0
+    }
+  },
+  {
+    id: 2,
+    nombre: 'María González',
+    email: 'maria.gonzalez@email.com',
+    tipoUsuario: 'residente',
+    unidad: 'Apto 101',
+    propietario: 'Juan Carlos Pérez',
+    permiso: {
+      puedeReservar: true,
+      horasPorDia: 2,
+      reservasPorMes: 4,
+      fechaInicio: '2024-01-01',
+      fechaVencimiento: '2024-12-31',
+      activo: true,
+      heredado: true,
+      usadoEsteMes: 1,
+      horasUsadasHoy: 0
+    }
+  },
+  {
+    id: 3,
+    nombre: 'Ana Martínez',
+    email: 'ana.martinez@email.com',
+    tipoUsuario: 'propietario',
+    unidad: 'Apto 202',
+    permiso: {
+      puedeReservar: false,
+      horasPorDia: 0,
+      reservasPorMes: 0,
+      fechaInicio: null,
+      fechaVencimiento: null,
+      activo: false,
+      heredado: false,
+      usadoEsteMes: 0,
+      horasUsadasHoy: 0
+    }
+  },
+  {
+    id: 4,
+    nombre: 'Carlos Rodríguez',
+    email: 'carlos.rodriguez@email.com',
+    tipoUsuario: 'propietario',
+    unidad: 'Apto 301',
+    permiso: {
+      puedeReservar: true,
+      horasPorDia: 3,
+      reservasPorMes: 6,
+      fechaInicio: '2024-01-01',
+      fechaVencimiento: '2024-06-30',
+      activo: false, // Vencido
+      heredado: false,
+      usadoEsteMes: 0,
+      horasUsadasHoy: 0
+    }
+  }
+];
+
+// Usuarios sin permisos para esta área
+const usuariosSinPermisos = [
+  {
+    id: 5,
+    nombre: 'Laura Fernández',
+    email: 'laura.fernandez@email.com',
+    tipoUsuario: 'propietario',
+    unidad: 'Apto 401'
+  },
+  {
+    id: 6,
+    nombre: 'Pedro Sánchez',
+    email: 'pedro.sanchez@email.com',
+    tipoUsuario: 'residente',
+    unidad: 'Apto 401',
+    propietario: 'Laura Fernández'
+  }
+];
+---
+
+<Layout title={`Permisos - ${area.nombre}`}>
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Permisos - {area.nombre}</h1>
+            <p class="mt-2 text-gray-600">Gestiona los usuarios con acceso a esta área común</p>
+          </div>
+          <nav class="flex space-x-4">
+            <button id="otorgar-permisos-btn" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Otorgar Permisos
+            </button>
+            <a href="/permisos" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Permisos
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Información del Área -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6 mb-6">
+        <h2 class="text-lg font-medium text-gray-900 mb-4">Información del Área</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <span class="text-sm font-medium text-gray-500">Descripción:</span>
+            <p class="text-gray-900">{area.descripcion}</p>
+          </div>
+          <div>
+            <span class="text-sm font-medium text-gray-500">Tipo de Reserva:</span>
+            <p class="text-gray-900">{area.tipoReserva === 'horas' ? 'Por Horas' : 'Día Completo'}</p>
+          </div>
+          <div>
+            <span class="text-sm font-medium text-gray-500">Capacidad:</span>
+            <p class="text-gray-900">{area.capacidadMaxima} personas</p>
+          </div>
+          <div>
+            <span class="text-sm font-medium text-gray-500">Horario:</span>
+            <p class="text-gray-900">{area.horarioInicio} - {area.horarioFin}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estadísticas Rápidas -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Con Permisos Activos</p>
+              <p class="text-2xl font-semibold text-gray-900">{usuariosConPermisos.filter(u => u.permiso.activo).length}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Permisos Heredados</p>
+              <p class="text-2xl font-semibold text-gray-900">{usuariosConPermisos.filter(u => u.permiso.heredado).length}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Sin Permisos</p>
+              <p class="text-2xl font-semibold text-gray-900">{usuariosSinPermisos.length}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Total Usuarios</p>
+              <p class="text-2xl font-semibold text-gray-900">{usuariosConPermisos.length + usuariosSinPermisos.length}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6 mb-6">
+        <h2 class="text-lg font-medium text-gray-900 mb-4">Filtros</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Estado de Permisos</label>
+            <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Todos</option>
+              <option value="activo">Activos</option>
+              <option value="inactivo">Inactivos</option>
+              <option value="vencido">Vencidos</option>
+              <option value="heredado">Heredados</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Tipo de Usuario</label>
+            <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Todos</option>
+              <option value="propietario">Propietarios</option>
+              <option value="residente">Residentes</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Buscar Usuario</label>
+            <input type="text" placeholder="Nombre o unidad" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Usuarios con Permisos -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-6">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">Usuarios con Permisos</h2>
+        </div>
+        <div class="divide-y divide-gray-200">
+          {usuariosConPermisos.map((usuario) => (
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="flex-1">
+                  <div class="flex items-center space-x-3 mb-2">
+                    <h3 class="text-lg font-medium text-gray-900">{usuario.nombre}</h3>
+                    <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      usuario.tipoUsuario === 'propietario' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'
+                    }`}>
+                      {usuario.tipoUsuario === 'propietario' ? 'Propietario' : 'Residente'}
+                    </span>
+                    <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      usuario.permiso.activo ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                    }`}>
+                      {usuario.permiso.activo ? 'Activo' : 'Inactivo'}
+                    </span>
+                    {usuario.permiso.heredado && (
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                        Heredado
+                      </span>
+                    )}
+                  </div>
+                  <div class="text-sm text-gray-600 mb-3">
+                    <p><span class="font-medium">Email:</span> {usuario.email}</p>
+                    <p><span class="font-medium">Unidad:</span> {usuario.unidad}</p>
+                    {usuario.propietario && (
+                      <p><span class="font-medium">Propietario:</span> {usuario.propietario}</p>
+                    )}
+                  </div>
+                  
+                  {usuario.permiso.puedeReservar ? (
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                      <div>
+                        <span class="font-medium text-gray-500">Horas/día:</span>
+                        <p class="text-gray-900">{usuario.permiso.horasPorDia}h</p>
+                      </div>
+                      <div>
+                        <span class="font-medium text-gray-500">Reservas/mes:</span>
+                        <p class="text-gray-900">{usuario.permiso.reservasPorMes}</p>
+                      </div>
+                      <div>
+                        <span class="font-medium text-gray-500">Usado este mes:</span>
+                        <p class={`font-medium ${
+                          usuario.permiso.usadoEsteMes >= usuario.permiso.reservasPorMes ? 'text-red-600' : 'text-green-600'
+                        }`}>
+                          {usuario.permiso.usadoEsteMes}/{usuario.permiso.reservasPorMes}
+                        </p>
+                      </div>
+                      <div>
+                        <span class="font-medium text-gray-500">Vencimiento:</span>
+                        <p class="text-gray-900">{usuario.permiso.fechaVencimiento || 'Sin límite'}</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p class="text-sm text-red-600 font-medium">Sin permisos de reserva</p>
+                  )}
+                </div>
+                
+                <div class="flex flex-col space-y-2 ml-4">
+                  <a href={`/permisos/asignar/${usuario.id}`} class="bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-center">
+                    Editar
+                  </a>
+                  {usuario.permiso.activo ? (
+                    <button class="py-2 px-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 revocar-btn" data-usuario-id={usuario.id}>
+                      Revocar
+                    </button>
+                  ) : (
+                    <button class="py-2 px-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-green-700 bg-green-100 hover:bg-green-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 activar-btn" data-usuario-id={usuario.id}>
+                      Activar
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Usuarios sin Permisos -->
+      {usuariosSinPermisos.length > 0 && (
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">Usuarios sin Permisos</h2>
+          </div>
+          <div class="divide-y divide-gray-200">
+            {usuariosSinPermisos.map((usuario) => (
+              <div class="p-6">
+                <div class="flex items-center justify-between">
+                  <div class="flex-1">
+                    <div class="flex items-center space-x-3 mb-2">
+                      <h3 class="text-lg font-medium text-gray-900">{usuario.nombre}</h3>
+                      <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        usuario.tipoUsuario === 'propietario' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'
+                      }`}>
+                        {usuario.tipoUsuario === 'propietario' ? 'Propietario' : 'Residente'}
+                      </span>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                        Sin Permisos
+                      </span>
+                    </div>
+                    <div class="text-sm text-gray-600">
+                      <p><span class="font-medium">Email:</span> {usuario.email}</p>
+                      <p><span class="font-medium">Unidad:</span> {usuario.unidad}</p>
+                      {usuario.propietario && (
+                        <p><span class="font-medium">Propietario:</span> {usuario.propietario}</p>
+                      )}
+                    </div>
+                  </div>
+                  
+                  <div class="ml-4">
+                    <a href={`/permisos/asignar/${usuario.id}`} class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                      Otorgar Permisos
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </main>
+  </div>
+
+  <!-- Modal para Otorgar Permisos Masivos -->
+  <div id="modal-otorgar-masivo" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-md shadow-lg rounded-md bg-white">
+      <div class="mt-3">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Otorgar Permisos Masivos</h3>
+        <div class="space-y-3">
+          {usuariosSinPermisos.map((usuario) => (
+            <label class="flex items-center">
+              <input type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded usuario-checkbox" data-usuario-id={usuario.id} />
+              <span class="ml-2 text-sm text-gray-700">{usuario.nombre} - {usuario.unidad}</span>
+            </label>
+          ))}
+        </div>
+        <div class="flex justify-end space-x-3 pt-4 mt-4 border-t border-gray-200">
+          <button id="cancelar-masivo" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Cancelar
+          </button>
+          <button id="confirmar-masivo" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Otorgar Permisos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('modal-otorgar-masivo');
+      const otorgarPermisosBtn = document.getElementById('otorgar-permisos-btn');
+      const cancelarMasivoBtn = document.getElementById('cancelar-masivo');
+      const confirmarMasivoBtn = document.getElementById('confirmar-masivo');
+      const revocarBtns = document.querySelectorAll('.revocar-btn');
+      const activarBtns = document.querySelectorAll('.activar-btn');
+      
+      // Abrir modal para otorgar permisos masivos
+      if (otorgarPermisosBtn) {
+        otorgarPermisosBtn.addEventListener('click', function() {
+          if (modal) modal.classList.remove('hidden');
+        });
+      }
+      
+      // Cerrar modal
+      if (cancelarMasivoBtn) {
+        cancelarMasivoBtn.addEventListener('click', function() {
+          if (modal) modal.classList.add('hidden');
+        });
+      }
+      
+      // Confirmar otorgamiento masivo
+      if (confirmarMasivoBtn) {
+        confirmarMasivoBtn.addEventListener('click', function() {
+          const checkboxes = document.querySelectorAll('.usuario-checkbox:checked');
+          const usuariosSeleccionados = Array.from(checkboxes).map(cb => (cb as HTMLInputElement).dataset.usuarioId);
+          
+          if (usuariosSeleccionados.length === 0) {
+            alert('Selecciona al menos un usuario.');
+            return;
+          }
+          
+          console.log('Otorgando permisos a usuarios:', usuariosSeleccionados);
+          // Aquí se enviaría la petición al servidor
+          
+          if (modal) modal.classList.add('hidden');
+          alert(`Permisos otorgados a ${usuariosSeleccionados.length} usuario(s)`);
+        });
+      }
+      
+      // Revocar permisos
+      revocarBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const usuarioId = (btn as HTMLElement).dataset.usuarioId;
+          if (confirm('¿Estás seguro de que deseas revocar los permisos de este usuario?')) {
+            console.log('Revocando permisos para usuario', usuarioId);
+            // Aquí se enviaría la petición al servidor
+            alert('Permisos revocados correctamente');
+          }
+        });
+      });
+      
+      // Activar permisos
+      activarBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const usuarioId = (btn as HTMLElement).dataset.usuarioId;
+          if (confirm('¿Deseas activar los permisos de este usuario?')) {
+            console.log('Activando permisos para usuario', usuarioId);
+            // Aquí se enviaría la petición al servidor
+            alert('Permisos activados correctamente');
+          }
+        });
+      });
+      
+      // Cerrar modal al hacer clic fuera
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+          }
+        });
+      }
+    });
+  </script>
+</Layout>

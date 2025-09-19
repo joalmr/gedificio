@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "area_comun_id": 1,
+        "nombre": "Billar",
+        "duracion_minutos": 60,
+        "descripcion": "Juego de billar."
+    },
+    {
+        "id": 2,
+        "area_comun_id": 1,
+        "nombre": "Poker",
+        "duracion_minutos": 60,
+        "descripcion": "Juego de poker."
+    },
+    {
+        "id": 3,
+        "area_comun_id": 1,
+        "nombre": "Fulbito de Mano",
+        "duracion_minutos": 60,
+        "descripcion": "Juego de fulbito de mano."
+    }
+]

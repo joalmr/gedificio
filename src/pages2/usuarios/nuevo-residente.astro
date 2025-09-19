@@ -1,0 +1,792 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// Cargar datos de usuarios para obtener propietarios
+const usuariosData = await import("../../collections/usuarios.json");
+const usuarios = usuariosData.default;
+
+// Filtrar solo propietarios activos
+const propietarios = usuarios.filter(
+  (u) => u.tipo_usuario === "propietario" && u.activo,
+);
+---
+
+<Layout title="Nuevo Residente">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <div class="bg-white shadow-sm border-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="py-6">
+          <h1 class="text-3xl font-bold text-gray-900">
+            Registrar Nuevo Residente
+          </h1>
+          <p class="mt-1 text-sm text-gray-500">
+            Complete la información del residente/inquilino. Debe estar asociado
+            a un propietario existente.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Navegación -->
+      <div class="mb-8">
+        <nav class="flex" aria-label="Breadcrumb">
+          <ol class="flex items-center space-x-4">
+            <li>
+              <div>
+                <a href="/usuarios" class="text-gray-400 hover:text-gray-500">
+                  <svg
+                    class="flex-shrink-0 h-5 w-5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"
+                    ></path>
+                  </svg>
+                  <span class="sr-only">Usuarios</span>
+                </a>
+              </div>
+            </li>
+            <li>
+              <div class="flex items-center">
+                <svg
+                  class="flex-shrink-0 h-5 w-5 text-gray-300"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                <a
+                  href="/usuarios"
+                  class="ml-4 text-sm font-medium text-gray-500 hover:text-gray-700"
+                  >Gestión de Usuarios</a
+                >
+              </div>
+            </li>
+            <li>
+              <div class="flex items-center">
+                <svg
+                  class="flex-shrink-0 h-5 w-5 text-gray-300"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                <span class="ml-4 text-sm font-medium text-gray-500"
+                  >Nuevo Residente</span
+                >
+              </div>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Formulario de registro -->
+      <div class="bg-white shadow-sm rounded-lg">
+        <form id="form-residente" class="space-y-6 p-6">
+          <!-- Asociación con Propietario -->
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 mb-4">
+              Asociación con Propietario
+            </h3>
+            <div class="bg-blue-50 border border-blue-200 rounded-md p-4 mb-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg
+                    class="h-5 w-5 text-blue-400"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                      clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm text-blue-700">
+                    El residente heredará automáticamente los permisos base del
+                    propietario seleccionado y estará asociado a la misma
+                    unidad.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="propietario_id"
+                class="block text-sm font-medium text-gray-700"
+                >Propietario *</label
+              >
+              <select
+                name="propietario_id"
+                id="propietario_id"
+                required
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              >
+                <option value="">Seleccione un propietario</option>
+                {
+                  propietarios.map((propietario) => (
+                    <option
+                      value={propietario.id}
+                      data-unidad={propietario.numero_unidad}
+                      data-edificio={propietario.edificio_id}
+                    >
+                      {propietario.nombres} {propietario.apellidos} - Unidad{" "}
+                      {propietario.numero_unidad}
+                    </option>
+                  ))
+                }
+              </select>
+              <p
+                class="mt-1 text-sm text-red-600 hidden"
+                id="error-propietario_id"
+              >
+              </p>
+            </div>
+
+            <!-- Información del propietario seleccionado -->
+            <div
+              id="info-propietario"
+              class="mt-4 p-4 bg-gray-50 rounded-md hidden"
+            >
+              <h4 class="text-sm font-medium text-gray-900 mb-2">
+                Información del Propietario
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <span class="text-gray-500">Unidad:</span>
+                  <span id="propietario-unidad" class="ml-2 font-medium"></span>
+                </div>
+                <div>
+                  <span class="text-gray-500">Email:</span>
+                  <span id="propietario-email" class="ml-2 font-medium"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información Personal -->
+          <div class="border-t border-gray-200 pt-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">
+              Información Personal
+            </h3>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  for="nombres"
+                  class="block text-sm font-medium text-gray-700"
+                  >Nombres *</label
+                >
+                <input
+                  type="text"
+                  name="nombres"
+                  id="nombres"
+                  required
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  placeholder="Ingrese los nombres"
+                />
+                <p class="mt-1 text-sm text-red-600 hidden" id="error-nombres">
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="apellidos"
+                  class="block text-sm font-medium text-gray-700"
+                  >Apellidos *</label
+                >
+                <input
+                  type="text"
+                  name="apellidos"
+                  id="apellidos"
+                  required
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  placeholder="Ingrese los apellidos"
+                />
+                <p
+                  class="mt-1 text-sm text-red-600 hidden"
+                  id="error-apellidos"
+                >
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="tipo_documento"
+                  class="block text-sm font-medium text-gray-700"
+                  >Tipo de Documento *</label
+                >
+                <select
+                  name="tipo_documento"
+                  id="tipo_documento"
+                  required
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                >
+                  <option value="">Seleccione tipo de documento</option>
+                  <option value="cedula">Cédula de Ciudadanía</option>
+                  <option value="cedula_extranjeria"
+                    >Cédula de Extranjería</option
+                  >
+                  <option value="pasaporte">Pasaporte</option>
+                  <option value="tarjeta_identidad">Tarjeta de Identidad</option
+                  >
+                </select>
+                <p
+                  class="mt-1 text-sm text-red-600 hidden"
+                  id="error-tipo_documento"
+                >
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="documento"
+                  class="block text-sm font-medium text-gray-700"
+                  >Número de Documento *</label
+                >
+                <input
+                  type="text"
+                  name="documento"
+                  id="documento"
+                  required
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  placeholder="Ingrese el número de documento"
+                />
+                <p
+                  class="mt-1 text-sm text-red-600 hidden"
+                  id="error-documento"
+                >
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información de Contacto -->
+          <div class="border-t border-gray-200 pt-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">
+              Información de Contacto
+            </h3>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  for="email"
+                  class="block text-sm font-medium text-gray-700">Email *</label
+                >
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  required
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  placeholder="ejemplo@correo.com"
+                />
+                <p class="mt-1 text-sm text-gray-500">
+                  Se enviará la contraseña temporal a este email
+                </p>
+                <p class="mt-1 text-sm text-red-600 hidden" id="error-email">
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="telefono"
+                  class="block text-sm font-medium text-gray-700"
+                  >Teléfono</label
+                >
+                <input
+                  type="tel"
+                  name="telefono"
+                  id="telefono"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  placeholder="+57 300 123 4567"
+                />
+                <p class="mt-1 text-sm text-red-600 hidden" id="error-telefono">
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Relación con el Propietario -->
+          <div class="border-t border-gray-200 pt-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">
+              Relación con el Propietario
+            </h3>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  for="tipo_relacion"
+                  class="block text-sm font-medium text-gray-700"
+                  >Tipo de Relación</label
+                >
+                <select
+                  name="tipo_relacion"
+                  id="tipo_relacion"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                >
+                  <option value="inquilino">Inquilino/Arrendatario</option>
+                  <option value="familiar">Familiar</option>
+                  <option value="empleado">Empleado Doméstico</option>
+                  <option value="huesped">Huésped Temporal</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="fecha_inicio"
+                  class="block text-sm font-medium text-gray-700"
+                  >Fecha de Inicio</label
+                >
+                <input
+                  type="date"
+                  name="fecha_inicio"
+                  id="fecha_inicio"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                />
+                <p class="mt-1 text-sm text-gray-500">
+                  Fecha desde la cual el residente puede acceder
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="fecha_fin"
+                  class="block text-sm font-medium text-gray-700"
+                  >Fecha de Fin (Opcional)</label
+                >
+                <input
+                  type="date"
+                  name="fecha_fin"
+                  id="fecha_fin"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                />
+                <p class="mt-1 text-sm text-gray-500">
+                  Dejar vacío para acceso indefinido
+                </p>
+              </div>
+
+              <div>
+                <label
+                  for="observaciones"
+                  class="block text-sm font-medium text-gray-700"
+                  >Observaciones</label
+                >
+                <textarea
+                  name="observaciones"
+                  id="observaciones"
+                  rows="3"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  placeholder="Información adicional sobre el residente..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuración de Permisos -->
+          <div class="border-t border-gray-200 pt-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">
+              Configuración de Permisos
+            </h3>
+            <div
+              class="bg-yellow-50 border border-yellow-200 rounded-md p-4 mb-4"
+            >
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg
+                    class="h-5 w-5 text-yellow-400"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                      clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm text-yellow-700">
+                    El residente heredará automáticamente los permisos del
+                    propietario. Puede configurar restricciones adicionales si
+                    es necesario.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <input
+                  id="activo"
+                  name="activo"
+                  type="checkbox"
+                  checked
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                />
+                <label for="activo" class="ml-2 block text-sm text-gray-900">
+                  Usuario activo
+                </label>
+              </div>
+
+              <div class="flex items-center">
+                <input
+                  id="enviar_email"
+                  name="enviar_email"
+                  type="checkbox"
+                  checked
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                />
+                <label
+                  for="enviar_email"
+                  class="ml-2 block text-sm text-gray-900"
+                >
+                  Enviar credenciales por email
+                </label>
+              </div>
+
+              <div class="flex items-center">
+                <input
+                  id="permisos_limitados"
+                  name="permisos_limitados"
+                  type="checkbox"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                />
+                <label
+                  for="permisos_limitados"
+                  class="ml-2 block text-sm text-gray-900"
+                >
+                  Aplicar restricciones adicionales a los permisos heredados
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="border-t border-gray-200 pt-6">
+            <div class="flex justify-end space-x-3">
+              <a
+                href="/usuarios"
+                class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+              >
+                Cancelar
+              </a>
+              <button
+                type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+              >
+                <svg
+                  class="-ml-1 mr-2 h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+                  ></path>
+                </svg>
+                Registrar Residente
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal de confirmación -->
+      <div
+        id="modal-confirmacion"
+        class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50"
+      >
+        <div
+          class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white"
+        >
+          <div class="mt-3 text-center">
+            <div
+              class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100"
+            >
+              <svg
+                class="h-6 w-6 text-green-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg leading-6 font-medium text-gray-900 mt-4">
+              Residente Registrado
+            </h3>
+            <div class="mt-2 px-7 py-3">
+              <p class="text-sm text-gray-500">
+                El residente ha sido registrado exitosamente y asociado al
+                propietario seleccionado. Se ha enviado un email con las
+                credenciales de acceso.
+              </p>
+            </div>
+            <div class="items-center px-4 py-3">
+              <button
+                id="btn-continuar"
+                class="px-4 py-2 bg-indigo-dye text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-bice-blue focus:outline-none focus:ring-2 focus:ring-picton-blue"
+              >
+                Continuar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("form-residente") as HTMLFormElement;
+    const modal = document.getElementById("modal-confirmacion") as HTMLElement;
+    const btnContinuar = document.getElementById(
+      "btn-continuar",
+    ) as HTMLButtonElement;
+    const propietarioSelect = document.getElementById(
+      "propietario_id",
+    ) as HTMLSelectElement;
+    const infoPropietario = document.getElementById(
+      "info-propietario",
+    ) as HTMLElement;
+
+    // Datos de propietarios para mostrar información
+    const propietariosData: Record<string, any> = {};
+
+    // Llenar datos de propietarios desde las opciones del select
+    Array.from(propietarioSelect.options).forEach((option) => {
+      if (option.value) {
+        propietariosData[option.value] = {
+          unidad: option.dataset.unidad || "",
+          email: option.textContent?.split(" - ")[0] || "",
+          nombres: option.textContent?.split(" - ")[0] || "",
+          apellidos: "",
+        };
+      }
+    });
+
+    // Interfaz para configuración de campos
+    interface CampoConfig {
+      required?: boolean;
+      minLength?: number;
+      pattern?: RegExp;
+    }
+
+    // Validaciones en tiempo real
+    const campos: Record<string, CampoConfig> = {
+      propietario_id: { required: true },
+      nombres: { required: true, minLength: 2 },
+      apellidos: { required: true, minLength: 2 },
+      tipo_documento: { required: true },
+      documento: { required: true, minLength: 6 },
+      email: { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
+      telefono: { pattern: /^\+?[\d\s\-\(\)]+$/ },
+    };
+
+    // Manejar cambio de propietario
+    propietarioSelect.addEventListener(
+      "change",
+      function (this: HTMLSelectElement) {
+        const propietarioId = this.value;
+
+        if (propietarioId && propietariosData[propietarioId]) {
+          const selectedOption = this.options[this.selectedIndex];
+          const unidad = selectedOption.dataset.unidad || "";
+          const texto = selectedOption.textContent || "";
+
+          document.getElementById("propietario-unidad")!.textContent = unidad;
+          document.getElementById("propietario-email")!.textContent =
+            texto.split(" - ")[0];
+          infoPropietario.classList.remove("hidden");
+        } else {
+          infoPropietario.classList.add("hidden");
+        }
+      },
+    );
+
+    // Función para validar un campo
+    function validarCampo(nombre: string, valor: string) {
+      const config = campos[nombre];
+      const errorElement = document.getElementById(
+        `error-${nombre}`,
+      ) as HTMLElement;
+      const inputElement = document.getElementById(nombre) as
+        | HTMLInputElement
+        | HTMLSelectElement;
+
+      let errores: string[] = [];
+
+      if (config?.required && !valor.trim()) {
+        errores.push("Este campo es obligatorio");
+      }
+
+      if (config?.minLength && valor.length < config.minLength) {
+        errores.push(`Debe tener al menos ${config.minLength} caracteres`);
+      }
+
+      if (config?.pattern && valor && !config.pattern.test(valor)) {
+        if (nombre === "email") {
+          errores.push("Ingrese un email válido");
+        } else if (nombre === "telefono") {
+          errores.push("Ingrese un teléfono válido");
+        }
+      }
+
+      // Validaciones específicas
+      if (nombre === "documento") {
+        if (valor && !/^[a-zA-Z0-9]+$/.test(valor)) {
+          errores.push("Solo se permiten letras y números");
+        }
+      }
+
+      // Mostrar errores
+      if (errores.length > 0) {
+        errorElement.textContent = errores[0];
+        errorElement.classList.remove("hidden");
+        inputElement.classList.add(
+          "border-red-300",
+          "focus:border-red-500",
+          "focus:ring-red-500",
+        );
+        inputElement.classList.remove(
+          "border-gray-300",
+          "focus:border-picton-blue",
+          "focus:ring-picton-blue",
+        );
+        return false;
+      } else {
+        errorElement.classList.add("hidden");
+        inputElement.classList.remove(
+          "border-red-300",
+          "focus:border-red-500",
+          "focus:ring-red-500",
+        );
+        inputElement.classList.add(
+          "border-gray-300",
+          "focus:border-picton-blue",
+          "focus:ring-picton-blue",
+        );
+        return true;
+      }
+    }
+
+    // Agregar validación en tiempo real a todos los campos
+    Object.keys(campos).forEach((nombre) => {
+      const input = document.getElementById(nombre) as
+        | HTMLInputElement
+        | HTMLSelectElement;
+      if (input) {
+        input.addEventListener("blur", () => {
+          validarCampo(nombre, input.value);
+        });
+
+        input.addEventListener("input", () => {
+          // Limpiar errores mientras el usuario escribe
+          const errorElement = document.getElementById(
+            `error-${nombre}`,
+          ) as HTMLElement;
+          if (!errorElement.classList.contains("hidden")) {
+            setTimeout(() => validarCampo(nombre, input.value), 500);
+          }
+        });
+      }
+    });
+
+    // Validación de fechas
+    const fechaInicio = document.getElementById(
+      "fecha_inicio",
+    ) as HTMLInputElement;
+    const fechaFin = document.getElementById("fecha_fin") as HTMLInputElement;
+
+    fechaInicio.addEventListener("change", function () {
+      if (this.value) {
+        fechaFin.min = this.value;
+      }
+    });
+
+    fechaFin.addEventListener("change", function () {
+      if (this.value && fechaInicio.value && this.value < fechaInicio.value) {
+        alert("La fecha de fin no puede ser anterior a la fecha de inicio");
+        this.value = "";
+      }
+    });
+
+    // Manejar envío del formulario
+    form.addEventListener("submit", function (e: Event) {
+      e.preventDefault();
+
+      let formularioValido = true;
+
+      // Validar todos los campos
+      Object.keys(campos).forEach((nombre) => {
+        const input = document.getElementById(nombre) as
+          | HTMLInputElement
+          | HTMLSelectElement;
+        if (input && !validarCampo(nombre, input.value)) {
+          formularioValido = false;
+        }
+      });
+
+      if (formularioValido) {
+        // Simular envío del formulario
+        const submitBtn = form.querySelector(
+          'button[type="submit"]',
+        ) as HTMLButtonElement;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Registrando...
+        `;
+
+        // Simular delay de procesamiento
+        setTimeout(() => {
+          modal.classList.remove("hidden");
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `
+            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+            </svg>
+            Registrar Residente
+          `;
+        }, 2000);
+      }
+    });
+
+    // Manejar botón continuar del modal
+    btnContinuar.addEventListener("click", function () {
+      window.location.href = "/usuarios";
+    });
+
+    // Cerrar modal al hacer clic fuera
+    modal.addEventListener("click", function (e: Event) {
+      if (e.target === modal) {
+        modal.classList.add("hidden");
+      }
+    });
+
+    // Establecer fecha de inicio por defecto (hoy)
+    const hoy = new Date().toISOString().split("T")[0];
+    fechaInicio.value = hoy;
+  });
+</script>

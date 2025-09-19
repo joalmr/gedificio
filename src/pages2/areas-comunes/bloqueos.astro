@@ -1,0 +1,396 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para bloqueos existentes
+const bloqueosExistentes = [
+  {
+    id: 1,
+    area: 'Piscina',
+    areaId: 1,
+    motivo: 'Mantenimiento de filtros',
+    fechaInicio: '2024-02-15',
+    horaInicio: '08:00',
+    fechaFin: '2024-02-15',
+    horaFin: '16:00',
+    tipoBloqueo: 'parcial',
+    activo: true,
+    reservasAfectadas: 2
+  },
+  {
+    id: 2,
+    area: 'Salón Social',
+    areaId: 2,
+    motivo: 'Evento privado de administración',
+    fechaInicio: '2024-02-20',
+    horaInicio: '00:00',
+    fechaFin: '2024-02-20',
+    horaFin: '23:59',
+    tipoBloqueo: 'completo',
+    activo: true,
+    reservasAfectadas: 0
+  },
+  {
+    id: 3,
+    area: 'Gimnasio',
+    areaId: 3,
+    motivo: 'Reparación de equipos',
+    fechaInicio: '2024-02-10',
+    horaInicio: '00:00',
+    fechaFin: '2024-02-12',
+    horaFin: '23:59',
+    tipoBloqueo: 'completo',
+    activo: false,
+    reservasAfectadas: 5
+  }
+];
+
+// Datos de ejemplo para áreas disponibles
+const areasDisponibles = [
+  { id: 1, nombre: 'Piscina' },
+  { id: 2, nombre: 'Salón Social' },
+  { id: 3, nombre: 'Gimnasio' },
+  { id: 4, nombre: 'Cancha de Tenis' }
+];
+---
+
+<Layout title="Gestión de Bloqueos">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Gestión de Bloqueos</h1>
+            <p class="mt-2 text-gray-600">Administra los bloqueos temporales de áreas comunes</p>
+          </div>
+          <nav class="flex space-x-4">
+            <button id="nuevo-bloqueo-btn" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Nuevo Bloqueo
+            </button>
+            <a href="/areas-comunes" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Áreas
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Filtros -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6 mb-6">
+        <h2 class="text-lg font-medium text-gray-900 mb-4">Filtros</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Área</label>
+            <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Todas las áreas</option>
+              {areasDisponibles.map((area) => (
+                <option value={area.id}>{area.nombre}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Estado</label>
+            <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Todos</option>
+              <option value="activo">Activos</option>
+              <option value="inactivo">Finalizados</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Tipo</label>
+            <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Todos</option>
+              <option value="completo">Día Completo</option>
+              <option value="parcial">Parcial (por horas)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Fecha</label>
+            <input type="date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Bloqueos -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">Bloqueos Programados</h2>
+        </div>
+        <div class="divide-y divide-gray-200">
+          {bloqueosExistentes.map((bloqueo) => (
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="flex-1">
+                  <div class="flex items-center space-x-3">
+                    <h3 class="text-lg font-medium text-gray-900">{bloqueo.area}</h3>
+                    <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      bloqueo.activo ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800'
+                    }`}>
+                      {bloqueo.activo ? 'Activo' : 'Finalizado'}
+                    </span>
+                    <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      bloqueo.tipoBloqueo === 'completo' ? 'bg-orange-100 text-orange-800' : 'bg-blue-100 text-blue-800'
+                    }`}>
+                      {bloqueo.tipoBloqueo === 'completo' ? 'Día Completo' : 'Parcial'}
+                    </span>
+                  </div>
+                  <p class="mt-1 text-gray-600">{bloqueo.motivo}</p>
+                  <div class="mt-2 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-500">
+                    <div>
+                      <span class="font-medium">Inicio:</span> {bloqueo.fechaInicio} {bloqueo.horaInicio}
+                    </div>
+                    <div>
+                      <span class="font-medium">Fin:</span> {bloqueo.fechaFin} {bloqueo.horaFin}
+                    </div>
+                    <div>
+                      <span class="font-medium">Reservas afectadas:</span> 
+                      <span class={bloqueo.reservasAfectadas > 0 ? 'text-red-600 font-medium' : 'text-green-600'}>
+                        {bloqueo.reservasAfectadas}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex space-x-2">
+                  <button class="bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 editar-bloqueo-btn" data-bloqueo-id={bloqueo.id}>
+                    Editar
+                  </button>
+                  {bloqueo.activo && (
+                    <button class="py-2 px-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 finalizar-bloqueo-btn" data-bloqueo-id={bloqueo.id}>
+                      Finalizar
+                    </button>
+                  )}
+                  <button class="py-2 px-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 eliminar-bloqueo-btn" data-bloqueo-id={bloqueo.id}>
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal para Nuevo/Editar Bloqueo -->
+  <div id="modal-bloqueo" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-2xl shadow-lg rounded-md bg-white">
+      <div class="mt-3">
+        <h3 class="text-lg font-medium text-gray-900 mb-4" id="modal-title">Nuevo Bloqueo</h3>
+        <form id="form-bloqueo" class="space-y-6">
+          <!-- Información Básica -->
+          <div>
+            <h4 class="text-md font-medium text-gray-900 mb-3">Información Básica</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Área a Bloquear *</label>
+                <select id="area-bloqueo" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  <option value="">Seleccionar área</option>
+                  {areasDisponibles.map((area) => (
+                    <option value={area.id}>{area.nombre}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Tipo de Bloqueo *</label>
+                <select id="tipo-bloqueo" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  <option value="">Seleccionar tipo</option>
+                  <option value="completo">Día Completo</option>
+                  <option value="parcial">Parcial (por horas)</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-4">
+              <label class="block text-sm font-medium text-gray-700">Motivo del Bloqueo *</label>
+              <textarea id="motivo-bloqueo" required rows="3" placeholder="Describe el motivo del bloqueo (mantenimiento, evento especial, etc.)" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+            </div>
+          </div>
+
+          <!-- Fechas y Horarios -->
+          <div>
+            <h4 class="text-md font-medium text-gray-900 mb-3">Fechas y Horarios</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Fecha de Inicio *</label>
+                <input type="date" id="fecha-inicio" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Fecha de Fin *</label>
+                <input type="date" id="fecha-fin" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+            </div>
+            <div id="horarios-parcial" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4" style="display: none;">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Hora de Inicio</label>
+                <input type="time" id="hora-inicio" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Hora de Fin</label>
+                <input type="time" id="hora-fin" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuraciones Adicionales -->
+          <div>
+            <h4 class="text-md font-medium text-gray-900 mb-3">Configuraciones</h4>
+            <div class="space-y-3">
+              <div class="flex items-center">
+                <input type="checkbox" id="notificar-usuarios" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                <label for="notificar-usuarios" class="ml-2 block text-sm text-gray-700">
+                  Notificar a usuarios con reservas afectadas
+                </label>
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="cancelar-reservas" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                <label for="cancelar-reservas" class="ml-2 block text-sm text-gray-700">
+                  Cancelar automáticamente reservas existentes en el período
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información de Reservas Afectadas -->
+          <div id="reservas-afectadas" class="bg-yellow-50 border border-yellow-200 rounded-lg p-4" style="display: none;">
+            <h4 class="text-md font-medium text-yellow-800 mb-2">Reservas Afectadas</h4>
+            <p class="text-sm text-yellow-700 mb-2">Se encontraron <span id="num-reservas-afectadas">0</span> reservas que serán afectadas por este bloqueo:</p>
+            <div id="lista-reservas-afectadas" class="text-sm text-yellow-700">
+              <!-- Lista de reservas afectadas se cargará dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+            <button type="button" id="cancelar-modal" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Cancelar
+            </button>
+            <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Crear Bloqueo
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('modal-bloqueo');
+      const modalTitle = document.getElementById('modal-title');
+      const form = document.getElementById('form-bloqueo') as HTMLFormElement;
+      const nuevoBloqueoBtn = document.getElementById('nuevo-bloqueo-btn');
+      const cancelarModalBtn = document.getElementById('cancelar-modal');
+      const tipoBloqueoSelect = document.getElementById('tipo-bloqueo') as HTMLSelectElement;
+      const horariosParcial = document.getElementById('horarios-parcial');
+      const editarBtns = document.querySelectorAll('.editar-bloqueo-btn');
+      const finalizarBtns = document.querySelectorAll('.finalizar-bloqueo-btn');
+      const eliminarBtns = document.querySelectorAll('.eliminar-bloqueo-btn');
+      
+      let editandoBloqueoId: string | null = null;
+      
+      // Mostrar/ocultar horarios según tipo de bloqueo
+      function toggleHorarios() {
+        if (tipoBloqueoSelect && horariosParcial) {
+          if (tipoBloqueoSelect.value === 'parcial') {
+            horariosParcial.style.display = 'grid';
+          } else {
+            horariosParcial.style.display = 'none';
+          }
+        }
+      }
+      
+      if (tipoBloqueoSelect) {
+        tipoBloqueoSelect.addEventListener('change', toggleHorarios);
+      }
+      
+      // Abrir modal para nuevo bloqueo
+      if (nuevoBloqueoBtn) {
+        nuevoBloqueoBtn.addEventListener('click', function() {
+          editandoBloqueoId = null;
+          if (modalTitle) modalTitle.textContent = 'Nuevo Bloqueo';
+          if (form) form.reset();
+          if (modal) modal.classList.remove('hidden');
+        });
+      }
+      
+      // Abrir modal para editar bloqueo
+      editarBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const bloqueoId = (btn as HTMLElement).dataset.bloqueoId;
+          editandoBloqueoId = bloqueoId || null;
+          if (modalTitle) modalTitle.textContent = 'Editar Bloqueo';
+          
+          // Cargar datos del bloqueo (en implementación real desde base de datos)
+          // Por ahora usamos datos de ejemplo
+          
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+      
+      // Finalizar bloqueo
+      finalizarBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const bloqueoId = (btn as HTMLElement).dataset.bloqueoId;
+          if (confirm('¿Estás seguro de que deseas finalizar este bloqueo?')) {
+            console.log('Finalizando bloqueo', bloqueoId);
+            // Aquí se enviaría la petición al servidor
+            alert('Bloqueo finalizado correctamente');
+          }
+        });
+      });
+      
+      // Eliminar bloqueo
+      eliminarBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const bloqueoId = (btn as HTMLElement).dataset.bloqueoId;
+          if (confirm('¿Estás seguro de que deseas eliminar este bloqueo? Esta acción no se puede deshacer.')) {
+            console.log('Eliminando bloqueo', bloqueoId);
+            // Aquí se enviaría la petición al servidor
+            alert('Bloqueo eliminado correctamente');
+          }
+        });
+      });
+      
+      // Cerrar modal
+      if (cancelarModalBtn) {
+        cancelarModalBtn.addEventListener('click', function() {
+          if (modal) modal.classList.add('hidden');
+        });
+      }
+      
+      // Cerrar modal al hacer clic fuera
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+          }
+        });
+      }
+      
+      // Manejar envío del formulario
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Validar fechas
+          const fechaInicio = (document.getElementById('fecha-inicio') as HTMLInputElement)?.value;
+          const fechaFin = (document.getElementById('fecha-fin') as HTMLInputElement)?.value;
+          
+          if (fechaInicio && fechaFin && new Date(fechaInicio) > new Date(fechaFin)) {
+            alert('La fecha de inicio no puede ser posterior a la fecha de fin');
+            return;
+          }
+          
+          // Aquí se enviarían los datos al servidor
+          console.log('Guardando bloqueo...', editandoBloqueoId ? 'Editando' : 'Creando');
+          
+          if (modal) modal.classList.add('hidden');
+          
+          // Mostrar mensaje de éxito
+          alert(editandoBloqueoId ? 'Bloqueo actualizado correctamente' : 'Bloqueo creado correctamente');
+        });
+      }
+    });
+  </script>
+</Layout>

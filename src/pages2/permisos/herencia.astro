@@ -1,0 +1,676 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Configuraciones de herencia actuales
+const configuracionesHerencia = [
+  {
+    id: 1,
+    areaId: 1,
+    areaNombre: 'Piscina',
+    propietarioConfig: {
+      puedeOtorgar: true,
+      limitesHerencia: {
+        horasPorDia: 2,
+        reservasPorMes: 4,
+        porcentajeMaximo: 50
+      },
+      restriccionesAdicionales: {
+        requiereAprobacion: false,
+        limiteTiempo: 30, // días
+        soloFamiliares: true
+      }
+    },
+    inquilinoConfig: {
+      puedeOtorgar: false,
+      limitesHerencia: {
+        horasPorDia: 0,
+        reservasPorMes: 0,
+        porcentajeMaximo: 0
+      },
+      restriccionesAdicionales: {
+        requiereAprobacion: true,
+        limiteTiempo: 0,
+        soloFamiliares: true
+      }
+    },
+    activa: true,
+    fechaCreacion: '2024-01-15',
+    ultimaModificacion: '2024-01-20'
+  },
+  {
+    id: 2,
+    areaId: 2,
+    areaNombre: 'Salón Social',
+    propietarioConfig: {
+      puedeOtorgar: true,
+      limitesHerencia: {
+        horasPorDia: 4,
+        reservasPorMes: 2,
+        porcentajeMaximo: 75
+      },
+      restriccionesAdicionales: {
+        requiereAprobacion: true,
+        limiteTiempo: 15,
+        soloFamiliares: false
+      }
+    },
+    inquilinoConfig: {
+      puedeOtorgar: true,
+      limitesHerencia: {
+        horasPorDia: 2,
+        reservasPorMes: 1,
+        porcentajeMaximo: 25
+      },
+      restriccionesAdicionales: {
+        requiereAprobacion: true,
+        limiteTiempo: 7,
+        soloFamiliares: true
+      }
+    },
+    activa: true,
+    fechaCreacion: '2024-01-10',
+    ultimaModificacion: '2024-01-18'
+  },
+  {
+    id: 3,
+    areaId: 3,
+    areaNombre: 'Gimnasio',
+    propietarioConfig: {
+      puedeOtorgar: false,
+      limitesHerencia: {
+        horasPorDia: 0,
+        reservasPorMes: 0,
+        porcentajeMaximo: 0
+      },
+      restriccionesAdicionales: {
+        requiereAprobacion: true,
+        limiteTiempo: 0,
+        soloFamiliares: true
+      }
+    },
+    inquilinoConfig: {
+      puedeOtorgar: false,
+      limitesHerencia: {
+        horasPorDia: 0,
+        reservasPorMes: 0,
+        porcentajeMaximo: 0
+      },
+      restriccionesAdicionales: {
+        requiereAprobacion: true,
+        limiteTiempo: 0,
+        soloFamiliares: true
+      }
+    },
+    activa: false,
+    fechaCreacion: '2024-01-05',
+    ultimaModificacion: '2024-01-12'
+  }
+];
+
+// Áreas disponibles para configurar
+const areasDisponibles = [
+  { id: 4, nombre: 'Cancha de Tenis', configurada: false },
+  { id: 5, nombre: 'BBQ Area', configurada: false },
+  { id: 6, nombre: 'Sala de Juegos', configurada: false }
+];
+---
+
+<Layout title="Configuración de Herencia de Permisos">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Configuración de Herencia de Permisos</h1>
+            <p class="mt-2 text-gray-600">Define cómo los propietarios e inquilinos pueden heredar permisos a otros usuarios</p>
+          </div>
+          <nav class="flex space-x-4">
+            <button id="nueva-configuracion-btn" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Nueva Configuración
+            </button>
+            <a href="/permisos" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Permisos
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Información General -->
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+            </svg>
+          </div>
+          <div class="ml-3">
+            <h3 class="text-sm font-medium text-blue-800">Información sobre Herencia de Permisos</h3>
+            <div class="mt-2 text-sm text-blue-700">
+              <p>La herencia de permisos permite que propietarios e inquilinos otorguen acceso a áreas comunes a otros usuarios (familiares, visitantes, etc.) bajo ciertas restricciones y límites configurables.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estadísticas -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Configuraciones Activas</p>
+              <p class="text-2xl font-semibold text-gray-900">{configuracionesHerencia.filter(c => c.activa).length}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Propietarios Pueden Heredar</p>
+              <p class="text-2xl font-semibold text-gray-900">{configuracionesHerencia.filter(c => c.propietarioConfig.puedeOtorgar && c.activa).length}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Inquilinos Pueden Heredar</p>
+              <p class="text-2xl font-semibold text-gray-900">{configuracionesHerencia.filter(c => c.inquilinoConfig.puedeOtorgar && c.activa).length}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Áreas Sin Configurar</p>
+              <p class="text-2xl font-semibold text-gray-900">{areasDisponibles.length}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuraciones Existentes -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-6">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">Configuraciones por Área</h2>
+        </div>
+        <div class="divide-y divide-gray-200">
+          {configuracionesHerencia.map((config) => (
+            <div class="p-6">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <div class="flex items-center space-x-3 mb-2">
+                    <h3 class="text-lg font-medium text-gray-900">{config.areaNombre}</h3>
+                    <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      config.activa ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                    }`}>
+                      {config.activa ? 'Activa' : 'Inactiva'}
+                    </span>
+                  </div>
+                  <p class="text-sm text-gray-600">Última modificación: {config.ultimaModificacion}</p>
+                </div>
+                <div class="flex space-x-2">
+                  <button class="bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 editar-config-btn" data-config-id={config.id}>
+                    Editar
+                  </button>
+                  <button class={`py-2 px-3 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                    config.activa 
+                      ? 'text-red-700 bg-red-100 hover:bg-red-200 focus:ring-red-500' 
+                      : 'text-green-700 bg-green-100 hover:bg-green-200 focus:ring-green-500'
+                  } toggle-config-btn`} data-config-id={config.id} data-activa={config.activa}>
+                    {config.activa ? 'Desactivar' : 'Activar'}
+                  </button>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Configuración Propietarios -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                  <h4 class="text-md font-medium text-gray-900 mb-3 flex items-center">
+                    <svg class="w-4 h-4 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                    </svg>
+                    Propietarios
+                  </h4>
+                  
+                  {config.propietarioConfig.puedeOtorgar ? (
+                    <div class="space-y-2 text-sm">
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Horas/día máx:</span>
+                        <span class="font-medium">{config.propietarioConfig.limitesHerencia.horasPorDia}h</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Reservas/mes máx:</span>
+                        <span class="font-medium">{config.propietarioConfig.limitesHerencia.reservasPorMes}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">% máximo de permisos:</span>
+                        <span class="font-medium">{config.propietarioConfig.limitesHerencia.porcentajeMaximo}%</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Requiere aprobación:</span>
+                        <span class={`font-medium ${
+                          config.propietarioConfig.restriccionesAdicionales.requiereAprobacion ? 'text-yellow-600' : 'text-green-600'
+                        }`}>
+                          {config.propietarioConfig.restriccionesAdicionales.requiereAprobacion ? 'Sí' : 'No'}
+                        </span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Solo familiares:</span>
+                        <span class={`font-medium ${
+                          config.propietarioConfig.restriccionesAdicionales.soloFamiliares ? 'text-blue-600' : 'text-gray-600'
+                        }`}>
+                          {config.propietarioConfig.restriccionesAdicionales.soloFamiliares ? 'Sí' : 'No'}
+                        </span>
+                      </div>
+                      {config.propietarioConfig.restriccionesAdicionales.limiteTiempo > 0 && (
+                        <div class="flex justify-between">
+                          <span class="text-gray-600">Límite tiempo:</span>
+                          <span class="font-medium">{config.propietarioConfig.restriccionesAdicionales.limiteTiempo} días</span>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <p class="text-sm text-red-600 font-medium">No pueden otorgar permisos</p>
+                  )}
+                </div>
+                
+                <!-- Configuración Inquilinos -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                  <h4 class="text-md font-medium text-gray-900 mb-3 flex items-center">
+                    <svg class="w-4 h-4 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path>
+                    </svg>
+                    Inquilinos
+                  </h4>
+                  
+                  {config.inquilinoConfig.puedeOtorgar ? (
+                    <div class="space-y-2 text-sm">
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Horas/día máx:</span>
+                        <span class="font-medium">{config.inquilinoConfig.limitesHerencia.horasPorDia}h</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Reservas/mes máx:</span>
+                        <span class="font-medium">{config.inquilinoConfig.limitesHerencia.reservasPorMes}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">% máximo de permisos:</span>
+                        <span class="font-medium">{config.inquilinoConfig.limitesHerencia.porcentajeMaximo}%</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Requiere aprobación:</span>
+                        <span class={`font-medium ${
+                          config.inquilinoConfig.restriccionesAdicionales.requiereAprobacion ? 'text-yellow-600' : 'text-green-600'
+                        }`}>
+                          {config.inquilinoConfig.restriccionesAdicionales.requiereAprobacion ? 'Sí' : 'No'}
+                        </span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Solo familiares:</span>
+                        <span class={`font-medium ${
+                          config.inquilinoConfig.restriccionesAdicionales.soloFamiliares ? 'text-blue-600' : 'text-gray-600'
+                        }`}>
+                          {config.inquilinoConfig.restriccionesAdicionales.soloFamiliares ? 'Sí' : 'No'}
+                        </span>
+                      </div>
+                      {config.inquilinoConfig.restriccionesAdicionales.limiteTiempo > 0 && (
+                        <div class="flex justify-between">
+                          <span class="text-gray-600">Límite tiempo:</span>
+                          <span class="font-medium">{config.inquilinoConfig.restriccionesAdicionales.limiteTiempo} días</span>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <p class="text-sm text-red-600 font-medium">No pueden otorgar permisos</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Áreas Sin Configurar -->
+      {areasDisponibles.length > 0 && (
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">Áreas Sin Configurar</h2>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {areasDisponibles.map((area) => (
+                <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                  <h3 class="font-medium text-gray-900 mb-2">{area.nombre}</h3>
+                  <p class="text-sm text-gray-600 mb-3">Sin configuración de herencia</p>
+                  <button class="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 configurar-area-btn" data-area-id={area.id} data-area-nombre={area.nombre}>
+                    Configurar
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  </div>
+
+  <!-- Modal para Nueva/Editar Configuración -->
+  <div id="modal-configuracion" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+    <div class="relative top-5 mx-auto p-5 border w-full max-w-4xl shadow-lg rounded-md bg-white">
+      <div class="mt-3">
+        <h3 id="modal-titulo" class="text-lg font-medium text-gray-900 mb-6">Nueva Configuración de Herencia</h3>
+        
+        <form id="form-configuracion" class="space-y-6">
+          <!-- Selección de Área -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Área Común</label>
+            <select id="area-select" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Selecciona un área</option>
+              {areasDisponibles.map((area) => (
+                <option value={area.id}>{area.nombre}</option>
+              ))}
+            </select>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Configuración Propietarios -->
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="text-md font-medium text-gray-900 mb-4 flex items-center">
+                <svg class="w-4 h-4 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                </svg>
+                Configuración para Propietarios
+              </h4>
+              
+              <div class="space-y-4">
+                <div>
+                  <label class="flex items-center">
+                    <input type="checkbox" id="propietario-puede-otorgar" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                    <span class="ml-2 text-sm text-gray-700">Pueden otorgar permisos</span>
+                  </label>
+                </div>
+                
+                <div id="propietario-config" class="space-y-3 hidden">
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Horas/día máx</label>
+                      <input type="number" id="propietario-horas" min="0" max="24" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Reservas/mes máx</label>
+                      <input type="number" id="propietario-reservas" min="0" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">% máximo de permisos</label>
+                    <input type="number" id="propietario-porcentaje" min="0" max="100" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                  </div>
+                  
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Límite de tiempo (días)</label>
+                    <input type="number" id="propietario-tiempo" min="0" placeholder="0 = sin límite" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                  </div>
+                  
+                  <div class="space-y-2">
+                    <label class="flex items-center">
+                      <input type="checkbox" id="propietario-aprobacion" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                      <span class="ml-2 text-sm text-gray-700">Requiere aprobación</span>
+                    </label>
+                    <label class="flex items-center">
+                      <input type="checkbox" id="propietario-familiares" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                      <span class="ml-2 text-sm text-gray-700">Solo familiares</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Configuración Inquilinos -->
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="text-md font-medium text-gray-900 mb-4 flex items-center">
+                <svg class="w-4 h-4 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path>
+                </svg>
+                Configuración para Inquilinos
+              </h4>
+              
+              <div class="space-y-4">
+                <div>
+                  <label class="flex items-center">
+                    <input type="checkbox" id="inquilino-puede-otorgar" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                    <span class="ml-2 text-sm text-gray-700">Pueden otorgar permisos</span>
+                  </label>
+                </div>
+                
+                <div id="inquilino-config" class="space-y-3 hidden">
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Horas/día máx</label>
+                      <input type="number" id="inquilino-horas" min="0" max="24" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Reservas/mes máx</label>
+                      <input type="number" id="inquilino-reservas" min="0" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">% máximo de permisos</label>
+                    <input type="number" id="inquilino-porcentaje" min="0" max="100" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                  </div>
+                  
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Límite de tiempo (días)</label>
+                    <input type="number" id="inquilino-tiempo" min="0" placeholder="0 = sin límite" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                  </div>
+                  
+                  <div class="space-y-2">
+                    <label class="flex items-center">
+                      <input type="checkbox" id="inquilino-aprobacion" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                      <span class="ml-2 text-sm text-gray-700">Requiere aprobación</span>
+                    </label>
+                    <label class="flex items-center">
+                      <input type="checkbox" id="inquilino-familiares" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                      <span class="ml-2 text-sm text-gray-700">Solo familiares</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+            <button type="button" id="cancelar-configuracion" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Cancelar
+            </button>
+            <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Guardar Configuración
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('modal-configuracion');
+      const nuevaConfigBtn = document.getElementById('nueva-configuracion-btn');
+      const cancelarBtn = document.getElementById('cancelar-configuracion');
+      const form = document.getElementById('form-configuracion');
+      const modalTitulo = document.getElementById('modal-titulo');
+      
+      const propietarioPuedeOtorgar = document.getElementById('propietario-puede-otorgar');
+      const propietarioConfig = document.getElementById('propietario-config');
+      const inquilinoPuedeOtorgar = document.getElementById('inquilino-puede-otorgar');
+      const inquilinoConfig = document.getElementById('inquilino-config');
+      
+      const editarConfigBtns = document.querySelectorAll('.editar-config-btn');
+      const toggleConfigBtns = document.querySelectorAll('.toggle-config-btn');
+      const configurarAreaBtns = document.querySelectorAll('.configurar-area-btn');
+      
+      // Abrir modal para nueva configuración
+      if (nuevaConfigBtn) {
+        nuevaConfigBtn.addEventListener('click', function() {
+          if (modalTitulo) modalTitulo.textContent = 'Nueva Configuración de Herencia';
+          if (form) (form as HTMLFormElement).reset();
+          if (modal) modal.classList.remove('hidden');
+        });
+      }
+      
+      // Configurar área específica
+      configurarAreaBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const areaId = (btn as HTMLElement).dataset.areaId;
+          const areaNombre = (btn as HTMLElement).dataset.areaNombre;
+          
+          if (modalTitulo) modalTitulo.textContent = `Configurar Herencia - ${areaNombre}`;
+          if (form) (form as HTMLFormElement).reset();
+          
+          const areaSelect = document.getElementById('area-select') as HTMLSelectElement;
+          if (areaSelect) {
+            areaSelect.value = areaId || '';
+            areaSelect.disabled = true;
+          }
+          
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+      
+      // Cerrar modal
+      if (cancelarBtn) {
+        cancelarBtn.addEventListener('click', function() {
+          if (modal) modal.classList.add('hidden');
+          const areaSelect = document.getElementById('area-select') as HTMLSelectElement;
+          if (areaSelect) areaSelect.disabled = false;
+        });
+      }
+      
+      // Toggle configuración propietarios
+      if (propietarioPuedeOtorgar) {
+        propietarioPuedeOtorgar.addEventListener('change', function() {
+          if (propietarioConfig) {
+            if ((propietarioPuedeOtorgar as HTMLInputElement).checked) {
+              propietarioConfig.classList.remove('hidden');
+            } else {
+              propietarioConfig.classList.add('hidden');
+            }
+          }
+        });
+      }
+      
+      // Toggle configuración inquilinos
+      if (inquilinoPuedeOtorgar) {
+        inquilinoPuedeOtorgar.addEventListener('change', function() {
+          if (inquilinoConfig) {
+            if ((inquilinoPuedeOtorgar as HTMLInputElement).checked) {
+              inquilinoConfig.classList.remove('hidden');
+            } else {
+              inquilinoConfig.classList.add('hidden');
+            }
+          }
+        });
+      }
+      
+      // Editar configuración
+      editarConfigBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const configId = (btn as HTMLElement).dataset.configId;
+          console.log('Editando configuración', configId);
+          // Aquí se cargarían los datos de la configuración
+          if (modalTitulo) modalTitulo.textContent = 'Editar Configuración de Herencia';
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+      
+      // Toggle activar/desactivar configuración
+      toggleConfigBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const configId = (btn as HTMLElement).dataset.configId;
+          const activa = (btn as HTMLElement).dataset.activa === 'true';
+          const accion = activa ? 'desactivar' : 'activar';
+          
+          if (confirm(`¿Estás seguro de que deseas ${accion} esta configuración?`)) {
+            console.log(`${accion} configuración`, configId);
+            // Aquí se enviaría la petición al servidor
+            alert(`Configuración ${accion}da correctamente`);
+          }
+        });
+      });
+      
+      // Enviar formulario
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const areaSelect = document.getElementById('area-select') as HTMLSelectElement;
+          if (!areaSelect?.value) {
+            alert('Selecciona un área');
+            return;
+          }
+          
+          const propietarioPuede = (propietarioPuedeOtorgar as HTMLInputElement)?.checked;
+          const inquilinoPuede = (inquilinoPuedeOtorgar as HTMLInputElement)?.checked;
+          
+          if (!propietarioPuede && !inquilinoPuede) {
+            alert('Debe habilitar al menos una configuración (propietarios o inquilinos)');
+            return;
+          }
+          
+          console.log('Guardando configuración de herencia');
+          // Aquí se enviaría la petición al servidor
+          
+          if (modal) modal.classList.add('hidden');
+          alert('Configuración guardada correctamente');
+        });
+      }
+      
+      // Cerrar modal al hacer clic fuera
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+            const areaSelect = document.getElementById('area-select') as HTMLSelectElement;
+            if (areaSelect) areaSelect.disabled = false;
+          }
+        });
+      }
+    });
+  </script>
+</Layout>

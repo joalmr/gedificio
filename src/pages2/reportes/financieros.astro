@@ -1,0 +1,427 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para reportes financieros
+const ingresosPorMes = [
+  { mes: 'Enero', ingresos: 2450000, gastos: 1200000, utilidad: 1250000, reservas: 98 },
+  { mes: 'Febrero', ingresos: 2680000, gastos: 1350000, utilidad: 1330000, reservas: 107 },
+  { mes: 'Marzo', ingresos: 2920000, gastos: 1180000, utilidad: 1740000, reservas: 116 },
+  { mes: 'Abril', ingresos: 2750000, gastos: 1420000, utilidad: 1330000, reservas: 110 },
+  { mes: 'Mayo', ingresos: 3100000, gastos: 1250000, utilidad: 1850000, reservas: 124 },
+  { mes: 'Junio', ingresos: 2890000, gastos: 1380000, utilidad: 1510000, reservas: 115 }
+];
+
+// Ingresos por área común
+const ingresosPorArea = [
+  {
+    area: 'Salón Social',
+    ingresosMes: 850000,
+    reservasMes: 32,
+    tarifaPromedio: 26562,
+    crecimiento: 12.5,
+    participacion: 31.2
+  },
+  {
+    area: 'Piscina',
+    ingresosMes: 675000,
+    reservasMes: 45,
+    tarifaPromedio: 15000,
+    crecimiento: 8.3,
+    participacion: 24.8
+  },
+  {
+    area: 'Cancha de Tenis',
+    ingresosMes: 540000,
+    reservasMes: 36,
+    tarifaPromedio: 15000,
+    crecimiento: -2.1,
+    participacion: 19.8
+  },
+  {
+    area: 'Gimnasio',
+    ingresosMes: 420000,
+    reservasMes: 42,
+    tarifaPromedio: 10000,
+    crecimiento: 15.7,
+    participacion: 15.4
+  },
+  {
+    area: 'Terraza',
+    ingresosMes: 180000,
+    reservasMes: 15,
+    tarifaPromedio: 12000,
+    crecimiento: 5.2,
+    participacion: 6.6
+  },
+  {
+    area: 'Sala de Reuniones A1',
+    ingresosMes: 64000,
+    reservasMes: 8,
+    tarifaPromedio: 8000,
+    crecimiento: 20.0,
+    participacion: 2.3
+  }
+];
+
+// Análisis de rentabilidad
+const analisisRentabilidad = {
+  margenBruto: 68.5,
+  margenNeto: 52.3,
+  roi: 24.8,
+  ingresoPromedioPorReserva: 23500,
+  costoPromedioPorReserva: 7400,
+  utilidadPromedioPorReserva: 16100
+};
+
+// Proyecciones financieras
+const proyecciones = [
+  { periodo: 'Q3 2024', ingresoProyectado: 8950000, crecimientoEsperado: 8.5 },
+  { periodo: 'Q4 2024', ingresoProyectado: 9200000, crecimientoEsperado: 6.2 },
+  { periodo: 'Q1 2025', ingresoProyectado: 9650000, crecimientoEsperado: 7.8 },
+  { periodo: 'Q2 2025', ingresoProyectado: 10100000, crecimientoEsperado: 9.1 }
+];
+
+// Estadísticas generales
+const estadisticasGenerales = {
+  ingresosTotales: ingresosPorMes.reduce((sum, mes) => sum + mes.ingresos, 0),
+  gastosTotales: ingresosPorMes.reduce((sum, mes) => sum + mes.gastos, 0),
+  utilidadTotal: ingresosPorMes.reduce((sum, mes) => sum + mes.utilidad, 0),
+  totalReservas: ingresosPorMes.reduce((sum, mes) => sum + mes.reservas, 0),
+  crecimientoMensual: 8.7,
+  areaMasRentable: ingresosPorArea[0]
+};
+---
+
+<Layout title="Reportes Financieros">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Reportes Financieros</h1>
+            <p class="mt-2 text-gray-600">Análisis de ingresos, gastos y rentabilidad de áreas comunes</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/reportes" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Reportes
+            </a>
+            <button id="exportar-financiero" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+              Exportar Reporte
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Filtros -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-6">
+        <div class="p-6">
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">Filtros de Análisis</h2>
+          <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Período</label>
+              <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option value="mes">Último mes</option>
+                <option value="trimestre">Último trimestre</option>
+                <option value="semestre" selected>Último semestre</option>
+                <option value="año">Último año</option>
+                <option value="personalizado">Personalizado</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Área Específica</label>
+              <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option value="">Todas las áreas</option>
+                {ingresosPorArea.map(area => (
+                  <option value={area.area}>{area.area}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Tipo de Análisis</label>
+              <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option value="ingresos">Ingresos</option>
+                <option value="rentabilidad">Rentabilidad</option>
+                <option value="comparativo">Comparativo</option>
+                <option value="proyecciones">Proyecciones</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Generar Análisis
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Resumen Financiero -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-6 mb-8">
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-green-600">${estadisticasGenerales.ingresosTotales.toLocaleString()}</p>
+            <p class="text-sm font-medium text-gray-600">Ingresos Totales</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-red-600">${estadisticasGenerales.gastosTotales.toLocaleString()}</p>
+            <p class="text-sm font-medium text-gray-600">Gastos Totales</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-blue-600">${estadisticasGenerales.utilidadTotal.toLocaleString()}</p>
+            <p class="text-sm font-medium text-gray-600">Utilidad Neta</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-purple-600">{analisisRentabilidad.margenNeto}%</p>
+            <p class="text-sm font-medium text-gray-600">Margen Neto</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-yellow-600">{estadisticasGenerales.crecimientoMensual}%</p>
+            <p class="text-sm font-medium text-gray-600">Crecimiento</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-indigo-600">{analisisRentabilidad.roi}%</p>
+            <p class="text-sm font-medium text-gray-600">ROI</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Ingresos Mensuales -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-8">
+        <div class="p-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Evolución de Ingresos y Gastos</h3>
+          <div class="grid grid-cols-6 gap-4">
+            {ingresosPorMes.map(mes => (
+              <div class="text-center">
+                <div class="bg-gray-100 rounded-lg p-4 mb-2">
+                  <div class="h-32 flex items-end justify-center space-x-1">
+                    <div class="flex flex-col items-center">
+                      <div 
+                        class="bg-green-500 rounded-t w-4" 
+                        style={`height: ${(mes.ingresos / 3100000) * 120}px`}
+                        title={`Ingresos: $${mes.ingresos.toLocaleString()}`}
+                      ></div>
+                      <span class="text-xs text-green-600 mt-1">I</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                      <div 
+                        class="bg-red-500 rounded-t w-4" 
+                        style={`height: ${(mes.gastos / 3100000) * 120}px`}
+                        title={`Gastos: $${mes.gastos.toLocaleString()}`}
+                      ></div>
+                      <span class="text-xs text-red-600 mt-1">G</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                      <div 
+                        class="bg-blue-500 rounded-t w-4" 
+                        style={`height: ${(mes.utilidad / 3100000) * 120}px`}
+                        title={`Utilidad: $${mes.utilidad.toLocaleString()}`}
+                      ></div>
+                      <span class="text-xs text-blue-600 mt-1">U</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="text-sm font-medium text-gray-900">{mes.mes}</p>
+                <p class="text-xs text-gray-600">{mes.reservas} reservas</p>
+              </div>
+            ))}
+          </div>
+          <div class="mt-4 flex justify-center space-x-6 text-sm">
+            <div class="flex items-center">
+              <div class="w-3 h-3 bg-green-500 rounded mr-2"></div>
+              <span>Ingresos</span>
+            </div>
+            <div class="flex items-center">
+              <div class="w-3 h-3 bg-red-500 rounded mr-2"></div>
+              <span>Gastos</span>
+            </div>
+            <div class="flex items-center">
+              <div class="w-3 h-3 bg-blue-500 rounded mr-2"></div>
+              <span>Utilidad</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Análisis por Área -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-8">
+        <div class="p-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-6">Análisis de Rentabilidad por Área</h3>
+          <div class="space-y-4">
+            {ingresosPorArea.map((area, index) => (
+              <div class="border border-gray-200 rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-lg font-semibold text-gray-900">{area.area}</h4>
+                  <div class="flex items-center space-x-2">
+                    <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      area.crecimiento > 0 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                    }`}>
+                      {area.crecimiento > 0 ? '+' : ''}{area.crecimiento}%
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                      {area.participacion}% del total
+                    </span>
+                  </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-green-600">${area.ingresosMes.toLocaleString()}</p>
+                    <p class="text-sm text-gray-600">Ingresos Mes</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-blue-600">{area.reservasMes}</p>
+                    <p class="text-sm text-gray-600">Reservas</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-purple-600">${area.tarifaPromedio.toLocaleString()}</p>
+                    <p class="text-sm text-gray-600">Tarifa Promedio</p>
+                  </div>
+                  <div class="text-center">
+                    <div class="flex items-center justify-center">
+                      <div class="flex-1 bg-gray-200 rounded-full h-2 mr-2">
+                        <div 
+                          class="bg-green-600 h-2 rounded-full" 
+                          style={`width: ${area.participacion}%`}
+                        ></div>
+                      </div>
+                      <span class="text-sm font-medium text-gray-900">{area.participacion}%</span>
+                    </div>
+                    <p class="text-sm text-gray-600">Participación</p>
+                  </div>
+                  <div class="text-center">
+                    <p class={`text-2xl font-bold ${
+                      area.crecimiento > 0 ? 'text-green-600' : 'text-red-600'
+                    }`}>
+                      {area.crecimiento > 0 ? '+' : ''}{area.crecimiento}%
+                    </p>
+                    <p class="text-sm text-gray-600">Crecimiento</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Análisis de Rentabilidad y Proyecciones -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Análisis de Rentabilidad -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Análisis de Rentabilidad</h3>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-sm font-medium text-gray-700">Margen Bruto</span>
+                <div class="flex items-center">
+                  <div class="w-32 bg-gray-200 rounded-full h-2 mr-3">
+                    <div class="bg-green-600 h-2 rounded-full" style={`width: ${analisisRentabilidad.margenBruto}%`}></div>
+                  </div>
+                  <span class="text-sm font-bold text-gray-900">{analisisRentabilidad.margenBruto}%</span>
+                </div>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm font-medium text-gray-700">Margen Neto</span>
+                <div class="flex items-center">
+                  <div class="w-32 bg-gray-200 rounded-full h-2 mr-3">
+                    <div class="bg-blue-600 h-2 rounded-full" style={`width: ${analisisRentabilidad.margenNeto}%`}></div>
+                  </div>
+                  <span class="text-sm font-bold text-gray-900">{analisisRentabilidad.margenNeto}%</span>
+                </div>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm font-medium text-gray-700">ROI</span>
+                <div class="flex items-center">
+                  <div class="w-32 bg-gray-200 rounded-full h-2 mr-3">
+                    <div class="bg-purple-600 h-2 rounded-full" style={`width: ${analisisRentabilidad.roi}%`}></div>
+                  </div>
+                  <span class="text-sm font-bold text-gray-900">{analisisRentabilidad.roi}%</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-6 pt-6 border-t border-gray-200">
+              <h4 class="text-md font-medium text-gray-900 mb-3">Métricas por Reserva</h4>
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex justify-between">
+                  <span class="text-sm text-gray-600">Ingreso promedio</span>
+                  <span class="text-sm font-medium text-gray-900">${analisisRentabilidad.ingresoPromedioPorReserva.toLocaleString()}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-sm text-gray-600">Costo promedio</span>
+                  <span class="text-sm font-medium text-gray-900">${analisisRentabilidad.costoPromedioPorReserva.toLocaleString()}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-sm text-gray-600">Utilidad promedio</span>
+                  <span class="text-sm font-medium text-green-600">${analisisRentabilidad.utilidadPromedioPorReserva.toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proyecciones Financieras -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Proyecciones Financieras</h3>
+            <div class="space-y-4">
+              {proyecciones.map(proyeccion => (
+                <div class="border border-gray-200 rounded-lg p-4">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-900">{proyeccion.periodo}</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                      +{proyeccion.crecimientoEsperado}%
+                    </span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-600">Ingreso proyectado</span>
+                    <span class="text-lg font-bold text-blue-600">${proyeccion.ingresoProyectado.toLocaleString()}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            <div class="mt-6 pt-6 border-t border-gray-200">
+              <div class="bg-blue-50 rounded-lg p-4">
+                <h4 class="text-sm font-medium text-blue-900 mb-2">Recomendaciones</h4>
+                <ul class="text-sm text-blue-800 space-y-1">
+                  <li>• Optimizar tarifas del Salón Social</li>
+                  <li>• Promocionar áreas con menor ocupación</li>
+                  <li>• Implementar descuentos por reservas múltiples</li>
+                  <li>• Evaluar nuevos servicios premium</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Funcionalidad para exportar reporte financiero
+    document.getElementById('exportar-financiero')?.addEventListener('click', function() {
+      alert('Funcionalidad de exportación de reporte financiero en desarrollo');
+      // Aquí se implementaría la lógica para generar y descargar el reporte
+    });
+
+    // Funcionalidad para generar análisis
+    document.querySelector('form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Análisis generado. En una implementación real, se actualizarían los datos según los filtros.');
+      // Aquí se implementaría la lógica para generar análisis personalizado
+    });
+  </script>
+</Layout>

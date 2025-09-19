@@ -1,0 +1,403 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// Datos de ejemplo para estadísticas
+const estadisticas = {
+  totalEdificios: 12,
+  administradores: 8,
+  configuracionesActivas: 45,
+  ultimaActualizacion: "2024-03-10",
+};
+
+// Módulos de configuración
+const modulosConfiguracion = [
+  {
+    id: "edificios",
+    titulo: "Gestión de Edificios",
+    descripcion:
+      "Administra la información básica de todos los edificios del sistema",
+    icono: "building",
+    color: "primary",
+    caracteristicas: [
+      "Crear y editar edificios",
+      "Gestionar unidades residenciales",
+      "Configurar áreas comunes",
+      "Asignar administradores",
+    ],
+    enlace: "/configuracion/edificios",
+  },
+  {
+    id: "edificio-especifico",
+    titulo: "Configuración por Edificio",
+    descripcion: "Personaliza las configuraciones específicas de cada edificio",
+    icono: "cog",
+    color: "success",
+    caracteristicas: [
+      "Horarios de funcionamiento",
+      "Tarifas y costos",
+      "Reglas de reserva",
+      "Políticas de uso",
+    ],
+    enlace: "/configuracion/edificio",
+  },
+  {
+    id: "sistema",
+    titulo: "Parámetros del Sistema",
+    descripcion: "Configura los parámetros globales y ajustes del sistema",
+    icono: "server",
+    color: "warning",
+    caracteristicas: [
+      "Configuración de notificaciones",
+      "Parámetros de seguridad",
+      "Integración con APIs",
+      "Respaldos automáticos",
+    ],
+    enlace: "/configuracion/sistema",
+  },
+];
+
+// Acciones rápidas
+const accionesRapidas = [
+  {
+    titulo: "Crear Nuevo Edificio",
+    descripcion: "Agregar un nuevo edificio al sistema",
+    icono: "addbuilding",
+    color: "btn-primary",
+    enlace: "/configuracion/edificios/nuevo",
+  },
+  {
+    titulo: "Crear Nuevo Administrador",
+    descripcion: "Agregar un nuevo administrador al sistema",
+    icono: "addadmin",
+    color: "btn-info",
+    enlace: "/configuracion/admin/nuevo",
+  },
+  // {
+  //   titulo: "Importar Configuración",
+  //   descripcion: "Importar configuración desde archivo",
+  //   icono: "upload",
+  //   color: "btn-success",
+  //   enlace: "/configuracion/importar",
+  // },
+  // {
+  //   titulo: "Logs del Sistema",
+  //   descripcion: "Ver registros de actividad del sistema",
+  //   icono: "document-text",
+  //   color: "btn-warning",
+  //   enlace: "/configuracion/logs",
+  // },
+];
+
+// Función para obtener ícono SVG
+function obtenerIcono(icono: string): string {
+  const iconos: { [key: string]: string } = {
+    addbuilding:
+      '<svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-building-plus"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21h9" /><path d="M9 8h1" /><path d="M9 12h1" /><path d="M9 16h1" /><path d="M14 8h1" /><path d="M14 12h1" /><path d="M5 21v-16c0 -.53 .211 -1.039 .586 -1.414c.375 -.375 .884 -.586 1.414 -.586h10c.53 0 1.039 .211 1.414 .586c.375 .375 .586 .884 .586 1.414v7" /><path d="M16 19h6" /><path d="M19 16v6" /></svg>',
+    building:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>',
+    addadmin:
+      '<svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-users-plus"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4c.96 0 1.84 .338 2.53 .901" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M16 19h6" /><path d="M19 16v6" /></svg>',
+    cog: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>',
+    server:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>',
+    plus: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>',
+    download:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>',
+    upload:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>',
+    "document-text":
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>',
+  };
+  return iconos[icono] || iconos["cog"];
+}
+---
+
+<Layout title="Configuración del Sistema">
+  <div class="min-h-screen bg-base-200">
+    <!-- Header -->
+    <div class="hero bg-base-100 shadow-sm mb-8">
+      <div
+        class="hero-content text-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
+      >
+        <div class="flex items-center justify-between w-full">
+          <div class="text-left">
+            <h1 class="text-3xl font-bold flex items-center gap-3">
+              <svg
+                class="w-8 h-8 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                ></path>
+              </svg>
+              Configuración del Sistema
+            </h1>
+            <p class="mt-2 text-base-content/70">
+              Administra todos los aspectos de configuración del sistema
+            </p>
+          </div>
+          <nav class="flex gap-2">
+            <a href="/configuracion/ayuda" class="btn btn-outline btn-sm">
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+              Ayuda
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Estadísticas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="stats shadow border border-base-300">
+          <div class="stat overflow-x-hidden">
+            <div class="stat-figure text-primary">
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                ></path>
+              </svg>
+            </div>
+            <div class="stat-title">Total Edificios</div>
+            <div class="stat-value text-primary">
+              {estadisticas.totalEdificios}
+            </div>
+            <div class="stat-desc">Edificios registrados</div>
+          </div>
+        </div>
+
+        <div class="stats shadow border border-base-300">
+          <div class="stat overflow-x-hidden">
+            <div class="stat-figure text-success">
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"
+                ></path>
+              </svg>
+            </div>
+            <div class="stat-title">Administradores</div>
+            <div class="stat-value text-success">
+              {estadisticas.administradores}
+            </div>
+            <div class="stat-desc">Usuarios activos</div>
+          </div>
+        </div>
+
+        <div class="stats shadow border border-base-300">
+          <div class="stat overflow-x-hidden">
+            <div class="stat-figure text-warning">
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.414-4.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                ></path>
+              </svg>
+            </div>
+            <div class="stat-title">Configuraciones</div>
+            <div class="stat-value text-warning">
+              {estadisticas.configuracionesActivas}
+            </div>
+            <div class="stat-desc">Configuraciones activas</div>
+          </div>
+        </div>
+
+        <div class="stats shadow border border-base-300">
+          <div class="stat overflow-x-hidden">
+            <div class="stat-figure text-info">
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div class="stat-title">Última Actualización</div>
+            <div class="stat-value text-info text-sm">
+              {estadisticas.ultimaActualizacion}
+            </div>
+            <div class="stat-desc">Fecha de modificación</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Módulos de Configuración -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold mb-6">Módulos de Configuración</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {
+            modulosConfiguracion.map((modulo) => (
+              <div class="card bg-base-100 shadow border border-base-300 hover:shadow-lg transition-all duration-200 hover:scale-105">
+                <div class="card-body">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div
+                      class={`w-12 h-12 rounded-lg flex items-center justify-center ${
+                        modulo.color === "primary"
+                          ? "bg-primary/20 text-primary"
+                          : modulo.color === "success"
+                            ? "bg-success/20 text-success"
+                            : modulo.color === "warning"
+                              ? "bg-warning/20 text-warning"
+                              : "bg-info/20 text-info"
+                      }`}
+                    >
+                      <svg
+                        class="w-6 h-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <Fragment set:html={obtenerIcono(modulo.icono)} />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="card-title text-lg">{modulo.titulo}</h3>
+                    </div>
+                  </div>
+
+                  <p class="text-base-content/70 mb-4">{modulo.descripcion}</p>
+
+                  <div class="mb-6">
+                    <h4 class="font-medium mb-2">Características:</h4>
+                    <ul class="space-y-1">
+                      {modulo.caracteristicas.map((caracteristica) => (
+                        <li class="flex items-center gap-2 text-sm text-base-content/70">
+                          <svg
+                            class="w-4 h-4 text-success flex-shrink-0"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M5 13l4 4L19 7"
+                            />
+                          </svg>
+                          {caracteristica}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="card-actions justify-end">
+                    <a
+                      href={modulo.enlace}
+                      class={`btn ${
+                        modulo.color === "primary"
+                          ? "btn-primary"
+                          : modulo.color === "success"
+                            ? "btn-success"
+                            : modulo.color === "warning"
+                              ? "btn-warning"
+                              : "btn-info"
+                      }`}
+                    >
+                      Configurar
+                      <svg
+                        class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Acciones Rápidas -->
+      <div>
+        <h2 class="text-2xl font-bold mb-6">Acciones Rápidas</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {
+            accionesRapidas.map((accion) => (
+              <a
+                href={accion.enlace}
+                class={`card bg-base-100 shadow border border-base-300 hover:shadow-lg transition-all duration-200 cursor-pointer hover:scale-105`}
+              >
+                <div class="card-body text-center">
+                  <div class="flex justify-center mb-3">
+                    <div class="w-12 h-12 rounded-full bg-base-200 flex items-center justify-center">
+                      <svg
+                        class="w-6 h-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <Fragment set:html={obtenerIcono(accion.icono)} />
+                      </svg>
+                    </div>
+                  </div>
+                  <h3 class="font-semibold text-sm mb-2">{accion.titulo}</h3>
+                  <p class="text-xs text-base-content/70">
+                    {accion.descripcion}
+                  </p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Información del Sistema -->
+    </main>
+  </div>
+</Layout>

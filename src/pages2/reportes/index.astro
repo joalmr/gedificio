@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para estadísticas generales
+const estadisticasGenerales = {
+  totalReservasEsteMes: 156,
+  totalUsuariosActivos: 89,
+  areasMasUsadas: [
+    { nombre: 'Piscina', reservas: 45 },
+    { nombre: 'Salón Social', reservas: 32 },
+    { nombre: 'Gimnasio', reservas: 28 }
+  ],
+  ingresosTotales: 2450000
+};
+
+// Iconos SVG
+const iconos = {
+  chart: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+  users: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m22 21-3-3m0 0a5.5 5.5 0 1 0-7.8-7.8 5.5 5.5 0 0 0 7.8 7.8Z"/></svg>`,
+  money: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20m8-9H4"/></svg>`,
+  history: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>`
+};
+---
+
+<Layout title="Reportes y Consultas">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Reportes y Consultas</h1>
+            <p class="mt-2 text-gray-600">Analiza el uso de áreas comunes y genera reportes detallados</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver al Inicio
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Estadísticas Generales -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-blue-100 rounded-md flex items-center justify-center">
+                <div class="text-blue-600" set:html={iconos.chart}></div>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Reservas Este Mes</p>
+              <p class="text-2xl font-semibold text-gray-900">{estadisticasGenerales.totalReservasEsteMes}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-green-100 rounded-md flex items-center justify-center">
+                <div class="text-green-600" set:html={iconos.users}></div>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Usuarios Activos</p>
+              <p class="text-2xl font-semibold text-gray-900">{estadisticasGenerales.totalUsuariosActivos}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-yellow-100 rounded-md flex items-center justify-center">
+                <div class="text-yellow-600" set:html={iconos.money}></div>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Ingresos Totales</p>
+              <p class="text-2xl font-semibold text-gray-900">${estadisticasGenerales.ingresosTotales.toLocaleString()}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <div class="w-8 h-8 bg-purple-100 rounded-md flex items-center justify-center">
+                <div class="text-purple-600" set:html={iconos.history}></div>
+              </div>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Área Más Usada</p>
+              <p class="text-2xl font-semibold text-gray-900">{estadisticasGenerales.areasMasUsadas[0].nombre}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipos de Reportes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <!-- Reportes de Uso por Área -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+              <div class="text-blue-600" set:html={iconos.chart}></div>
+            </div>
+            <div class="ml-4">
+              <h3 class="text-lg font-medium text-gray-900">Reportes de Uso por Área</h3>
+              <p class="text-sm text-gray-600">Estadísticas de utilización de áreas comunes</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <p class="text-sm text-gray-600">
+              Genera reportes detallados sobre el uso de cada área común, incluyendo:
+            </p>
+            <ul class="text-sm text-gray-600 space-y-1 ml-4">
+              <li>• Estadísticas de ocupación por período</li>
+              <li>• Horas totales de uso</li>
+              <li>• Períodos de mayor y menor demanda</li>
+              <li>• Filtros por área, fecha y tipo de usuario</li>
+            </ul>
+            <div class="pt-4">
+              <a href="/reportes/uso-areas" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Ver Reportes de Uso
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reportes de Usuarios Activos -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+              <div class="text-green-600" set:html={iconos.users}></div>
+            </div>
+            <div class="ml-4">
+              <h3 class="text-lg font-medium text-gray-900">Usuarios Activos</h3>
+              <p class="text-sm text-gray-600">Ranking y estadísticas de usuarios</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <p class="text-sm text-gray-600">
+              Consulta estadísticas detalladas de usuarios más activos:
+            </p>
+            <ul class="text-sm text-gray-600 space-y-1 ml-4">
+              <li>• Ranking por cantidad de reservas</li>
+              <li>• Estadísticas por unidad habitacional</li>
+              <li>• Filtros por período y tipo de usuario</li>
+              <li>• Identificación de usuarios inactivos</li>
+            </ul>
+            <div class="pt-4">
+              <a href="/reportes/usuarios-activos" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                Ver Usuarios Activos
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reportes Financieros -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+              <div class="text-yellow-600" set:html={iconos.money}></div>
+            </div>
+            <div class="ml-4">
+              <h3 class="text-lg font-medium text-gray-900">Reportes Financieros</h3>
+              <p class="text-sm text-gray-600">Ingresos y análisis financiero</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <p class="text-sm text-gray-600">
+              Genera reportes financieros detallados del sistema:
+            </p>
+            <ul class="text-sm text-gray-600 space-y-1 ml-4">
+              <li>• Ingresos totales por período</li>
+              <li>• Desglose por área común</li>
+              <li>• Comparativas entre períodos</li>
+              <li>• Proyecciones basadas en tendencias</li>
+            </ul>
+            <div class="pt-4">
+              <a href="/reportes/financieros" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                Ver Reportes Financieros
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historial de Reservas -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+              <div class="text-purple-600" set:html={iconos.history}></div>
+            </div>
+            <div class="ml-4">
+              <h3 class="text-lg font-medium text-gray-900">Historial de Reservas</h3>
+              <p class="text-sm text-gray-600">Consulta completa de reservas</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <p class="text-sm text-gray-600">
+              Accede al historial completo de reservas del sistema:
+            </p>
+            <ul class="text-sm text-gray-600 space-y-1 ml-4">
+              <li>• Reservas activas, completadas y canceladas</li>
+              <li>• Filtros por fecha, área y estado</li>
+              <li>• Detalles completos de cada reserva</li>
+              <li>• Descarga de comprobantes</li>
+            </ul>
+            <div class="pt-4">
+              <a href="/reportes/historial-reservas" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
+                Ver Historial
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

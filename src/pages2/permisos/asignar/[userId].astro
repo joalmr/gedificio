@@ -1,0 +1,367 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+// Datos de ejemplo del usuario (en implementación real se obtendría por ID)
+const usuario = {
+  id: 1,
+  nombre: 'Juan Carlos Pérez',
+  email: 'juan.perez@email.com',
+  tipoUsuario: 'propietario',
+  unidad: 'Apto 101',
+  propietario: null // Solo para residentes
+};
+
+// Datos de ejemplo para áreas disponibles
+const areasDisponibles = [
+  {
+    id: 1,
+    nombre: 'Piscina',
+    descripcion: 'Área de piscina y zona húmeda',
+    tipoReserva: 'horas',
+    horasPorDefecto: 4,
+    reservasPorDefecto: 8
+  },
+  {
+    id: 2,
+    nombre: 'Salón Social',
+    descripcion: 'Salón para eventos y reuniones',
+    tipoReserva: 'dia_completo',
+    horasPorDefecto: 8,
+    reservasPorDefecto: 2
+  },
+  {
+    id: 3,
+    nombre: 'Gimnasio',
+    descripcion: 'Área de ejercicio y fitness',
+    tipoReserva: 'horas',
+    horasPorDefecto: 2,
+    reservasPorDefecto: 15
+  },
+  {
+    id: 4,
+    nombre: 'Cancha de Tenis',
+    descripcion: 'Cancha deportiva exterior',
+    tipoReserva: 'horas',
+    horasPorDefecto: 2,
+    reservasPorDefecto: 10
+  }
+];
+
+// Permisos actuales del usuario
+const permisosActuales = [
+  {
+    areaId: 1,
+    puedeReservar: true,
+    horasPorDia: 4,
+    reservasPorMes: 8,
+    fechaInicio: '2024-01-01',
+    fechaVencimiento: '2024-12-31',
+    activo: true,
+    heredado: false
+  },
+  {
+    areaId: 2,
+    puedeReservar: true,
+    horasPorDia: 8,
+    reservasPorMes: 2,
+    fechaInicio: '2024-01-01',
+    fechaVencimiento: '2024-12-31',
+    activo: true,
+    heredado: false
+  }
+];
+---
+
+<Layout title={`Asignar Permisos - ${usuario.nombre}`}>
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Asignar Permisos</h1>
+            <p class="mt-2 text-gray-600">Configurar permisos de acceso para {usuario.nombre}</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/permisos" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Permisos
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Información del Usuario -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6 mb-6">
+        <h2 class="text-lg font-medium text-gray-900 mb-4">Información del Usuario</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <span class="text-sm font-medium text-gray-500">Nombre:</span>
+            <p class="text-gray-900">{usuario.nombre}</p>
+          </div>
+          <div>
+            <span class="text-sm font-medium text-gray-500">Email:</span>
+            <p class="text-gray-900">{usuario.email}</p>
+          </div>
+          <div>
+            <span class="text-sm font-medium text-gray-500">Unidad:</span>
+            <p class="text-gray-900">{usuario.unidad}</p>
+          </div>
+          <div>
+            <span class="text-sm font-medium text-gray-500">Tipo:</span>
+            <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+              usuario.tipoUsuario === 'propietario' ? 'bg-blue-100 text-blue-800' : 
+              usuario.tipoUsuario === 'residente' ? 'bg-green-100 text-green-800' : 
+              'bg-purple-100 text-purple-800'
+            }`}>
+              {usuario.tipoUsuario === 'propietario' ? 'Propietario' : 
+               usuario.tipoUsuario === 'residente' ? 'Residente' : 'Administrador'}
+            </span>
+          </div>
+          {usuario.propietario && (
+            <div>
+              <span class="text-sm font-medium text-gray-500">Propietario:</span>
+              <p class="text-gray-900">{usuario.propietario}</p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- Formulario de Permisos -->
+      <form id="form-permisos" class="space-y-6">
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <h2 class="text-lg font-medium text-gray-900 mb-6">Configuración de Permisos por Área</h2>
+          
+          <div class="space-y-8">
+            {areasDisponibles.map((area) => {
+              const permisoActual = permisosActuales.find(p => p.areaId === area.id);
+              return (
+                <div class="border border-gray-200 rounded-lg p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <div>
+                      <h3 class="text-lg font-medium text-gray-900">{area.nombre}</h3>
+                      <p class="text-sm text-gray-600">{area.descripcion}</p>
+                    </div>
+                    <div class="flex items-center">
+                      <input 
+                        type="checkbox" 
+                        id={`permiso-${area.id}`}
+                        checked={permisoActual?.puedeReservar || false}
+                        class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      />
+                      <label for={`permiso-${area.id}`} class="ml-2 block text-sm text-gray-700">
+                        Permitir reservas
+                      </label>
+                    </div>
+                  </div>
+                  
+                  <div id={`config-${area.id}`} class={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 ${!permisoActual?.puedeReservar ? 'opacity-50' : ''}`}>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Horas por Día</label>
+                      <input 
+                        type="number" 
+                        min="1" 
+                        max="24" 
+                        value={permisoActual?.horasPorDia || area.horasPorDefecto}
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Reservas por Mes</label>
+                      <input 
+                        type="number" 
+                        min="1" 
+                        max="31" 
+                        value={permisoActual?.reservasPorMes || area.reservasPorDefecto}
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Fecha de Inicio</label>
+                      <input 
+                        type="date" 
+                        value={permisoActual?.fechaInicio || new Date().toISOString().split('T')[0]}
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Fecha de Vencimiento</label>
+                      <input 
+                        type="date" 
+                        value={permisoActual?.fechaVencimiento || ''}
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                      />
+                    </div>
+                  </div>
+                  
+                  {permisoActual?.heredado && (
+                    <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
+                      <div class="flex">
+                        <div class="flex-shrink-0">
+                          <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                          </svg>
+                        </div>
+                        <div class="ml-3">
+                          <p class="text-sm text-yellow-700">
+                            Este permiso es heredado del propietario. Los cambios aquí pueden ser sobrescritos automáticamente.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Configuraciones Adicionales -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <h2 class="text-lg font-medium text-gray-900 mb-4">Configuraciones Adicionales</h2>
+          <div class="space-y-4">
+            <div class="flex items-center">
+              <input type="checkbox" id="notificar-cambios" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+              <label for="notificar-cambios" class="ml-2 block text-sm text-gray-700">
+                Notificar al usuario sobre cambios en sus permisos
+              </label>
+            </div>
+            <div class="flex items-center">
+              <input type="checkbox" id="aplicar-inmediatamente" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+              <label for="aplicar-inmediatamente" class="ml-2 block text-sm text-gray-700">
+                Aplicar cambios inmediatamente
+              </label>
+            </div>
+            {usuario.tipoUsuario === 'propietario' && (
+              <div class="flex items-center">
+                <input type="checkbox" id="aplicar-residentes" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+                <label for="aplicar-residentes" class="ml-2 block text-sm text-gray-700">
+                  Aplicar estos permisos a todos los residentes de esta unidad
+                </label>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <!-- Resumen de Cambios -->
+        <div id="resumen-cambios" class="bg-blue-50 border border-blue-200 rounded-lg p-6" style="display: none;">
+          <h3 class="text-lg font-medium text-blue-900 mb-3">Resumen de Cambios</h3>
+          <div id="lista-cambios" class="text-sm text-blue-800">
+            <!-- Los cambios se mostrarán aquí dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="flex justify-end space-x-3 pt-4">
+          <a href="/permisos" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Cancelar
+          </a>
+          <button type="button" id="vista-previa" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Vista Previa
+          </button>
+          <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Guardar Permisos
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('form-permisos') as HTMLFormElement;
+      const vistaPreviaBtn = document.getElementById('vista-previa');
+      const resumenCambios = document.getElementById('resumen-cambios');
+      const listaCambios = document.getElementById('lista-cambios');
+      
+      // Manejar cambios en checkboxes de permisos
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="permiso-"]');
+      checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+          const areaId = (checkbox as HTMLInputElement).id.split('-')[1];
+          const configDiv = document.getElementById(`config-${areaId}`);
+          
+          if (configDiv) {
+            if ((checkbox as HTMLInputElement).checked) {
+              configDiv.classList.remove('opacity-50');
+            } else {
+              configDiv.classList.add('opacity-50');
+            }
+          }
+        });
+      });
+      
+      // Vista previa de cambios
+      if (vistaPreviaBtn) {
+        vistaPreviaBtn.addEventListener('click', function() {
+          const cambios: string[] = [];
+          
+          checkboxes.forEach(checkbox => {
+            const areaId = (checkbox as HTMLInputElement).id.split('-')[1];
+            const areaNombre = document.querySelector(`#config-${areaId}`)?.closest('.border')?.querySelector('h3')?.textContent || `Área ${areaId}`;
+            
+            if ((checkbox as HTMLInputElement).checked) {
+              cambios.push(`✓ ${areaNombre}: Permisos habilitados`);
+            } else {
+              cambios.push(`✗ ${areaNombre}: Permisos deshabilitados`);
+            }
+          });
+          
+          if (listaCambios) {
+            listaCambios.innerHTML = cambios.map(cambio => `<p>${cambio}</p>`).join('');
+          }
+          
+          if (resumenCambios) {
+            resumenCambios.style.display = 'block';
+          }
+        });
+      }
+      
+      // Manejar envío del formulario
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Validar que al menos un área tenga permisos
+          const algunPermisoActivo = Array.from(checkboxes).some(cb => (cb as HTMLInputElement).checked);
+          
+          if (!algunPermisoActivo) {
+            alert('Debe habilitar permisos para al menos un área.');
+            return;
+          }
+          
+          // Validar fechas
+          const fechasInicio = document.querySelectorAll('input[type="date"]');
+          let fechasValidas = true;
+          
+          fechasInicio.forEach((fechaInput, index) => {
+            if (index % 2 === 0) { // Fechas de inicio (pares)
+              const fechaInicio = (fechaInput as HTMLInputElement).value;
+              const fechaFin = (fechasInicio[index + 1] as HTMLInputElement)?.value;
+              
+              if (fechaInicio && fechaFin && new Date(fechaInicio) > new Date(fechaFin)) {
+                fechasValidas = false;
+              }
+            }
+          });
+          
+          if (!fechasValidas) {
+            alert('Las fechas de inicio no pueden ser posteriores a las fechas de vencimiento.');
+            return;
+          }
+          
+          // Aquí se enviarían los datos al servidor
+          console.log('Guardando permisos...');
+          
+          // Mostrar mensaje de éxito
+          alert('Permisos guardados correctamente');
+          
+          // Redirigir de vuelta a la lista
+          window.location.href = '/permisos';
+        });
+      }
+    });
+  </script>
+</Layout>

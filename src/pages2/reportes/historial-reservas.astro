@@ -1,0 +1,706 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para historial de reservas
+const historialReservas = [
+  {
+    id: 'RES-2024-001',
+    fecha: '2024-01-30',
+    horaInicio: '14:00',
+    horaFin: '16:00',
+    area: 'Piscina',
+    usuario: 'María González',
+    apartamento: '101-A',
+    tipoUsuario: 'Propietario',
+    estado: 'Completada',
+    costo: 15000,
+    observaciones: 'Reserva para evento familiar',
+    fechaReserva: '2024-01-28',
+    asistentes: 8
+  },
+  {
+    id: 'RES-2024-002',
+    fecha: '2024-01-29',
+    horaInicio: '18:00',
+    horaFin: '22:00',
+    area: 'Salón Social',
+    usuario: 'Carlos Rodríguez',
+    apartamento: '205-B',
+    tipoUsuario: 'Residente',
+    estado: 'Completada',
+    costo: 25000,
+    observaciones: 'Celebración de cumpleaños',
+    fechaReserva: '2024-01-25',
+    asistentes: 15
+  },
+  {
+    id: 'RES-2024-003',
+    fecha: '2024-01-28',
+    horaInicio: '16:00',
+    horaFin: '18:00',
+    area: 'Cancha de Tenis',
+    usuario: 'Ana Martínez',
+    apartamento: '302-C',
+    tipoUsuario: 'Propietario',
+    estado: 'Completada',
+    costo: 15000,
+    observaciones: 'Entrenamiento personal',
+    fechaReserva: '2024-01-26',
+    asistentes: 2
+  },
+  {
+    id: 'RES-2024-004',
+    fecha: '2024-01-27',
+    horaInicio: '06:00',
+    horaFin: '08:00',
+    area: 'Gimnasio',
+    usuario: 'Luis Fernández',
+    apartamento: '104-A',
+    tipoUsuario: 'Propietario',
+    estado: 'Completada',
+    costo: 10000,
+    observaciones: 'Rutina matutina',
+    fechaReserva: '2024-01-25',
+    asistentes: 1
+  },
+  {
+    id: 'RES-2024-005',
+    fecha: '2024-01-26',
+    horaInicio: '15:00',
+    horaFin: '17:00',
+    area: 'Piscina',
+    usuario: 'Patricia Silva',
+    apartamento: '401-D',
+    tipoUsuario: 'Residente',
+    estado: 'Completada',
+    costo: 15000,
+    observaciones: 'Terapia acuática',
+    fechaReserva: '2024-01-24',
+    asistentes: 3
+  },
+  {
+    id: 'RES-2024-006',
+    fecha: '2024-01-25',
+    horaInicio: '19:00',
+    horaFin: '23:00',
+    area: 'Salón Social',
+    usuario: 'Roberto Jiménez',
+    apartamento: '203-B',
+    tipoUsuario: 'Propietario',
+    estado: 'Completada',
+    costo: 30000,
+    observaciones: 'Reunión de consorcio',
+    fechaReserva: '2024-01-20',
+    asistentes: 25
+  },
+  {
+    id: 'RES-2024-007',
+    fecha: '2024-01-24',
+    horaInicio: '07:00',
+    horaFin: '09:00',
+    area: 'Gimnasio',
+    usuario: 'Elena Castro',
+    apartamento: '305-C',
+    tipoUsuario: 'Residente',
+    estado: 'Cancelada',
+    costo: 0,
+    observaciones: 'Cancelada por enfermedad',
+    fechaReserva: '2024-01-22',
+    asistentes: 0
+  },
+  {
+    id: 'RES-2024-008',
+    fecha: '2024-01-23',
+    horaInicio: '10:00',
+    horaFin: '12:00',
+    area: 'Piscina',
+    usuario: 'Miguel Torres',
+    apartamento: '102-A',
+    tipoUsuario: 'Propietario',
+    estado: 'Completada',
+    costo: 15000,
+    observaciones: 'Clases de natación',
+    fechaReserva: '2024-01-21',
+    asistentes: 4
+  },
+  {
+    id: 'RES-2024-009',
+    fecha: '2024-02-01',
+    horaInicio: '16:00',
+    horaFin: '18:00',
+    area: 'Terraza',
+    usuario: 'Carmen López',
+    apartamento: '501-E',
+    tipoUsuario: 'Propietario',
+    estado: 'Confirmada',
+    costo: 12000,
+    observaciones: 'Evento corporativo',
+    fechaReserva: '2024-01-30',
+    asistentes: 12
+  },
+  {
+    id: 'RES-2024-010',
+    fecha: '2024-02-02',
+    horaInicio: '20:00',
+    horaFin: '22:00',
+    area: 'Sala de Reuniones A1',
+    usuario: 'Diego Morales',
+    apartamento: '303-C',
+    tipoUsuario: 'Residente',
+    estado: 'Pendiente',
+    costo: 8000,
+    observaciones: 'Reunión de trabajo',
+    fechaReserva: '2024-01-31',
+    asistentes: 6
+  }
+];
+
+// Áreas disponibles para filtro
+const areasDisponibles = [
+  'Piscina',
+  'Salón Social',
+  'Gimnasio',
+  'Cancha de Tenis',
+  'Terraza',
+  'Sala de Reuniones A1'
+];
+
+// Estados de reserva
+const estadosReserva = [
+  'Completada',
+  'Confirmada',
+  'Pendiente',
+  'Cancelada'
+];
+
+// Estadísticas del historial
+const estadisticas = {
+  totalReservas: historialReservas.length,
+  reservasCompletadas: historialReservas.filter(r => r.estado === 'Completada').length,
+  reservasCanceladas: historialReservas.filter(r => r.estado === 'Cancelada').length,
+  ingresosTotales: historialReservas.filter(r => r.estado === 'Completada').reduce((sum, r) => sum + r.costo, 0),
+  promedioAsistentes: Math.round(historialReservas.filter(r => r.estado === 'Completada').reduce((sum, r) => sum + r.asistentes, 0) / historialReservas.filter(r => r.estado === 'Completada').length)
+};
+---
+
+<Layout title="Historial de Reservas">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Historial de Reservas</h1>
+            <p class="mt-2 text-gray-600">Consulta y seguimiento de todas las reservas del edificio</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/reportes" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Reportes
+            </a>
+            <button id="exportar-csv" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              Exportar CSV
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Estadísticas Rápidas -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-blue-600">{estadisticas.totalReservas}</p>
+            <p class="text-sm font-medium text-gray-600">Total Reservas</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-green-600">{estadisticas.reservasCompletadas}</p>
+            <p class="text-sm font-medium text-gray-600">Completadas</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-red-600">{estadisticas.reservasCanceladas}</p>
+            <p class="text-sm font-medium text-gray-600">Canceladas</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-purple-600">${estadisticas.ingresosTotales.toLocaleString()}</p>
+            <p class="text-sm font-medium text-gray-600">Ingresos</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-yellow-600">{estadisticas.promedioAsistentes}</p>
+            <p class="text-sm font-medium text-gray-600">Prom. Asistentes</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros y Búsqueda -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-6">
+        <div class="p-6">
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">Filtros de Búsqueda</h2>
+          <form class="space-y-4">
+            <!-- Primera fila de filtros -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Buscar por ID o Usuario</label>
+                <input 
+                  type="text" 
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                  placeholder="RES-2024-001 o María González"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Área Común</label>
+                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  <option value="">Todas las áreas</option>
+                  {areasDisponibles.map(area => (
+                    <option value={area}>{area}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Estado</label>
+                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  <option value="">Todos los estados</option>
+                  {estadosReserva.map(estado => (
+                    <option value={estado}>{estado}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Tipo de Usuario</label>
+                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  <option value="">Todos los tipos</option>
+                  <option value="propietario">Propietarios</option>
+                  <option value="residente">Residentes</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Segunda fila de filtros -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Fecha Desde</label>
+                <input 
+                  type="date" 
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                  value="2024-01-01"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Fecha Hasta</label>
+                <input 
+                  type="date" 
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                  value="2024-02-29"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Ordenar por</label>
+                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  <option value="fecha-desc">Fecha (más reciente)</option>
+                  <option value="fecha-asc">Fecha (más antigua)</option>
+                  <option value="usuario">Usuario</option>
+                  <option value="area">Área</option>
+                  <option value="costo">Costo</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                  Buscar
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tabla de Historial -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900">Historial de Reservas</h3>
+            <div class="text-sm text-gray-500">
+              Mostrando {historialReservas.length} de {historialReservas.length} reservas
+            </div>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID Reserva</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha y Hora</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Usuario</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Asistentes</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Costo</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                {historialReservas.map(reserva => (
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="text-sm font-medium text-gray-900">{reserva.id}</div>
+                      <div class="text-sm text-gray-500">Reservado: {new Date(reserva.fechaReserva).toLocaleDateString('es-ES')}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="text-sm font-medium text-gray-900">{new Date(reserva.fecha).toLocaleDateString('es-ES')}</div>
+                      <div class="text-sm text-gray-500">{reserva.horaInicio} - {reserva.horaFin}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="text-sm font-medium text-gray-900">{reserva.area}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="text-sm font-medium text-gray-900">{reserva.usuario}</div>
+                      <div class="text-sm text-gray-500">{reserva.apartamento} - {reserva.tipoUsuario}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        reserva.estado === 'Completada' ? 'bg-green-100 text-green-800' :
+                        reserva.estado === 'Confirmada' ? 'bg-blue-100 text-blue-800' :
+                        reserva.estado === 'Pendiente' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {reserva.estado}
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {reserva.asistentes}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      ${reserva.costo.toLocaleString()}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                      <button 
+                        class="text-blue-600 hover:text-blue-900 mr-3"
+                        onclick={`verDetalle('${reserva.id}')`}
+                      >
+                        Ver Detalle
+                      </button>
+                      {reserva.estado === 'Pendiente' && (
+                        <button class="text-red-600 hover:text-red-900">
+                          Cancelar
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Paginación -->
+          <div class="flex items-center justify-between mt-6">
+            <div class="flex items-center">
+              <span class="text-sm text-gray-700">Mostrando 1 a 10 de 10 resultados</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-500 bg-white hover:bg-gray-50" disabled>
+                Anterior
+              </button>
+              <button class="px-3 py-1 border border-blue-500 rounded-md text-sm text-white bg-blue-500">
+                1
+              </button>
+              <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-500 bg-white hover:bg-gray-50" disabled>
+                Siguiente
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Detalle de Reserva -->
+  <div id="modal-detalle" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-medium text-gray-900">Detalle de Reserva</h3>
+            <button id="cerrar-modal" class="text-gray-400 hover:text-gray-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="contenido-detalle" class="space-y-4">
+            <!-- El contenido se llenará dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Datos de historial de reservas disponibles en el cliente
+    const historialReservasClient = [
+      {
+        id: 'RES-2024-001',
+        fecha: '2024-01-30',
+        horaInicio: '14:00',
+        horaFin: '16:00',
+        area: 'Piscina',
+        usuario: 'María González',
+        apartamento: '101-A',
+        tipoUsuario: 'Propietario',
+        estado: 'Completada',
+        costo: 15000,
+        observaciones: 'Reserva para evento familiar',
+        fechaReserva: '2024-01-28',
+        asistentes: 8
+      },
+      {
+        id: 'RES-2024-002',
+        fecha: '2024-01-29',
+        horaInicio: '18:00',
+        horaFin: '22:00',
+        area: 'Salón Social',
+        usuario: 'Carlos Rodríguez',
+        apartamento: '205-B',
+        tipoUsuario: 'Residente',
+        estado: 'Completada',
+        costo: 25000,
+        observaciones: 'Celebración de cumpleaños',
+        fechaReserva: '2024-01-25',
+        asistentes: 15
+      },
+      {
+        id: 'RES-2024-003',
+        fecha: '2024-01-28',
+        horaInicio: '16:00',
+        horaFin: '18:00',
+        area: 'Cancha de Tenis',
+        usuario: 'Ana Martínez',
+        apartamento: '302-C',
+        tipoUsuario: 'Propietario',
+        estado: 'Completada',
+        costo: 15000,
+        observaciones: 'Entrenamiento personal',
+        fechaReserva: '2024-01-26',
+        asistentes: 2
+      },
+      {
+        id: 'RES-2024-004',
+        fecha: '2024-01-27',
+        horaInicio: '06:00',
+        horaFin: '08:00',
+        area: 'Gimnasio',
+        usuario: 'Luis Fernández',
+        apartamento: '104-A',
+        tipoUsuario: 'Propietario',
+        estado: 'Completada',
+        costo: 10000,
+        observaciones: 'Rutina matutina',
+        fechaReserva: '2024-01-25',
+        asistentes: 1
+      },
+      {
+        id: 'RES-2024-005',
+        fecha: '2024-01-26',
+        horaInicio: '15:00',
+        horaFin: '17:00',
+        area: 'Piscina',
+        usuario: 'Patricia Silva',
+        apartamento: '401-D',
+        tipoUsuario: 'Residente',
+        estado: 'Completada',
+        costo: 15000,
+        observaciones: 'Terapia acuática',
+        fechaReserva: '2024-01-24',
+        asistentes: 3
+      },
+      {
+        id: 'RES-2024-006',
+        fecha: '2024-01-25',
+        horaInicio: '19:00',
+        horaFin: '23:00',
+        area: 'Salón Social',
+        usuario: 'Roberto Jiménez',
+        apartamento: '203-B',
+        tipoUsuario: 'Propietario',
+        estado: 'Completada',
+        costo: 30000,
+        observaciones: 'Reunión de consorcio',
+        fechaReserva: '2024-01-20',
+        asistentes: 25
+      },
+      {
+        id: 'RES-2024-007',
+        fecha: '2024-01-24',
+        horaInicio: '07:00',
+        horaFin: '09:00',
+        area: 'Gimnasio',
+        usuario: 'Elena Castro',
+        apartamento: '305-C',
+        tipoUsuario: 'Residente',
+        estado: 'Cancelada',
+        costo: 0,
+        observaciones: 'Cancelada por enfermedad',
+        fechaReserva: '2024-01-22',
+        asistentes: 0
+      },
+      {
+        id: 'RES-2024-008',
+        fecha: '2024-01-23',
+        horaInicio: '10:00',
+        horaFin: '12:00',
+        area: 'Piscina',
+        usuario: 'Miguel Torres',
+        apartamento: '102-A',
+        tipoUsuario: 'Propietario',
+        estado: 'Completada',
+        costo: 15000,
+        observaciones: 'Clases de natación',
+        fechaReserva: '2024-01-21',
+        asistentes: 4
+      },
+      {
+        id: 'RES-2024-009',
+        fecha: '2024-02-01',
+        horaInicio: '16:00',
+        horaFin: '18:00',
+        area: 'Terraza',
+        usuario: 'Carmen López',
+        apartamento: '501-E',
+        tipoUsuario: 'Propietario',
+        estado: 'Confirmada',
+        costo: 12000,
+        observaciones: 'Evento corporativo',
+        fechaReserva: '2024-01-30',
+        asistentes: 12
+      },
+      {
+        id: 'RES-2024-010',
+        fecha: '2024-02-02',
+        horaInicio: '20:00',
+        horaFin: '22:00',
+        area: 'Sala de Reuniones A1',
+        usuario: 'Diego Morales',
+        apartamento: '303-C',
+        tipoUsuario: 'Residente',
+        estado: 'Pendiente',
+        costo: 8000,
+        observaciones: 'Reunión de trabajo',
+        fechaReserva: '2024-01-31',
+        asistentes: 6
+      }
+    ];
+
+    // Funcionalidad para ver detalle de reserva
+     function verDetalle(reservaId: string) {
+      const reserva = historialReservasClient.find(r => r.id === reservaId);
+      if (!reserva) return;
+      
+      const modal = document.getElementById('modal-detalle');
+      const contenido = document.getElementById('contenido-detalle');
+      
+      if (!modal || !contenido) return;
+      
+      contenido.innerHTML = `
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">ID de Reserva</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.id}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Estado</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.estado}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Fecha de Reserva</label>
+            <p class="mt-1 text-sm text-gray-900">${new Date(reserva.fecha).toLocaleDateString('es-ES')}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Horario</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.horaInicio} - ${reserva.horaFin}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Área</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.area}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Usuario</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.usuario}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Apartamento</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.apartamento}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Tipo de Usuario</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.tipoUsuario}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Número de Asistentes</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.asistentes}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Costo</label>
+            <p class="mt-1 text-sm text-gray-900">$${reserva.costo.toLocaleString()}</p>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-sm font-medium text-gray-700">Observaciones</label>
+            <p class="mt-1 text-sm text-gray-900">${reserva.observaciones}</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Fecha de Solicitud</label>
+            <p class="mt-1 text-sm text-gray-900">${new Date(reserva.fechaReserva).toLocaleDateString('es-ES')}</p>
+          </div>
+        </div>
+      `;
+      
+      modal.classList.remove('hidden');
+    }
+
+    // Cerrar modal
+    const cerrarModalBtn = document.getElementById('cerrar-modal');
+    if (cerrarModalBtn) {
+      cerrarModalBtn.addEventListener('click', function() {
+        const modal = document.getElementById('modal-detalle');
+        if (modal) {
+          modal.classList.add('hidden');
+        }
+      });
+    }
+
+    // Cerrar modal al hacer clic fuera
+    const modalDetalle = document.getElementById('modal-detalle');
+    if (modalDetalle) {
+      modalDetalle.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.add('hidden');
+        }
+      });
+    }
+
+    // Funcionalidad para exportar CSV
+    const exportarCsvBtn = document.getElementById('exportar-csv');
+    if (exportarCsvBtn) {
+      exportarCsvBtn.addEventListener('click', function() {
+        alert('Funcionalidad de exportación CSV en desarrollo');
+        // Aquí se implementaría la lógica para generar y descargar el CSV
+      });
+    }
+
+    // Funcionalidad para aplicar filtros
+    const formElement = document.querySelector('form');
+    if (formElement) {
+      formElement.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Filtros aplicados. En una implementación real, se actualizarían los datos.');
+        // Aquí se implementaría la lógica para filtrar los datos
+      });
+    }
+  </script>
+</Layout>

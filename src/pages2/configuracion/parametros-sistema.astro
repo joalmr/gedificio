@@ -1,0 +1,581 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Parámetros del Sistema">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Parámetros del Sistema</h1>
+            <p class="mt-2 text-gray-600">Configura aspectos operativos y técnicos del sistema</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/configuracion" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Configuración
+            </a>
+            <button id="guardar-parametros" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Guardar Cambios
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Estado del Sistema -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6 mb-8">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Estado del Sistema</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+            <div class="flex items-center">
+              <svg class="h-5 w-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-sm font-medium text-green-800">Sistema Operativo</span>
+            </div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div class="flex items-center">
+              <svg class="h-5 w-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+              </svg>
+              <span class="text-sm font-medium text-blue-800">Base de Datos</span>
+            </div>
+          </div>
+          <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <div class="flex items-center">
+              <svg class="h-5 w-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-sm font-medium text-yellow-800">Mantenimiento</span>
+            </div>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+            <div class="flex items-center">
+              <svg class="h-5 w-5 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              <span class="text-sm font-medium text-purple-800">Rendimiento</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-8">
+        <!-- Configuración General -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              Configuración General del Sistema
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Parámetros básicos de funcionamiento</p>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Configuración de Sesiones</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tiempo de sesión (minutos)</label>
+                    <input type="number" value="120" min="30" max="480" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Intentos de login fallidos permitidos</label>
+                    <input type="number" value="3" min="1" max="10" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tiempo de bloqueo (minutos)</label>
+                    <input type="number" value="15" min="5" max="60" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Configuración de Archivos</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tamaño máximo de archivo (MB)</label>
+                    <input type="number" value="10" min="1" max="100" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tipos de archivo permitidos</label>
+                    <input type="text" value="pdf,jpg,jpeg,png,doc,docx" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tiempo de retención de archivos (días)</label>
+                    <input type="number" value="365" min="30" max="2555" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configuración de Notificaciones -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4 19h6v-2H4v2zM4 15h8v-2H4v2zM4 11h8V9H4v2zM4 7h8V5H4v2z"></path>
+              </svg>
+              Sistema de Notificaciones
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Configuración global de notificaciones</p>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Configuración de Email</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Servidor SMTP</label>
+                    <input type="text" value="smtp.gmail.com" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Puerto SMTP</label>
+                    <input type="number" value="587" min="25" max="65535" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Email remitente</label>
+                    <input type="email" value="noreply@edificio.com" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="ssl-enabled" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    <label for="ssl-enabled" class="ml-2 block text-sm text-gray-900">Usar SSL/TLS</label>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Configuración de SMS</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Proveedor SMS</label>
+                    <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                      <option value="twilio">Twilio</option>
+                      <option value="nexmo">Nexmo</option>
+                      <option value="aws-sns">AWS SNS</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">API Key</label>
+                    <input type="password" value="••••••••••••••••" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Número remitente</label>
+                    <input type="text" value="+57123456789" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="sms-enabled" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    <label for="sms-enabled" class="ml-2 block text-sm text-gray-900">Habilitar SMS</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configuración de Seguridad -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-red-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+              </svg>
+              Configuración de Seguridad
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Parámetros de seguridad y privacidad</p>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Políticas de Contraseña</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Longitud mínima</label>
+                    <input type="number" value="8" min="6" max="20" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Días para expiración</label>
+                    <input type="number" value="90" min="30" max="365" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex items-center">
+                      <input type="checkbox" id="require-uppercase" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="require-uppercase" class="ml-2 block text-sm text-gray-900">Requerir mayúsculas</label>
+                    </div>
+                    <div class="flex items-center">
+                      <input type="checkbox" id="require-numbers" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="require-numbers" class="ml-2 block text-sm text-gray-900">Requerir números</label>
+                    </div>
+                    <div class="flex items-center">
+                      <input type="checkbox" id="require-symbols" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="require-symbols" class="ml-2 block text-sm text-gray-900">Requerir símbolos especiales</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Configuración de Auditoría</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Retención de logs (días)</label>
+                    <input type="number" value="180" min="30" max="2555" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Nivel de logging</label>
+                    <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                      <option value="error">Solo Errores</option>
+                      <option value="warning">Advertencias y Errores</option>
+                      <option value="info" selected>Información General</option>
+                      <option value="debug">Depuración Completa</option>
+                    </select>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex items-center">
+                      <input type="checkbox" id="log-logins" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="log-logins" class="ml-2 block text-sm text-gray-900">Registrar inicios de sesión</label>
+                    </div>
+                    <div class="flex items-center">
+                      <input type="checkbox" id="log-changes" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="log-changes" class="ml-2 block text-sm text-gray-900">Registrar cambios de datos</label>
+                    </div>
+                    <div class="flex items-center">
+                      <input type="checkbox" id="log-api" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="log-api" class="ml-2 block text-sm text-gray-900">Registrar llamadas API</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configuración de Rendimiento -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              Configuración de Rendimiento
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Optimización y límites del sistema</p>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Límites de Recursos</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Máximo usuarios concurrentes</label>
+                    <input type="number" value="500" min="50" max="5000" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Timeout de consultas (segundos)</label>
+                    <input type="number" value="30" min="10" max="300" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Límite de memoria por proceso (MB)</label>
+                    <input type="number" value="512" min="128" max="2048" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Configuración de Cache</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tiempo de cache (minutos)</label>
+                    <input type="number" value="60" min="5" max="1440" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tamaño máximo de cache (MB)</label>
+                    <input type="number" value="256" min="64" max="1024" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex items-center">
+                      <input type="checkbox" id="cache-enabled" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="cache-enabled" class="ml-2 block text-sm text-gray-900">Habilitar cache</label>
+                    </div>
+                    <div class="flex items-center">
+                      <input type="checkbox" id="cache-compression" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="cache-compression" class="ml-2 block text-sm text-gray-900">Comprimir cache</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configuración de Mantenimiento -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              Configuración de Mantenimiento
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Tareas automáticas y programadas</p>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Tareas Programadas</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Backup automático</label>
+                    <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                      <option value="daily">Diario</option>
+                      <option value="weekly" selected>Semanal</option>
+                      <option value="monthly">Mensual</option>
+                      <option value="disabled">Deshabilitado</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Limpieza de archivos temporales</label>
+                    <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                      <option value="daily" selected>Diario</option>
+                      <option value="weekly">Semanal</option>
+                      <option value="monthly">Mensual</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Optimización de base de datos</label>
+                    <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                      <option value="weekly">Semanal</option>
+                      <option value="monthly" selected>Mensual</option>
+                      <option value="quarterly">Trimestral</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Configuración de Backup</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Ubicación de backup</label>
+                    <input type="text" value="/var/backups/edificio" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Retención de backups (días)</label>
+                    <input type="number" value="30" min="7" max="365" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex items-center">
+                      <input type="checkbox" id="backup-compression" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="backup-compression" class="ml-2 block text-sm text-gray-900">Comprimir backups</label>
+                    </div>
+                    <div class="flex items-center">
+                      <input type="checkbox" id="backup-encryption" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                      <label for="backup-encryption" class="ml-2 block text-sm text-gray-900">Encriptar backups</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones Rápidas -->
+      <div class="mt-8 bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Acciones del Sistema</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <button id="test-email" class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            Probar Email
+          </button>
+          <button id="clear-cache" class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+            Limpiar Cache
+          </button>
+          <button id="backup-now" class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+            </svg>
+            Backup Manual
+          </button>
+          <button id="system-info" class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Info del Sistema
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Elementos del DOM
+    const btnGuardar = document.getElementById('guardar-parametros') as HTMLButtonElement | null;
+    const btnTestEmail = document.getElementById('test-email') as HTMLButtonElement | null;
+    const btnClearCache = document.getElementById('clear-cache') as HTMLButtonElement | null;
+    const btnBackupNow = document.getElementById('backup-now') as HTMLButtonElement | null;
+    const btnSystemInfo = document.getElementById('system-info') as HTMLButtonElement | null;
+
+    // Función para guardar parámetros
+    if (btnGuardar) {
+      btnGuardar.addEventListener('click', function(this: HTMLButtonElement) {
+        this.disabled = true;
+        this.textContent = 'Guardando...';
+        
+        // Simular guardado
+        setTimeout(() => {
+          alert('Parámetros del sistema guardados exitosamente');
+          this.disabled = false;
+          this.textContent = 'Guardar Cambios';
+        }, 2000);
+      });
+    }
+
+    // Función para probar email
+    if (btnTestEmail) {
+      btnTestEmail.addEventListener('click', function(this: HTMLButtonElement) {
+        this.disabled = true;
+        this.innerHTML = '<svg class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Enviando...';
+        
+        setTimeout(() => {
+          alert('Email de prueba enviado exitosamente');
+          this.disabled = false;
+          this.innerHTML = '<svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>Probar Email';
+        }, 3000);
+      });
+    }
+
+    // Función para limpiar cache
+    if (btnClearCache) {
+      btnClearCache.addEventListener('click', function(this: HTMLButtonElement) {
+        if (confirm('¿Está seguro de limpiar el cache del sistema?')) {
+          this.disabled = true;
+          this.innerHTML = '<svg class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Limpiando...';
+          
+          setTimeout(() => {
+            alert('Cache limpiado exitosamente');
+            this.disabled = false;
+            this.innerHTML = '<svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>Limpiar Cache';
+          }, 2000);
+        }
+      });
+    }
+
+    // Función para backup manual
+    if (btnBackupNow) {
+      btnBackupNow.addEventListener('click', function(this: HTMLButtonElement) {
+        if (confirm('¿Desea crear un backup manual del sistema?')) {
+          this.disabled = true;
+          this.innerHTML = '<svg class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Creando Backup...';
+          
+          setTimeout(() => {
+            alert('Backup creado exitosamente en /var/backups/edificio/manual_' + new Date().toISOString().slice(0, 10));
+            this.disabled = false;
+            this.innerHTML = '<svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path></svg>Backup Manual';
+          }, 5000);
+        }
+      });
+    }
+
+    // Función para mostrar información del sistema
+    if (btnSystemInfo) {
+      btnSystemInfo.addEventListener('click', function() {
+        const info = `
+Información del Sistema:
+
+• Versión: 2.1.0
+• Base de Datos: PostgreSQL 14.2
+• Servidor Web: Nginx 1.20
+• PHP: 8.1.0
+• Memoria Disponible: 2.1 GB
+• Espacio en Disco: 45.2 GB
+• Uptime: 15 días, 8 horas
+• Usuarios Activos: 127
+• Última Actualización: 2024-01-15
+        `;
+        alert(info);
+      });
+    }
+
+    // Validación de formularios
+    const numberInputs = document.querySelectorAll('input[type="number"]');
+    numberInputs.forEach((input: Element) => {
+      const inputElement = input as HTMLInputElement;
+      inputElement.addEventListener('change', function(this: HTMLInputElement) {
+        const min = parseFloat(this.min);
+        const max = parseFloat(this.max);
+        const value = parseFloat(this.value);
+        
+        if (value < min) {
+          this.value = min.toString();
+          alert(`El valor mínimo permitido es ${min}`);
+        } else if (value > max) {
+          this.value = max.toString();
+          alert(`El valor máximo permitido es ${max}`);
+        }
+      });
+    });
+
+    // Validación de email
+    const emailInputs = document.querySelectorAll('input[type="email"]');
+    emailInputs.forEach((input: Element) => {
+      const inputElement = input as HTMLInputElement;
+      inputElement.addEventListener('blur', function(this: HTMLInputElement) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (this.value && !emailRegex.test(this.value)) {
+          alert('Por favor ingrese un email válido');
+          this.focus();
+        }
+      });
+    });
+
+    // Funcionalidad de checkboxes dependientes
+    const cacheEnabled = document.getElementById('cache-enabled') as HTMLInputElement | null;
+    const cacheCompression = document.getElementById('cache-compression') as HTMLInputElement | null;
+    
+    if (cacheEnabled && cacheCompression) {
+      cacheEnabled.addEventListener('change', function(this: HTMLInputElement) {
+        if (!this.checked) {
+          cacheCompression.checked = false;
+          cacheCompression.disabled = true;
+        } else {
+          cacheCompression.disabled = false;
+        }
+      });
+    }
+
+    // Mostrar/ocultar campos de configuración según el estado
+    const smsEnabled = document.getElementById('sms-enabled') as HTMLInputElement | null;
+    if (smsEnabled) {
+      smsEnabled.addEventListener('change', function(this: HTMLInputElement) {
+        const parent = this.closest('.space-y-4');
+        if (parent) {
+          const smsFields = parent.querySelectorAll('input, select');
+          smsFields.forEach((field: Element) => {
+            const fieldElement = field as HTMLInputElement | HTMLSelectElement;
+            if (fieldElement !== this) {
+              fieldElement.disabled = !this.checked;
+              const htmlElement = fieldElement as HTMLElement;
+              if (!this.checked) {
+                htmlElement.style.opacity = '0.5';
+              } else {
+                htmlElement.style.opacity = '1';
+              }
+            }
+          });
+        }
+      });
+    }
+  </script>
+</Layout>

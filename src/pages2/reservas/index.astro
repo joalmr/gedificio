@@ -1,0 +1,1036 @@
+---
+import Layout from "../../layouts/Layout.astro";
+// import ListaReservas from "../components/ListaReservas.astro";
+import areascomunes from "../../collections/areas_comunes.json";
+import juegosareas from "../../collections/juegos_areas.json";
+import ListaReservas from "../../components/ListaReservas.astro";
+
+console.log({ areascomunes });
+console.log({ juegosareas });
+
+// Cargar datos del servidor
+const usuarioId = 1; // En producción vendría de la sesión del usuario
+const edificioId = 1;
+
+// Función para hacer fetch en el servidor
+async function fetchServerData(url: string) {
+  try {
+    const response = await fetch(`${Astro.url.origin}${url}`);
+    if (response.ok) {
+      return await response.json();
+    }
+    return [];
+  } catch (error) {
+    console.error("Error fetching data:", error);
+    return [];
+  }
+}
+
+// Cargar datos en el servidor
+// const [reservasData, areasData, juegosData] = await Promise.all([
+//   fetchServerData(`/api/reservas?usuario_id=${usuarioId}`),
+//   fetchServerData(`/api/areas-comunes?edificio_id=${edificioId}`),
+//   fetchServerData("/api/juegos"),
+// ]);
+
+// Filtrar datos activos
+// const reservas = reservasData || [];
+// const areasComunes = (areasData || []).filter((area: any) => area.activo);
+// const juegos = (juegosData || []).filter((juego: any) => juego.activo);
+
+// console.log({ reservas });
+---
+
+<Layout title="Reservas">
+  <div class="min-h-screen bg-base-200">
+    <!-- Header -->
+    <div class="hero bg-base-100 shadow-sm border-b border-base-300">
+      <div class="hero-content w-full max-w-7xl justify-between py-6">
+        <div class="text-left">
+          <h1 class="text-3xl font-bold flex items-center gap-3">
+            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4h3a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2h3z"></path>
+            </svg>
+            Reservas
+          </h1>
+          <p class="mt-1 text-sm opacity-70">
+            Gestiona tus reservas de áreas comunes
+          </p>
+        </div>
+        <button
+          id="btn-nueva-reserva"
+          class="btn btn-primary gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+          Nueva Reserva
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Filtros y Vista -->
+      <div class="card bg-base-100 shadow-sm mb-6">
+        <div class="card-body">
+          <h2 class="card-title text-lg flex items-center gap-2 mb-4">
+            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"></path>
+            </svg>
+            Filtros
+          </h2>
+          <div class="flex flex-wrap gap-4 items-end">
+            <!-- Filtros -->
+            <div class="form-control flex-1 min-w-64">
+              <label class="label">
+                <span class="label-text font-medium">Área común</span>
+              </label>
+              <select
+                id="filtro-area"
+                class="select select-bordered w-full"
+              >
+                <option disabled selected>Todas las áreas</option>
+                {
+                  areascomunes.map((area: any) => (
+                    <option value={area.id}>{area.nombre}</option>
+                  ))
+                }
+              </select>
+            </div>
+            <div class="form-control min-w-48">
+              <label class="label">
+                <span class="label-text font-medium">Estado</span>
+              </label>
+              <select
+                id="filtro-estado"
+                class="select select-bordered w-full"
+              >
+                <option disabled selected>Todos los estados</option>
+                <option value="confirmada">Confirmada</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="cancelada">Cancelada</option>
+              </select>
+            </div>
+            <div class="form-control min-w-48">
+              <label class="label">
+                <span class="label-text font-medium">Fecha desde</span>
+              </label>
+              <input
+                type="date"
+                id="filtro-fecha-desde"
+                class="input input-bordered w-full"
+              />
+            </div>
+            <div class="form-control min-w-48">
+              <label class="label">
+                <span class="label-text font-medium">Fecha hasta</span>
+              </label>
+              <input
+                type="date"
+                id="filtro-fecha-hasta"
+                class="input input-bordered w-full"
+              />
+            </div>
+
+            <!-- Toggle de Vista -->
+            <div class="join">
+              <input class="join-item btn" type="radio" name="vista" aria-label="Lista" id="vista-lista" checked />
+              <input class="join-item btn" type="radio" name="vista" aria-label="Calendario" id="vista-calendario" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista Lista -->
+      <div id="contenido-lista">
+        <ListaReservas reservas={[]} />
+      </div>
+
+      <!-- Vista Calendario -->
+      <div id="contenido-calendario" class="hidden">
+        <div class="card bg-base-100 shadow-sm">
+          <div class="card-body">
+            <div class="flex justify-between items-center mb-6">
+              <div class="flex items-center gap-4">
+                <button
+                  id="mes-anterior"
+                  class="btn btn-ghost btn-sm btn-circle"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 19l-7-7 7-7"></path>
+                  </svg>
+                </button>
+                <h2 id="mes-actual" class="text-xl font-bold">
+                </h2>
+                <button
+                  id="mes-siguiente"
+                  class="btn btn-ghost btn-sm btn-circle"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+              <button
+                id="hoy"
+                class="btn btn-outline btn-sm"
+              >
+                Hoy
+              </button>
+            </div>
+
+            <!-- Calendario -->
+            <div class="grid grid-cols-7 gap-1">
+              <!-- Días de la semana -->
+              <div class="p-2 text-center text-sm font-medium text-base-content/60">
+                Dom
+              </div>
+              <div class="p-2 text-center text-sm font-medium text-base-content/60">
+                Lun
+              </div>
+              <div class="p-2 text-center text-sm font-medium text-base-content/60">
+                Mar
+              </div>
+              <div class="p-2 text-center text-sm font-medium text-base-content/60">
+                Mié
+              </div>
+              <div class="p-2 text-center text-sm font-medium text-base-content/60">
+                Jue
+              </div>
+              <div class="p-2 text-center text-sm font-medium text-base-content/60">
+                Vie
+              </div>
+              <div class="p-2 text-center text-sm font-medium text-base-content/60">
+                Sáb
+              </div>
+
+              <!-- Días del calendario -->
+              <div id="dias-calendario" class="contents">
+                <!-- Los días se generarán dinámicamente -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // Interfaces
+  interface AreaComun {
+    id: number;
+    nombre: string;
+    descripcion?: string;
+    tipo_reserva: "dia_completo" | "por_horas";
+    horario_inicio: string;
+    horario_fin: string;
+    capacidad_maxima: number;
+    costo_dia?: number;
+    costo_hora?: number;
+    anticipacion_minima: number;
+    anticipacion_maxima: number;
+    duracion_minima?: number;
+    duracion_maxima?: number;
+    permite_juegos: boolean;
+    activo: boolean;
+  }
+
+  interface Juego {
+    id: number;
+    nombre: string;
+    area_id: number;
+    activo: boolean;
+  }
+
+  interface Reserva {
+    id: number;
+    area_id: number;
+    area_nombre: string;
+    usuario_id: number;
+    usuario_nombre: string;
+    fecha: string;
+    hora_inicio?: string;
+    hora_fin?: string;
+    tipo_reserva: "dia_completo" | "por_horas" | "juego_especifico";
+    juego_id?: number;
+    juego_nombre?: string;
+    numero_personas: number;
+    costo_total: number;
+    estado: "pendiente" | "confirmada" | "cancelada";
+    observaciones?: string;
+    fecha_creacion: string;
+  }
+
+  // Variables globales - datos definidos directamente en el script
+  const reservas: Reserva[] = [
+    {
+      id: 1,
+      area_id: 1,
+      area_nombre: "Piscina",
+      usuario_id: 1,
+      usuario_nombre: "Juan Pérez",
+      fecha: "2024-01-15",
+      hora_inicio: "10:00",
+      hora_fin: "12:00",
+      tipo_reserva: "por_horas",
+      juego_id: 1,
+      juego_nombre: "Mesa de Ping Pong",
+      numero_personas: 4,
+      costo_total: 50000,
+      estado: "confirmada",
+      observaciones: "Reserva familiar",
+      fecha_creacion: "2024-01-10T09:00:00Z",
+    },
+  ];
+  const areasComunes: AreaComun[] = [
+    {
+      id: 1,
+      nombre: "Piscina",
+      activo: true,
+      tipo_reserva: "por_horas",
+      horario_inicio: "06:00",
+      horario_fin: "22:00",
+      capacidad_maxima: 20,
+      costo_hora: 15000,
+      costo_dia: 80000,
+      anticipacion_minima: 1,
+      anticipacion_maxima: 30,
+      permite_juegos: false,
+    },
+    {
+      id: 2,
+      nombre: "Salón de Eventos",
+      activo: true,
+      tipo_reserva: "dia_completo",
+      horario_inicio: "08:00",
+      horario_fin: "23:00",
+      capacidad_maxima: 50,
+      costo_dia: 150000,
+      anticipacion_minima: 7,
+      anticipacion_maxima: 60,
+      permite_juegos: false,
+    },
+    {
+      id: 3,
+      nombre: "Cancha de Tenis",
+      activo: true,
+      tipo_reserva: "por_horas",
+      horario_inicio: "06:00",
+      horario_fin: "21:00",
+      capacidad_maxima: 4,
+      costo_hora: 20000,
+      anticipacion_minima: 1,
+      anticipacion_maxima: 15,
+      permite_juegos: false,
+    },
+  ];
+  const juegos: Juego[] = [
+    { id: 1, nombre: "Mesa de Ping Pong", area_id: 5, activo: true },
+    { id: 2, nombre: "Mesa de Billar", area_id: 5, activo: true },
+  ];
+  let reservasJS: Reserva[] = reservas;
+  let areasComunesJS: AreaComun[] = areasComunes;
+  let juegosJS: Juego[] = juegos;
+  let reservaEditando: Reserva | null = null;
+  let vistaActual: "lista" | "calendario" = "lista";
+  let fechaCalendario = new Date();
+  const usuarioId = 1; // En producción vendría de la sesión del usuario
+  const edificioId = 1;
+
+  // Elementos del DOM
+  const listaReservas = document.getElementById("lista-reservas");
+  const loading = document.getElementById("loading");
+  const emptyState = document.getElementById("empty-state");
+  const formReserva = document.getElementById(
+    "form-reserva",
+  ) as HTMLFormElement;
+  const modalTitulo = document.getElementById("modal-titulo");
+  const contenidoLista = document.getElementById("contenido-lista");
+  const contenidoCalendario = document.getElementById("contenido-calendario");
+
+  // Event listeners
+  document.addEventListener("DOMContentLoaded", () => {
+    inicializarFechas();
+    // cargarDatos(); // Comentado - ahora los datos se cargan en el servidor
+    configurarEventListeners();
+  });
+
+  function configurarEventListeners() {
+    // Botones principales
+    document
+      .getElementById("btn-nueva-reserva")
+      ?.addEventListener(
+        "click",
+        () => (window.location.href = "/reservas/nueva-reserva"),
+      );
+    // document
+    //   .getElementById("btn-cerrar-modal")
+    //   ?.addEventListener("click", () => cerrarModal());
+    // document
+    //   .getElementById("btn-cancelar")
+    //   ?.addEventListener("click", () => cerrarModal());
+    // Formulario
+    // formReserva.addEventListener("submit", guardarReserva);
+
+    // Cambios en el formulario
+    document
+      .getElementById("reserva-area")
+      ?.addEventListener("change", onAreaChange);
+    document
+      .getElementById("reserva-tipo")
+      ?.addEventListener("change", onTipoChange);
+    document
+      .getElementById("reserva-fecha")
+      ?.addEventListener("change", validarDisponibilidad);
+    document
+      .getElementById("reserva-hora-inicio")
+      ?.addEventListener("change", calcularCosto);
+    document
+      .getElementById("reserva-hora-fin")
+      ?.addEventListener("change", calcularCosto);
+
+    // Filtros
+    document
+      .getElementById("filtro-area")
+      ?.addEventListener("change", filtrarReservas);
+    document
+      .getElementById("filtro-estado")
+      ?.addEventListener("change", filtrarReservas);
+    document
+      .getElementById("filtro-fecha-desde")
+      ?.addEventListener("change", filtrarReservas);
+    document
+      .getElementById("filtro-fecha-hasta")
+      ?.addEventListener("change", filtrarReservas);
+
+    // Toggle de vista
+    document
+      .getElementById("vista-lista")
+      ?.addEventListener("click", () => cambiarVista("lista"));
+    document
+      .getElementById("vista-calendario")
+      ?.addEventListener("click", () => cambiarVista("calendario"));
+
+    // Navegación del calendario
+    document
+      .getElementById("mes-anterior")
+      ?.addEventListener("click", () => navegarMes(-1));
+    document
+      .getElementById("mes-siguiente")
+      ?.addEventListener("click", () => navegarMes(1));
+    document.getElementById("hoy")?.addEventListener("click", () => irAHoy());
+  }
+
+  function inicializarFechas() {
+    const hoy = new Date().toISOString().split("T")[0];
+    const fechaDesde = document.getElementById(
+      "filtro-fecha-desde",
+    ) as HTMLInputElement;
+    const fechaHasta = document.getElementById(
+      "filtro-fecha-hasta",
+    ) as HTMLInputElement;
+    const fechaReserva = document.getElementById(
+      "reserva-fecha",
+    ) as HTMLInputElement;
+
+    if (fechaDesde) fechaDesde.value = hoy;
+    if (fechaReserva) fechaReserva.min = hoy;
+  }
+
+  // Funciones de carga dinámica eliminadas - ahora se usan datos del servidor
+
+  function mostrarReservas(reservasAMostrar: Reserva[]) {
+    if (reservasAMostrar.length === 0) {
+      emptyState?.classList.remove("hidden");
+      listaReservas!.innerHTML = "";
+      return;
+    }
+
+    emptyState?.classList.add("hidden");
+
+    listaReservas!.innerHTML = reservasAMostrar
+      .map((reserva) => {
+        const estadoColor = {
+          confirmada: "bg-green-100 text-green-800",
+          pendiente: "bg-yellow-100 text-yellow-800",
+          cancelada: "bg-red-100 text-red-800",
+        }[reserva.estado];
+
+        const fechaFormateada = new Date(reserva.fecha).toLocaleDateString(
+          "es-ES",
+          {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          },
+        );
+
+        return `
+        <div class="bg-white rounded-lg shadow-sm border p-6">
+          <div class="flex justify-between items-start">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <h3 class="text-lg font-semibold text-gray-900">${reserva.area_nombre}</h3>
+                <span class="px-2 py-1 text-xs font-medium rounded-full ${estadoColor}">
+                  ${reserva.estado.charAt(0).toUpperCase() + reserva.estado.slice(1)}
+                </span>
+                <span class="px-2 py-1 text-xs font-medium rounded-full ${
+                  reserva.tipo_reserva === "dia_completo"
+                    ? "bg-purple-100 text-purple-800"
+                    : reserva.tipo_reserva === "por_horas"
+                      ? "bg-blue-100 text-blue-800"
+                      : "bg-orange-100 text-orange-800"
+                }">
+                  ${
+                    reserva.tipo_reserva === "dia_completo"
+                      ? "Día completo"
+                      : reserva.tipo_reserva === "por_horas"
+                        ? "Por horas"
+                        : "Juego específico"
+                  }
+                </span>
+              </div>
+              
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm mb-4">
+                <div>
+                  <span class="font-medium text-gray-700">Fecha:</span>
+                  <p class="text-gray-600">${fechaFormateada}</p>
+                </div>
+                ${
+                  reserva.hora_inicio
+                    ? `
+                  <div>
+                    <span class="font-medium text-gray-700">Horario:</span>
+                    <p class="text-gray-600">${reserva.hora_inicio} - ${reserva.hora_fin}</p>
+                  </div>
+                `
+                    : ""
+                }
+                <div>
+                  <span class="font-medium text-gray-700">Personas:</span>
+                  <p class="text-gray-600">${reserva.numero_personas}</p>
+                </div>
+                <div>
+                  <span class="font-medium text-gray-700">Costo:</span>
+                  <p class="text-gray-600">$${reserva.costo_total.toLocaleString()}</p>
+                </div>
+              </div>
+              
+              ${
+                reserva.juego_nombre
+                  ? `
+                <div class="mb-3">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                    🎮 ${reserva.juego_nombre}
+                  </span>
+                </div>
+              `
+                  : ""
+              }
+              
+              ${
+                reserva.observaciones
+                  ? `
+                <p class="text-sm text-gray-600 italic">"${reserva.observaciones}"</p>
+              `
+                  : ""
+              }
+            </div>
+            
+            <div class="flex space-x-2 ml-4">
+              <button 
+                onclick="verDetalles(${reserva.id})" 
+                class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                title="Ver detalles"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </button>
+              ${
+                reserva.estado === "confirmada" ||
+                reserva.estado === "pendiente"
+                  ? `
+                <button 
+                  onclick="cancelarReserva(${reserva.id})" 
+                  class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  title="Cancelar reserva"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                  </svg>
+                </button>
+              `
+                  : ""
+              }
+            </div>
+          </div>
+        </div>
+      `;
+      })
+      .join("");
+  }
+
+  function cambiarVista(vista: "lista" | "calendario") {
+    vistaActual = vista;
+
+    const btnLista = document.getElementById("vista-lista");
+    const btnCalendario = document.getElementById("vista-calendario");
+
+    if (vista === "lista") {
+      btnLista?.classList.add("bg-white", "text-gray-900", "shadow-sm");
+      btnLista?.classList.remove("text-gray-500");
+      btnCalendario?.classList.remove("bg-white", "text-gray-900", "shadow-sm");
+      btnCalendario?.classList.add("text-gray-500");
+
+      contenidoLista?.classList.remove("hidden");
+      contenidoCalendario?.classList.add("hidden");
+
+      mostrarReservas(reservas);
+    } else {
+      btnCalendario?.classList.add("bg-white", "text-gray-900", "shadow-sm");
+      btnCalendario?.classList.remove("text-gray-500");
+      btnLista?.classList.remove("bg-white", "text-gray-900", "shadow-sm");
+      btnLista?.classList.add("text-gray-500");
+
+      contenidoCalendario?.classList.remove("hidden");
+      contenidoLista?.classList.add("hidden");
+
+      mostrarCalendario();
+    }
+  }
+
+  function mostrarCalendario() {
+    const mesActual = document.getElementById("mes-actual");
+    const diasCalendario = document.getElementById("dias-calendario");
+
+    if (!mesActual || !diasCalendario) return;
+
+    // Actualizar título del mes
+    mesActual.textContent = fechaCalendario.toLocaleDateString("es-ES", {
+      month: "long",
+      year: "numeric",
+    });
+
+    // Generar días del calendario
+    const primerDia = new Date(
+      fechaCalendario.getFullYear(),
+      fechaCalendario.getMonth(),
+      1,
+    );
+    const ultimoDia = new Date(
+      fechaCalendario.getFullYear(),
+      fechaCalendario.getMonth() + 1,
+      0,
+    );
+    const primerDiaSemana = primerDia.getDay();
+
+    let html = "";
+
+    // Días vacíos al inicio
+    for (let i = 0; i < primerDiaSemana; i++) {
+      html += '<div class="p-2 h-24"></div>';
+    }
+
+    // Días del mes
+    for (let dia = 1; dia <= ultimoDia.getDate(); dia++) {
+      const fecha = new Date(
+        fechaCalendario.getFullYear(),
+        fechaCalendario.getMonth(),
+        dia,
+      );
+      const fechaStr = fecha.toISOString().split("T")[0];
+      const reservasDelDia = reservasJS.filter((r) => r.fecha === fechaStr);
+      const esHoy = fecha.toDateString() === new Date().toDateString();
+
+      html += `
+        <div class="p-1 h-24 border border-gray-100 ${
+          esHoy ? "bg-blue-50" : "hover:bg-gray-50"
+        } cursor-pointer" onclick="seleccionarFecha('${fechaStr}')">
+          <div class="text-sm font-medium ${esHoy ? "text-blue-600" : "text-gray-900"}">
+            ${dia}
+          </div>
+          <div class="mt-1 space-y-1">
+            ${reservasDelDia
+              .slice(0, 2)
+              .map(
+                (reserva) => `
+              <div class="text-xs px-1 py-0.5 rounded text-white ${
+                reserva.estado === "confirmada"
+                  ? "bg-green-500"
+                  : reserva.estado === "pendiente"
+                    ? "bg-yellow-500"
+                    : "bg-red-500"
+              }" title="${reserva.area_nombre}">
+                ${reserva.area_nombre.substring(0, 8)}${reserva.area_nombre.length > 8 ? "..." : ""}
+              </div>
+            `,
+              )
+              .join("")}
+            ${
+              reservasDelDia.length > 2
+                ? `
+              <div class="text-xs text-gray-500">+${reservasDelDia.length - 2} más</div>
+            `
+                : ""
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    diasCalendario.innerHTML = html;
+  }
+
+  function navegarMes(direccion: number) {
+    fechaCalendario.setMonth(fechaCalendario.getMonth() + direccion);
+    mostrarCalendario();
+  }
+
+  function irAHoy() {
+    fechaCalendario = new Date();
+    mostrarCalendario();
+  }
+
+  function seleccionarFecha(fecha: string) {
+    const fechaInput = document.getElementById(
+      "reserva-fecha",
+    ) as HTMLInputElement;
+    if (fechaInput) {
+      fechaInput.value = fecha;
+    }
+    abrirModalNuevaReserva();
+  }
+
+  function abrirModalNuevaReserva() {
+    reservaEditando = null;
+    modalTitulo!.textContent = "Nueva Reserva";
+    formReserva.reset();
+
+    // Configurar fecha mínima
+    const fechaInput = document.getElementById(
+      "reserva-fecha",
+    ) as HTMLInputElement;
+    if (fechaInput) {
+      fechaInput.min = new Date().toISOString().split("T")[0];
+    }
+
+    ocultarCamposCondicionales();
+    // modalReserva?.classList.remove("hidden");
+  }
+
+  function onAreaChange() {
+    const areaId = parseInt(
+      (document.getElementById("reserva-area") as HTMLSelectElement).value,
+    );
+    const area = areasComunes.find((a) => a.id === areaId);
+
+    if (area) {
+      mostrarInfoArea(area);
+      configurarTiposReserva(area);
+      configurarJuegos(area);
+    } else {
+      ocultarCamposCondicionales();
+    }
+  }
+
+  function mostrarInfoArea(area: AreaComun) {
+    const infoArea = document.getElementById("info-area");
+    const detallesArea = document.getElementById("detalles-area");
+
+    if (infoArea && detallesArea) {
+      detallesArea.innerHTML = `
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <strong>Horario:</strong> ${area.horario_inicio} - ${area.horario_fin}
+          </div>
+          <div>
+            <strong>Capacidad:</strong> ${area.capacidad_maxima} personas
+          </div>
+          <div>
+            <strong>Anticipación:</strong> ${area.anticipacion_minima}h - ${area.anticipacion_maxima}h
+          </div>
+          <div>
+            <strong>Costo:</strong> 
+            ${
+              area.tipo_reserva === "dia_completo"
+                ? `$${area.costo_dia?.toLocaleString() || 0}/día`
+                : `$${area.costo_hora?.toLocaleString() || 0}/hora`
+            }
+          </div>
+        </div>
+        ${area.descripcion ? `<p class="mt-2">${area.descripcion}</p>` : ""}
+      `;
+      infoArea.classList.remove("hidden");
+    }
+  }
+
+  function configurarTiposReserva(area: AreaComun) {
+    const selectTipo = document.getElementById(
+      "reserva-tipo",
+    ) as HTMLSelectElement;
+
+    if (selectTipo) {
+      let opciones = '<option value="">Seleccionar tipo</option>';
+
+      if (area.tipo_reserva === "dia_completo") {
+        opciones += '<option value="dia_completo">Día completo</option>';
+      } else if (area.tipo_reserva === "por_horas") {
+        opciones += '<option value="por_horas">Por horas</option>';
+      }
+
+      if (area.permite_juegos) {
+        opciones +=
+          '<option value="juego_especifico">Juego específico</option>';
+      }
+
+      selectTipo.innerHTML = opciones;
+    }
+  }
+
+  function configurarJuegos(area: AreaComun) {
+    const selectJuego = document.getElementById(
+      "reserva-juego",
+    ) as HTMLSelectElement;
+
+    if (selectJuego) {
+      const juegosArea = juegos.filter((j) => j.area_id === area.id);
+
+      selectJuego.innerHTML =
+        '<option value="">Sin juego específico</option>' +
+        juegosArea
+          .map(
+            (juego) => `<option value="${juego.id}">${juego.nombre}</option>`,
+          )
+          .join("");
+    }
+  }
+
+  function onTipoChange() {
+    const tipo = (document.getElementById("reserva-tipo") as HTMLSelectElement)
+      .value;
+    const camposHoras = document.getElementById("campos-horas");
+    const campoJuego = document.getElementById("campo-juego");
+
+    if (tipo === "por_horas" || tipo === "juego_especifico") {
+      camposHoras?.classList.remove("hidden");
+    } else {
+      camposHoras?.classList.add("hidden");
+    }
+
+    if (tipo === "juego_especifico") {
+      campoJuego?.classList.remove("hidden");
+    } else {
+      campoJuego?.classList.add("hidden");
+    }
+
+    calcularCosto();
+  }
+
+  function ocultarCamposCondicionales() {
+    document.getElementById("info-area")?.classList.add("hidden");
+    document.getElementById("campos-horas")?.classList.add("hidden");
+    document.getElementById("campo-juego")?.classList.add("hidden");
+    document.getElementById("resumen-costo")?.classList.add("hidden");
+  }
+
+  async function validarDisponibilidad() {
+    // Implementar validación de disponibilidad
+    calcularCosto();
+  }
+
+  function calcularCosto() {
+    const areaId = parseInt(
+      (document.getElementById("reserva-area") as HTMLSelectElement).value,
+    );
+    const tipo = (document.getElementById("reserva-tipo") as HTMLSelectElement)
+      .value;
+    const horaInicio = (
+      document.getElementById("reserva-hora-inicio") as HTMLInputElement
+    ).value;
+    const horaFin = (
+      document.getElementById("reserva-hora-fin") as HTMLInputElement
+    ).value;
+
+    const area = areasComunes.find((a) => a.id === areaId);
+    if (!area || !tipo) return;
+
+    let costo = 0;
+    let detalles = "";
+
+    if (tipo === "dia_completo") {
+      costo = area.costo_dia || 0;
+      detalles = `Día completo: $${costo.toLocaleString()}`;
+    } else if (
+      (tipo === "por_horas" || tipo === "juego_especifico") &&
+      horaInicio &&
+      horaFin
+    ) {
+      const inicio = new Date(`2000-01-01T${horaInicio}`);
+      const fin = new Date(`2000-01-01T${horaFin}`);
+      const horas = (fin.getTime() - inicio.getTime()) / (1000 * 60 * 60);
+
+      if (horas > 0) {
+        costo = horas * (area.costo_hora || 0);
+        detalles = `${horas} hora(s) × $${(area.costo_hora || 0).toLocaleString()} = $${costo.toLocaleString()}`;
+      }
+    }
+
+    if (costo > 0) {
+      const resumenCosto = document.getElementById("resumen-costo");
+      const detallesCosto = document.getElementById("detalles-costo");
+
+      if (resumenCosto && detallesCosto) {
+        detallesCosto.innerHTML = `
+          <div class="flex justify-between">
+            <span>${detalles}</span>
+            <span class="font-semibold">$${costo.toLocaleString()}</span>
+          </div>
+        `;
+        resumenCosto.classList.remove("hidden");
+      }
+    } else {
+      document.getElementById("resumen-costo")?.classList.add("hidden");
+    }
+  }
+
+  // async function guardarReserva(e: Event) {
+  //   e.preventDefault();
+
+  //   try {
+  //     const formData = new FormData(formReserva);
+  //     const data = {
+  //       area_id: parseInt(formData.get("area_id") as string),
+  //       usuario_id: usuarioId,
+  //       fecha: formData.get("fecha") as string,
+  //       tipo_reserva: formData.get("tipo_reserva") as string,
+  //       numero_personas: parseInt(formData.get("numero_personas") as string),
+  //       observaciones: (formData.get("observaciones") as string) || undefined,
+  //     };
+
+  //     // Agregar campos específicos según tipo
+  //     if (
+  //       data.tipo_reserva === "por_horas" ||
+  //       data.tipo_reserva === "juego_especifico"
+  //     ) {
+  //       Object.assign(data, {
+  //         hora_inicio: formData.get("hora_inicio") as string,
+  //         hora_fin: formData.get("hora_fin") as string,
+  //       });
+  //     }
+
+  //     if (data.tipo_reserva === "juego_especifico") {
+  //       const juegoId = formData.get("juego_id") as string;
+  //       if (juegoId) {
+  //         Object.assign(data, { juego_id: parseInt(juegoId) });
+  //       }
+  //     }
+
+  //     let response;
+  //     if (reservaEditando) {
+  //       response = await fetch(`/api/reservas?id=${reservaEditando.id}`, {
+  //         method: "PUT",
+  //         headers: { "Content-Type": "application/json" },
+  //         body: JSON.stringify(data),
+  //       });
+  //     } else {
+  //       response = await fetch("/api/reservas", {
+  //         method: "POST",
+  //         headers: { "Content-Type": "application/json" },
+  //         body: JSON.stringify(data),
+  //       });
+  //     }
+
+  //     const result = await response.json();
+
+  //     if (response.ok) {
+  //       mostrarExito(
+  //         reservaEditando
+  //           ? "Reserva actualizada correctamente"
+  //           : "Reserva creada correctamente",
+  //       );
+  //       // cerrarModal();
+  //       // cargarReservas(); // Comentado - se necesita recargar la página para ver cambios
+  //       window.location.reload();
+  //     } else {
+  //       throw new Error(result.error || "Error al guardar la reserva");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error:", error);
+  //     mostrarError(
+  //       error instanceof Error ? error.message : "Error desconocido",
+  //     );
+  //   }
+  // }
+
+  function filtrarReservas() {
+    const areaId = (document.getElementById("filtro-area") as HTMLSelectElement)
+      ?.value;
+    const estado = (
+      document.getElementById("filtro-estado") as HTMLSelectElement
+    )?.value;
+    const fechaDesde = (
+      document.getElementById("filtro-fecha-desde") as HTMLInputElement
+    )?.value;
+    const fechaHasta = (
+      document.getElementById("filtro-fecha-hasta") as HTMLInputElement
+    )?.value;
+
+    const reservasFiltradas = reservas.filter((reserva) => {
+      const coincideArea = !areaId || reserva.area_id.toString() === areaId;
+      const coincideEstado = !estado || reserva.estado === estado;
+      const coincideFechaDesde = !fechaDesde || reserva.fecha >= fechaDesde;
+      const coincideFechaHasta = !fechaHasta || reserva.fecha <= fechaHasta;
+
+      return (
+        coincideArea &&
+        coincideEstado &&
+        coincideFechaDesde &&
+        coincideFechaHasta
+      );
+    });
+
+    if (vistaActual === "lista") {
+      mostrarReservas(reservasFiltradas);
+    } else {
+      mostrarCalendario();
+    }
+  }
+
+  // function cerrarModal() {
+  //   // modalReserva?.classList.add("hidden");
+  //   reservaEditando = null;
+  // }
+
+  function mostrarExito(mensaje: string) {
+    // Implementar notificación de éxito
+    alert(mensaje); // Temporal
+  }
+
+  function mostrarError(mensaje: string) {
+    // Implementar notificación de error
+    alert("Error: " + mensaje); // Temporal
+  }
+</script>

@@ -1,0 +1,359 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para notificaciones
+const notificaciones = [
+  {
+    id: 1,
+    tipo: 'reserva',
+    titulo: 'Reserva confirmada',
+    mensaje: 'Tu reserva para la piscina el 15 de marzo de 2024 a las 10:00 AM ha sido confirmada.',
+    fecha: '2024-03-10T14:30:00Z',
+    leida: false,
+    icono: 'check-circle',
+    color: 'success'
+  },
+  {
+    id: 2,
+    tipo: 'mantenimiento',
+    titulo: 'Mantenimiento programado',
+    mensaje: 'El gimnasio estará cerrado por mantenimiento el 20 de marzo de 2024 de 8:00 AM a 12:00 PM.',
+    fecha: '2024-03-09T09:15:00Z',
+    leida: false,
+    icono: 'wrench',
+    color: 'warning'
+  },
+  {
+    id: 3,
+    tipo: 'pago',
+    titulo: 'Pago procesado',
+    mensaje: 'Tu pago de $50.000 por el uso del salón social ha sido procesado exitosamente.',
+    fecha: '2024-03-08T16:45:00Z',
+    leida: true,
+    icono: 'credit-card',
+    color: 'info'
+  },
+  {
+    id: 4,
+    tipo: 'cancelacion',
+    titulo: 'Reserva cancelada',
+    mensaje: 'Tu reserva para la cancha de tenis del 18 de marzo ha sido cancelada debido a condiciones climáticas.',
+    fecha: '2024-03-07T11:20:00Z',
+    leida: true,
+    icono: 'x-circle',
+    color: 'error'
+  },
+  {
+    id: 5,
+    tipo: 'recordatorio',
+    titulo: 'Recordatorio de reserva',
+    mensaje: 'Recuerda que tienes una reserva mañana en el salón social de 6:00 PM a 10:00 PM.',
+    fecha: '2024-03-06T18:00:00Z',
+    leida: false,
+    icono: 'bell',
+    color: 'primary'
+  },
+  {
+    id: 6,
+    tipo: 'sistema',
+    titulo: 'Actualización del sistema',
+    mensaje: 'El sistema de reservas estará en mantenimiento el 25 de marzo de 2:00 AM a 4:00 AM.',
+    fecha: '2024-03-05T12:30:00Z',
+    leida: true,
+    icono: 'cog',
+    color: 'neutral'
+  }
+];
+
+// Función para formatear fecha
+function formatearFecha(fecha: string): string {
+  const date = new Date(fecha);
+  return date.toLocaleDateString('es-ES', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+// Función para obtener el color del badge
+function obtenerColorBadge(tipo: string): string {
+  const colores: { [key: string]: string } = {
+    'reserva': 'badge-success',
+    'mantenimiento': 'badge-warning',
+    'pago': 'badge-info',
+    'cancelacion': 'badge-error',
+    'recordatorio': 'badge-primary',
+    'sistema': 'badge-neutral'
+  };
+  return colores[tipo] || 'badge-neutral';
+}
+
+// Función para obtener el ícono SVG
+function obtenerIcono(icono: string): string {
+  const iconos: { [key: string]: string } = {
+    'check-circle': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>',
+    'wrench': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>',
+    'credit-card': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>',
+    'x-circle': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>',
+    'bell': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>',
+    'cog': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>'
+  };
+  return iconos[icono] || iconos['bell'];
+}
+---
+
+<Layout title="Notificaciones">
+  <div class="min-h-screen bg-base-200">
+    <!-- Header -->
+    <div class="hero bg-base-100 shadow-sm mb-8">
+      <div class="hero-content text-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between w-full">
+          <div class="text-left">
+            <h1 class="text-3xl font-bold flex items-center gap-3">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+              </svg>
+              Notificaciones
+            </h1>
+            <p class="mt-2 text-base-content/70">Mantente al día con todas las actualizaciones importantes</p>
+          </div>
+          <nav class="flex gap-2">
+            <a href="/notificaciones/configuracion" class="btn btn-outline btn-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+              </svg>
+              Configurar
+            </a>
+            <button id="marcar-todas-leidas" class="btn btn-primary btn-sm">
+              Marcar todas como leídas
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Filtros -->
+      <div class="card bg-base-100 shadow border border-base-300 mb-6">
+        <div class="card-body">
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Filtrar por tipo:</span>
+              </label>
+              <select id="filtro-tipo" class="select select-bordered select-sm">
+                <option value="">Todas</option>
+                <option value="reserva">Reservas</option>
+                <option value="mantenimiento">Mantenimiento</option>
+                <option value="pago">Pagos</option>
+                <option value="cancelacion">Cancelaciones</option>
+                <option value="recordatorio">Recordatorios</option>
+                <option value="sistema">Sistema</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Estado:</span>
+              </label>
+              <select id="filtro-estado" class="select select-bordered select-sm">
+                <option value="">Todas</option>
+                <option value="no-leida">No leídas</option>
+                <option value="leida">Leídas</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2 mt-6">
+              <span class="text-sm text-base-content/70">
+                {notificaciones.filter(n => !n.leida).length} sin leer de {notificaciones.length} total
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Notificaciones -->
+      <div class="space-y-4">
+        {notificaciones.map((notificacion) => (
+          <div class={`card bg-base-100 shadow border transition-all duration-200 hover:shadow-lg ${
+            !notificacion.leida ? 'border-primary/30 bg-primary/5' : 'border-base-300'
+          }`}>
+            <div class="card-body">
+              <div class="flex items-start gap-4">
+                <!-- Ícono -->
+                <div class={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
+                  notificacion.color === 'success' ? 'bg-success/20 text-success' :
+                  notificacion.color === 'warning' ? 'bg-warning/20 text-warning' :
+                  notificacion.color === 'info' ? 'bg-info/20 text-info' :
+                  notificacion.color === 'error' ? 'bg-error/20 text-error' :
+                  notificacion.color === 'primary' ? 'bg-primary/20 text-primary' :
+                  'bg-neutral/20 text-neutral'
+                }`}>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <Fragment set:html={obtenerIcono(notificacion.icono)} />
+                  </svg>
+                </div>
+
+                <!-- Contenido -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 mb-1">
+                        <h3 class={`font-semibold ${!notificacion.leida ? 'text-primary' : 'text-base-content'}`}>
+                          {notificacion.titulo}
+                        </h3>
+                        <span class={`badge badge-sm ${obtenerColorBadge(notificacion.tipo)}`}>
+                          {notificacion.tipo.charAt(0).toUpperCase() + notificacion.tipo.slice(1)}
+                        </span>
+                        {!notificacion.leida && (
+                          <span class="w-2 h-2 bg-primary rounded-full"></span>
+                        )}
+                      </div>
+                      <p class="text-sm text-base-content/70 mb-2">
+                        {notificacion.mensaje}
+                      </p>
+                      <p class="text-xs text-base-content/50">
+                        {formatearFecha(notificacion.fecha)}
+                      </p>
+                    </div>
+
+                    <!-- Acciones -->
+                    <div class="flex items-center gap-2">
+                      {!notificacion.leida && (
+                        <button 
+                          class="btn btn-square btn-primary marcar-leida-btn" 
+                          data-notificacion-id={notificacion.id}
+                          title="Marcar como leída"
+                        >
+                          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-check"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>
+                        </button>
+                      )}
+                      <div class="dropdown relative inline-flex">
+  <button id="dropdown-menu-icon" type="button" class="dropdown-toggle btn btn-square btn-primary" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
+    <span class="icon-[tabler--dots-vertical] size-6"></span>
+  </button>
+  <ul class="dropdown-menu dropdown-open:opacity-100 hidden min-w-60" role="menu" aria-orientation="vertical" aria-labelledby="dropdown-menu-icon">
+    <li><a class="dropdown-item" href="#">
+      <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-archive"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" /><path d="M10 12l4 0" /></svg>
+      Archivar</a></li>
+    <li><a class="dropdown-item" href="#">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                              </svg>
+      Eliminar</a></li>
+  </ul>
+</div>
+                    
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Paginación -->
+      <div class="flex justify-center mt-8">
+        <div class="join">
+          <button class="join-item btn btn-outline">«</button>
+          <button class="join-item btn btn-outline">Página 1</button>
+          <button class="join-item btn btn-outline">2</button>
+          <button class="join-item btn btn-outline">3</button>
+          <button class="join-item btn btn-outline">»</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const marcarTodasLeidasBtn = document.getElementById('marcar-todas-leidas');
+      const marcarLeidaBtns = document.querySelectorAll('.marcar-leida-btn');
+      const archivarBtns = document.querySelectorAll('.archivar-btn');
+      const eliminarBtns = document.querySelectorAll('.eliminar-btn');
+      const filtroTipo = document.getElementById('filtro-tipo') as HTMLSelectElement;
+      const filtroEstado = document.getElementById('filtro-estado') as HTMLSelectElement;
+
+      // Marcar todas como leídas
+      if (marcarTodasLeidasBtn) {
+        marcarTodasLeidasBtn.addEventListener('click', function() {
+          if (confirm('¿Marcar todas las notificaciones como leídas?')) {
+            console.log('Marcando todas las notificaciones como leídas');
+            // Aquí iría la lógica para marcar todas como leídas
+            location.reload();
+          }
+        });
+      }
+
+      // Marcar notificación individual como leída
+      marcarLeidaBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const notificacionId = (btn as HTMLElement).dataset.notificacionId;
+          console.log('Marcando notificación como leída:', notificacionId);
+          
+          // Actualizar visualmente
+          const card = btn.closest('.card');
+          if (card) {
+            card.classList.remove('border-primary/30', 'bg-primary/5');
+            card.classList.add('border-base-300');
+            btn.remove();
+          }
+        });
+      });
+
+      // Archivar notificación
+      archivarBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const notificacionId = (btn as HTMLElement).dataset.notificacionId;
+          console.log('Archivando notificación:', notificacionId);
+          
+          const card = btn.closest('.card') as HTMLElement;
+          if (card) {
+            card.style.opacity = '0.5';
+            setTimeout(() => {
+              card.remove();
+            }, 300);
+          }
+        });
+      });
+
+      // Eliminar notificación
+      eliminarBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const notificacionId = (btn as HTMLElement).dataset.notificacionId;
+          
+          if (confirm('¿Estás seguro de que quieres eliminar esta notificación?')) {
+            console.log('Eliminando notificación:', notificacionId);
+            
+            const card = btn.closest('.card') as HTMLElement;
+            if (card) {
+              card.style.opacity = '0';
+              setTimeout(() => {
+                card.remove();
+              }, 300);
+            }
+          }
+        });
+      });
+
+      // Filtros
+      function aplicarFiltros() {
+        const tipoSeleccionado = filtroTipo?.value || '';
+        const estadoSeleccionado = filtroEstado?.value || '';
+        
+        console.log('Aplicando filtros:', { tipo: tipoSeleccionado, estado: estadoSeleccionado });
+        // Aquí iría la lógica de filtrado
+      }
+
+      if (filtroTipo) {
+        filtroTipo.addEventListener('change', aplicarFiltros);
+      }
+      
+      if (filtroEstado) {
+        filtroEstado.addEventListener('change', aplicarFiltros);
+      }
+    });
+  </script>
+</Layout>

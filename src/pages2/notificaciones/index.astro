@@ -1,0 +1,328 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// Datos de ejemplo para notificaciones
+const notificaciones = [
+  {
+    id: 1,
+    tipo: "confirmacion",
+    titulo: "Reserva Confirmada",
+    mensaje:
+      "Tu reserva para el Salón de Eventos ha sido confirmada para el 15 de enero de 2024 de 14:00 a 18:00.",
+    fecha: "2024-01-10T10:30:00",
+    leida: false,
+    icono: "✅",
+    color: "green",
+  },
+  {
+    id: 2,
+    tipo: "recordatorio",
+    titulo: "Recordatorio de Reserva",
+    mensaje:
+      "Tu reserva en la Sala de Reuniones A1 es mañana a las 09:00. No olvides confirmar tu asistencia.",
+    fecha: "2024-01-09T18:00:00",
+    leida: true,
+    icono: "⏰",
+    color: "blue",
+  },
+  {
+    id: 3,
+    tipo: "cambio",
+    titulo: "Cambio en tu Reserva",
+    mensaje:
+      "La Sala de Reuniones B2 estará en mantenimiento. Tu reserva ha sido trasladada a la Sala B3.",
+    fecha: "2024-01-08T15:45:00",
+    leida: true,
+    icono: "🔄",
+    color: "yellow",
+  },
+  {
+    id: 4,
+    tipo: "cancelacion",
+    titulo: "Reserva Cancelada",
+    mensaje:
+      "Tu reserva para el Gimnasio del 12 de enero ha sido cancelada debido a mantenimiento programado.",
+    fecha: "2024-01-07T12:20:00",
+    leida: false,
+    icono: "❌",
+    color: "red",
+  },
+  {
+    id: 5,
+    tipo: "confirmacion",
+    titulo: "Nueva Reserva Disponible",
+    mensaje:
+      "Se ha liberado un espacio en la Terraza para el 20 de enero. ¿Te interesa reservarlo?",
+    fecha: "2024-01-06T09:15:00",
+    leida: true,
+    icono: "🆕",
+    color: "purple",
+  },
+];
+
+// Función para formatear fecha
+function formatearFecha(fecha: string) {
+  const date = new Date(fecha);
+  return date.toLocaleDateString("es-ES", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+// Función para obtener color del badge según el tipo
+function obtenerColorBadge(color: string) {
+  const colores = {
+    green: "badge-success",
+    blue: "badge-info",
+    yellow: "badge-warning",
+    red: "badge-error",
+    purple: "badge-secondary",
+  };
+  return colores[color as keyof typeof colores] || "badge-neutral";
+}
+---
+
+<Layout title="Gestión de Notificaciones">
+  <!-- Header -->
+  <div class="bg-base-200 mb-8">
+    <div class="hero bg-base-100 shadow-sm">
+      <div class="hero-content text-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between w-full">
+          <div class="text-left">
+            <h1 class="text-3xl font-bold flex items-center gap-3">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4 19h6v-2H4v2zM4 15h8v-2H4v2zM4 11h8V9H4v2zM4 7h8V5H4v2z"></path>
+              </svg>
+              Notificaciones
+            </h1>
+            <p class="mt-2 text-base-content/70">
+              Gestiona tus notificaciones y preferencias de comunicación
+            </p>
+          </div>
+          <nav class="flex gap-2">
+          <a
+            href="/notificaciones/configuracion"
+            class="btn btn-outline btn-sm"
+          >
+            Configuración
+          </a>
+          <a
+            href="/notificaciones/historial"
+            class="btn btn-outline btn-sm"
+          >
+            Historial
+          </a>
+          <a
+            href="/"
+            class="btn btn-primary btn-sm"
+          >
+            Volver al Inicio
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+    <!-- Filtros y Acciones -->
+    <div class="card bg-base-100 shadow-sm border border-base-300 mb-6">
+      <div class="card-body">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
+          <div class="flex items-center gap-4">
+            <select
+              class="select select-bordered select-sm w-full max-w-xs"
+            >
+              <option value="todas">Todas las notificaciones</option>
+              <option value="no-leidas">No leídas</option>
+              <option value="confirmacion">Confirmaciones</option>
+              <option value="recordatorio">Recordatorios</option>
+              <option value="cambio">Cambios</option>
+              <option value="cancelacion">Cancelaciones</option>
+            </select>
+            <button
+              class="btn btn-primary btn-sm"
+            >
+              Filtrar
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              class="btn btn-outline btn-sm"
+            >
+              Marcar todas como leídas
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de Notificaciones -->
+    <div class="space-y-4">
+      {
+        notificaciones.map((notificacion) => (
+          <div
+            class={`card bg-base-100 shadow-sm border border-base-300 transition-all hover:shadow-md ${!notificacion.leida ? "border-l-4 border-l-primary" : ""}`}
+          >
+            <div class="card-body">
+              <div class="flex items-start justify-between">
+                <div class="flex items-start gap-4 flex-1">
+                  <div class="text-2xl">{notificacion.icono}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 mb-2">
+                      <h3
+                        class={`text-lg font-medium ${!notificacion.leida ? "text-base-content font-semibold" : "text-base-content/70"}`}
+                      >
+                        {notificacion.titulo}
+                      </h3>
+                      <span
+                        class={`badge ${obtenerColorBadge(notificacion.color)}`}
+                      >
+                        {notificacion.tipo.charAt(0).toUpperCase() +
+                          notificacion.tipo.slice(1)}
+                      </span>
+                      {!notificacion.leida && (
+                        <span class="badge badge-primary">
+                          Nueva
+                        </span>
+                      )}
+                    </div>
+                    <p class="text-base-content/70 mb-3">{notificacion.mensaje}</p>
+                    <p class="text-sm text-base-content/50">
+                      {formatearFecha(notificacion.fecha)}
+                    </p>
+                  </div>
+                </div>
+                <div class="card-actions justify-end">
+                  {!notificacion.leida && (
+                    <button class="btn btn-primary btn-sm">
+                      Marcar como leída
+                    </button>
+                  )}
+                  <button class="btn btn-ghost btn-sm btn-circle">
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Paginación -->
+    <div class="mt-8 flex items-center justify-between">
+      <div class="flex-1 flex justify-between sm:hidden">
+        <button
+          class="btn btn-outline btn-sm"
+        >
+          Anterior
+        </button>
+        <button
+          class="btn btn-outline btn-sm"
+        >
+          Siguiente
+        </button>
+      </div>
+      <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+        <div>
+          <p class="text-sm text-base-content/70">
+            Mostrando <span class="font-medium">1</span> a <span
+              class="font-medium">5</span
+            > de <span class="font-medium">12</span> notificaciones
+          </p>
+        </div>
+        <div>
+          <div class="join">
+            <button class="join-item btn btn-outline btn-sm">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                  clip-rule="evenodd"></path>
+              </svg>
+            </button>
+            <button class="join-item btn btn-primary btn-sm">1</button>
+            <button class="join-item btn btn-outline btn-sm">2</button>
+            <button class="join-item btn btn-outline btn-sm">3</button>
+            <button class="join-item btn btn-outline btn-sm">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                  clip-rule="evenodd"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  // Funcionalidad para marcar notificaciones como leídas
+  document.addEventListener("DOMContentLoaded", function () {
+    // Marcar notificación individual como leída
+    const marcarLeida = document.querySelectorAll(
+      'button[data-action="mark-read"]',
+    );
+    marcarLeida.forEach((button) => {
+      button.addEventListener("click", function (this: HTMLButtonElement) {
+        const notificationCard = this.closest(".card") as HTMLElement;
+        if (notificationCard) {
+          notificationCard.classList.remove("border-l-4", "border-l-primary");
+        }
+        (this as HTMLElement).style.display = "none";
+      });
+    });
+
+    // Marcar todas como leídas
+    const marcarTodasLeidas = Array.from(
+      document.querySelectorAll("button"),
+    ).find((btn) => btn.textContent?.includes("Marcar todas como leídas"));
+    if (marcarTodasLeidas) {
+      marcarTodasLeidas.addEventListener("click", function () {
+        const notificationCards =
+          document.querySelectorAll(".border-l-primary");
+        notificationCards.forEach((card) => {
+          card.classList.remove("border-l-4", "border-l-primary");
+        });
+        const newBadges = document.querySelectorAll(
+          ".badge-primary",
+        );
+        newBadges.forEach((badge) => {
+          if (badge.textContent === "Nueva") {
+            (badge as HTMLElement).style.display = "none";
+          }
+        });
+      });
+    }
+
+    // Filtrar notificaciones
+    const filtroSelect = document.querySelector("select");
+    if (filtroSelect) {
+      filtroSelect.addEventListener("change", function () {
+        // Aquí se implementaría la lógica de filtrado
+        console.log("Filtro seleccionado:", this.value);
+      });
+    }
+  });
+</script>

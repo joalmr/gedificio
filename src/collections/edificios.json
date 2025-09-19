@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "nombre": "Torres del Parque",
+    "direccion": "Carrera 15 #45-67, Bogotá, Colombia",
+    "telefono": "+57 1 234 5678",
+    "email": "administracion@torresdelparque.com",
+    "activo": true,
+    "fecha_creacion": "2024-01-15T08:00:00Z",
+    "fecha_actualizacion": "2024-12-20T14:30:00Z"
+  },
+  {
+    "id": 2,
+    "nombre": "Conjunto Residencial Los Cedros",
+    "direccion": "Calle 80 #12-34, Medellín, Colombia",
+    "telefono": "+57 4 567 8901",
+    "email": "info@loscedros.com",
+    "activo": true,
+    "fecha_creacion": "2024-02-10T09:15:00Z",
+    "fecha_actualizacion": "2024-12-19T16:45:00Z"
+  },
+  {
+    "id": 3,
+    "nombre": "Edificio Mirador del Valle",
+    "direccion": "Avenida 6 Norte #25-89, Cali, Colombia",
+    "telefono": null,
+    "email": "contacto@miradordelvalle.co",
+    "activo": true,
+    "fecha_creacion": "2024-03-05T10:30:00Z",
+    "fecha_actualizacion": "2024-12-18T20:15:00Z"
+  },
+  {
+    "id": 4,
+    "nombre": "Conjunto Habitacional El Prado",
+    "direccion": "Carrera 45 #78-12, Barranquilla, Colombia",
+    "telefono": "+57 5 890 1234",
+    "email": null,
+    "activo": true,
+    "fecha_creacion": "2024-04-20T11:45:00Z",
+    "fecha_actualizacion": "2024-12-17T18:30:00Z"
+  },
+  {
+    "id": 5,
+    "nombre": "Torres de Santa Bárbara",
+    "direccion": "Calle 116 #7-45, Bogotá, Colombia",
+    "telefono": "+57 1 345 6789",
+    "email": "gerencia@torressantabarbara.com",
+    "activo": false,
+    "fecha_creacion": "2024-05-15T13:20:00Z",
+    "fecha_actualizacion": "2024-11-30T12:00:00Z"
+  }
+]

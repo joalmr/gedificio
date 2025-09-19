@@ -1,0 +1,526 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// Configuraciones de ejemplo del usuario
+const configuracionUsuario = {
+  notificacionesEmail: true,
+  notificacionesSMS: false,
+  notificacionesApp: true,
+  tiposNotificaciones: {
+    confirmaciones: true,
+    recordatorios: true,
+    cambios: true,
+    cancelaciones: true,
+    promociones: false,
+  },
+  recordatorios: {
+    anticipacion24h: true,
+    anticipacion2h: true,
+    anticipacion30min: false,
+  },
+  horarios: {
+    horaInicio: "08:00",
+    horaFin: "20:00",
+    finDeSemana: false,
+  },
+  frecuencia: {
+    inmediata: true,
+    resumenDiario: false,
+    resumenSemanal: false,
+  },
+};
+---
+
+<Layout title="Configuración de Notificaciones - Sistema de Gestión">
+  <!-- Contenido Principal -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+    <form class="space-y-8">
+      <!-- Canales de Notificación -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">
+            Canales de Notificación
+          </h2>
+          <p class="mt-1 text-sm text-gray-600">
+            Selecciona cómo quieres recibir las notificaciones
+          </p>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Notificaciones por Email</label
+              >
+              <p class="text-sm text-gray-600">
+                Recibe notificaciones en tu correo electrónico
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.notificacionesEmail}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Notificaciones por SMS</label
+              >
+              <p class="text-sm text-gray-600">
+                Recibe notificaciones en tu teléfono móvil
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.notificacionesSMS}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Notificaciones en la Aplicación</label
+              >
+              <p class="text-sm text-gray-600">
+                Recibe notificaciones dentro del sistema
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.notificacionesApp}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipos de Notificaciones -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">
+            Tipos de Notificaciones
+          </h2>
+          <p class="mt-1 text-sm text-gray-600">
+            Elige qué tipos de notificaciones quieres recibir
+          </p>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Confirmaciones de Reserva</label
+              >
+              <p class="text-sm text-gray-600">
+                Notificaciones cuando se confirme una reserva
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.tiposNotificaciones
+                  .confirmaciones}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Recordatorios de Reserva</label
+              >
+              <p class="text-sm text-gray-600">
+                Recordatorios antes de tus reservas programadas
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.tiposNotificaciones.recordatorios}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Cambios en Reservas</label
+              >
+              <p class="text-sm text-gray-600">
+                Notificaciones sobre modificaciones en tus reservas
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.tiposNotificaciones.cambios}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Cancelaciones</label
+              >
+              <p class="text-sm text-gray-600">
+                Notificaciones sobre cancelaciones de reservas
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.tiposNotificaciones.cancelaciones}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Promociones y Ofertas</label
+              >
+              <p class="text-sm text-gray-600">
+                Notificaciones sobre ofertas especiales y promociones
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.tiposNotificaciones.promociones}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuración de Recordatorios -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">Recordatorios</h2>
+          <p class="mt-1 text-sm text-gray-600">
+            Configura cuándo recibir recordatorios de tus reservas
+          </p>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >24 horas antes</label
+              >
+              <p class="text-sm text-gray-600">
+                Recordatorio un día antes de la reserva
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.recordatorios.anticipacion24h}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >2 horas antes</label
+              >
+              <p class="text-sm text-gray-600">
+                Recordatorio dos horas antes de la reserva
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.recordatorios.anticipacion2h}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >30 minutos antes</label
+              >
+              <p class="text-sm text-gray-600">
+                Recordatorio media hora antes de la reserva
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.recordatorios.anticipacion30min}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horarios de Notificación -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">
+            Horarios de Notificación
+          </h2>
+          <p class="mt-1 text-sm text-gray-600">
+            Define cuándo puedes recibir notificaciones
+          </p>
+        </div>
+        <div class="p-6 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Hora de inicio</label
+              >
+              <input
+                type="time"
+                value={configuracionUsuario.horarios.horaInicio}
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Hora de fin</label
+              >
+              <input
+                type="time"
+                value={configuracionUsuario.horarios.horaFin}
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <label class="text-sm font-medium text-gray-900"
+                >Notificaciones en fin de semana</label
+              >
+              <p class="text-sm text-gray-600">
+                Recibir notificaciones los sábados y domingos
+              </p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                class="sr-only peer"
+                checked={configuracionUsuario.horarios.finDeSemana}
+              />
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+              >
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frecuencia de Notificaciones -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">
+            Frecuencia de Notificaciones
+          </h2>
+          <p class="mt-1 text-sm text-gray-600">
+            Elige cómo agrupar las notificaciones
+          </p>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center">
+              <input
+                id="inmediata"
+                name="frecuencia"
+                type="radio"
+                checked={configuracionUsuario.frecuencia.inmediata}
+                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300"
+              />
+              <label
+                for="inmediata"
+                class="ml-3 block text-sm font-medium text-gray-700"
+              >
+                Inmediata
+                <span class="block text-sm text-gray-500"
+                  >Recibir notificaciones al momento</span
+                >
+              </label>
+            </div>
+
+            <div class="flex items-center">
+              <input
+                id="diario"
+                name="frecuencia"
+                type="radio"
+                checked={configuracionUsuario.frecuencia.resumenDiario}
+                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300"
+              />
+              <label
+                for="diario"
+                class="ml-3 block text-sm font-medium text-gray-700"
+              >
+                Resumen diario
+                <span class="block text-sm text-gray-500"
+                  >Recibir un resumen al final del día</span
+                >
+              </label>
+            </div>
+
+            <div class="flex items-center">
+              <input
+                id="semanal"
+                name="frecuencia"
+                type="radio"
+                checked={configuracionUsuario.frecuencia.resumenSemanal}
+                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300"
+              />
+              <label
+                for="semanal"
+                class="ml-3 block text-sm font-medium text-gray-700"
+              >
+                Resumen semanal
+                <span class="block text-sm text-gray-500"
+                  >Recibir un resumen cada semana</span
+                >
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="flex justify-end space-x-4">
+        <button
+          type="button"
+          class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        >
+          Guardar Configuración
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.querySelector("form");
+
+      if (form) {
+        (form as HTMLFormElement).addEventListener(
+          "submit",
+          function (this: HTMLFormElement, e) {
+            e.preventDefault();
+
+            // Simular guardado de configuración
+            const submitButton = this.querySelector(
+              'button[type="submit"]',
+            ) as HTMLButtonElement;
+            const originalText = submitButton.textContent;
+
+            submitButton.textContent = "Guardando...";
+            submitButton.disabled = true;
+
+            setTimeout(() => {
+              submitButton.textContent = "Configuración Guardada ✓";
+              submitButton.classList.remove("bg-blue-600", "hover:bg-blue-700");
+              submitButton.classList.add("bg-green-600", "hover:bg-green-700");
+
+              setTimeout(() => {
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                submitButton.classList.remove(
+                  "bg-green-600",
+                  "hover:bg-green-700",
+                );
+                submitButton.classList.add("bg-blue-600", "hover:bg-blue-700");
+              }, 2000);
+            }, 1000);
+          },
+        );
+      }
+
+      // Funcionalidad para los toggles
+      const toggles = document.querySelectorAll('input[type="checkbox"]');
+      toggles.forEach((toggle) => {
+        toggle.addEventListener("change", function (this: HTMLInputElement) {
+          console.log(
+            `Toggle ${this.id || "sin-id"} cambiado a:`,
+            this.checked,
+          );
+        });
+      });
+
+      // Funcionalidad para los radio buttons
+      const radioButtons = document.querySelectorAll('input[type="radio"]');
+      radioButtons.forEach((radio) => {
+        radio.addEventListener("change", function (this: HTMLInputElement) {
+          if (this.checked) {
+            console.log(`Frecuencia seleccionada: ${this.id}`);
+          }
+        });
+      });
+    });
+  </script>
+</Layout>

@@ -1,0 +1,376 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para áreas comunes
+const areasComunes = [
+  {
+    id: 1,
+    nombre: 'Piscina',
+    descripcion: 'Piscina olímpica con área de recreación familiar',
+    estado: 'disponible',
+    tipo: 'recreacion',
+    capacidad: 50,
+    horario: '6:00 AM - 10:00 PM',
+    costo: 15000,
+    imagen: '/images/piscina.jpg',
+    caracteristicas: ['Piscina olímpica', 'Área infantil', 'Duchas', 'Vestidores'],
+    reglas: ['No correr alrededor de la piscina', 'Uso obligatorio de gorro', 'Máximo 2 horas por reserva']
+  },
+  {
+    id: 2,
+    nombre: 'Salón Social',
+    descripcion: 'Amplio salón para eventos y celebraciones',
+    estado: 'disponible',
+    tipo: 'eventos',
+    capacidad: 100,
+    horario: '8:00 AM - 12:00 AM',
+    costo: 80000,
+    imagen: '/images/salon.jpg',
+    caracteristicas: ['Cocina equipada', 'Sistema de sonido', 'Aire acondicionado', 'Mesas y sillas'],
+    reglas: ['Limpieza obligatoria después del uso', 'No fumar', 'Música hasta las 11:00 PM']
+  },
+  {
+    id: 3,
+    nombre: 'Gimnasio',
+    descripcion: 'Gimnasio completamente equipado con máquinas modernas',
+    estado: 'mantenimiento',
+    tipo: 'deportes',
+    capacidad: 20,
+    horario: '5:00 AM - 11:00 PM',
+    costo: 0,
+    imagen: '/images/gimnasio.jpg',
+    caracteristicas: ['Máquinas cardiovasculares', 'Pesas libres', 'Área de estiramiento', 'Vestuarios'],
+    reglas: ['Uso de toalla obligatorio', 'Limpiar equipos después del uso', 'Ropa deportiva requerida']
+  },
+  {
+    id: 4,
+    nombre: 'Cancha de Tenis',
+    descripcion: 'Cancha profesional de tenis con superficie sintética',
+    estado: 'disponible',
+    tipo: 'deportes',
+    capacidad: 4,
+    horario: '6:00 AM - 9:00 PM',
+    costo: 25000,
+    imagen: '/images/tenis.jpg',
+    caracteristicas: ['Superficie sintética', 'Iluminación LED', 'Red profesional', 'Gradas'],
+    reglas: ['Calzado deportivo obligatorio', 'Máximo 1.5 horas por reserva', 'Cancelar con 2 horas de anticipación']
+  },
+  {
+    id: 5,
+    nombre: 'Sala de Juegos',
+    descripcion: 'Espacio recreativo para niños y familias',
+    estado: 'disponible',
+    tipo: 'recreacion',
+    capacidad: 30,
+    horario: '8:00 AM - 8:00 PM',
+    costo: 10000,
+    imagen: '/images/juegos.jpg',
+    caracteristicas: ['Mesa de ping pong', 'Videojuegos', 'Área de lectura', 'Juegos de mesa'],
+    reglas: ['Menores deben estar acompañados', 'Cuidar los equipos', 'No alimentos ni bebidas']
+  },
+  {
+    id: 6,
+    nombre: 'Terraza BBQ',
+    descripcion: 'Terraza con parrillas y área de comedor al aire libre',
+    estado: 'cerrado',
+    tipo: 'eventos',
+    capacidad: 40,
+    horario: '10:00 AM - 10:00 PM',
+    costo: 35000,
+    imagen: '/images/terraza.jpg',
+    caracteristicas: ['Parrillas a gas', 'Mesas de picnic', 'Área techada', 'Vista panorámica'],
+    reglas: ['Limpiar parrillas después del uso', 'No dejar basura', 'Supervisión de menores']
+  }
+];
+
+// Función para obtener el color del estado
+function obtenerColorEstado(estado: string): string {
+  const colores: { [key: string]: string } = {
+    'disponible': 'badge-success',
+    'mantenimiento': 'badge-warning',
+    'cerrado': 'badge-error',
+    'ocupado': 'badge-info'
+  };
+  return colores[estado] || 'badge-neutral';
+}
+
+// Función para obtener el color del tipo
+function obtenerColorTipo(tipo: string): string {
+  const colores: { [key: string]: string } = {
+    'recreacion': 'badge-primary',
+    'deportes': 'badge-success',
+    'eventos': 'badge-warning'
+  };
+  return colores[tipo] || 'badge-neutral';
+}
+
+// Función para formatear precio
+function formatearPrecio(precio: number): string {
+  if (precio === 0) return 'Gratuito';
+  return new Intl.NumberFormat('es-CO', {
+    style: 'currency',
+    currency: 'COP',
+    minimumFractionDigits: 0
+  }).format(precio);
+}
+---
+
+<Layout title="Áreas Comunes">
+  <div class="min-h-screen bg-base-200">
+    <!-- Header -->
+    <div class="hero bg-base-100 shadow-sm mb-8">
+      <div class="hero-content text-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between w-full">
+          <div class="text-left">
+            <h1 class="text-3xl font-bold flex items-center gap-3">
+              <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+              Áreas Comunes
+            </h1>
+            <p class="mt-2 text-base-content/70">Explora y reserva las áreas comunes disponibles en tu edificio</p>
+          </div>
+          <nav class="flex gap-2">
+            <a href="/areas-comunes/calendario" class="btn btn-outline btn-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              Ver Calendario
+            </a>
+            <a href="/areas-comunes/mis-reservas" class="btn btn-primary btn-sm">
+              Mis Reservas
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Filtros -->
+      <div class="card bg-base-100 shadow border border-base-300 mb-6">
+        <div class="card-body">
+          <h2 class="card-title text-lg mb-4">Filtros</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Tipo de Área</span>
+              </label>
+              <select class="select select-bordered select-sm w-full">
+                <option value="">Todas</option>
+                <option value="recreacion">Recreación</option>
+                <option value="deportes">Deportes</option>
+                <option value="eventos">Eventos</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Estado</span>
+              </label>
+              <select class="select select-bordered select-sm w-full">
+                <option value="">Todos</option>
+                <option value="disponible">Disponible</option>
+                <option value="mantenimiento">En Mantenimiento</option>
+                <option value="cerrado">Cerrado</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Buscar</span>
+              </label>
+              <input type="text" placeholder="Nombre del área..." class="input input-bordered input-sm w-full" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Áreas Comunes -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {areasComunes.map((area) => (
+          <div class="card bg-base-100 shadow border border-base-300 hover:shadow-lg transition-all duration-200">
+            <figure class="px-6 pt-6">
+              <div class="w-full h-48 bg-base-300 rounded-lg flex items-center justify-center">
+                <svg class="w-16 h-16 text-base-content/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+            </figure>
+            <div class="card-body">
+              <div class="flex items-start justify-between mb-3">
+                <h2 class="card-title text-xl">{area.nombre}</h2>
+                <div class="flex gap-2">
+                  <span class={`badge ${obtenerColorEstado(area.estado)}`}>
+                    {area.estado.charAt(0).toUpperCase() + area.estado.slice(1)}
+                  </span>
+                  <span class={`badge ${obtenerColorTipo(area.tipo)}`}>
+                    {area.tipo.charAt(0).toUpperCase() + area.tipo.slice(1)}
+                  </span>
+                </div>
+              </div>
+              
+              <p class="text-base-content/70 mb-4">{area.descripcion}</p>
+              
+              <!-- Información básica -->
+              <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+                <div>
+                  <span class="font-medium text-base-content/80">Capacidad:</span>
+                  <span class="ml-2">{area.capacidad} personas</span>
+                </div>
+                <div>
+                  <span class="font-medium text-base-content/80">Horario:</span>
+                  <span class="ml-2">{area.horario}</span>
+                </div>
+                <div class="col-span-2">
+                  <span class="font-medium text-base-content/80">Costo:</span>
+                  <span class="ml-2 font-semibold text-primary">{formatearPrecio(area.costo)}</span>
+                </div>
+              </div>
+
+              <!-- Características -->
+              <div class="mb-4">
+                <h4 class="font-medium text-sm mb-2">Características:</h4>
+                <div class="flex flex-wrap gap-1">
+                  {area.caracteristicas.map((caracteristica) => (
+                    <span class="badge badge-outline badge-sm">{caracteristica}</span>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Reglas -->
+              <div class="collapse collapse-arrow bg-base-200 mb-4">
+                <input type="checkbox" />
+                <div class="collapse-title text-sm font-medium">
+                  Ver reglas de uso
+                </div>
+                <div class="collapse-content">
+                  <ul class="text-xs space-y-1">
+                    {area.reglas.map((regla) => (
+                      <li class="flex items-start gap-2">
+                        <svg class="w-3 h-3 text-warning flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.268 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                        {regla}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Acciones -->
+              <div class="card-actions justify-end">
+                {area.estado === 'disponible' ? (
+                  <>
+                    <a href={`/areas-comunes/${area.id}/reservar`} class="btn btn-primary btn-sm">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                      </svg>
+                      Reservar
+                    </a>
+                    <a href={`/areas-comunes/${area.id}/horarios`} class="btn btn-outline btn-sm">
+                      Ver Horarios
+                    </a>
+                  </>
+                ) : area.estado === 'mantenimiento' ? (
+                  <div class="flex items-center gap-2 text-warning">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    </svg>
+                    <span class="text-sm">En mantenimiento</span>
+                  </div>
+                ) : (
+                  <div class="flex items-center gap-2 text-error">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636m12.728 12.728L18.364 5.636M5.636 18.364l12.728-12.728"></path>
+                    </svg>
+                    <span class="text-sm">No disponible</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Estadísticas rápidas -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="stats shadow border border-base-300">
+          <div class="stat">
+            <div class="stat-title">Total Áreas</div>
+            <div class="stat-value text-primary">{areasComunes.length}</div>
+          </div>
+        </div>
+        
+        <div class="stats shadow border border-base-300">
+          <div class="stat">
+            <div class="stat-title">Disponibles</div>
+            <div class="stat-value text-success">{areasComunes.filter(a => a.estado === 'disponible').length}</div>
+          </div>
+        </div>
+        
+        <div class="stats shadow border border-base-300">
+          <div class="stat">
+            <div class="stat-title">En Mantenimiento</div>
+            <div class="stat-value text-warning">{areasComunes.filter(a => a.estado === 'mantenimiento').length}</div>
+          </div>
+        </div>
+        
+        <div class="stats shadow border border-base-300">
+          <div class="stat">
+            <div class="stat-title">Cerradas</div>
+            <div class="stat-value text-error">{areasComunes.filter(a => a.estado === 'cerrado').length}</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Funcionalidad de filtros
+      const filtroTipo = document.querySelector('select[class*="select-bordered"]:nth-of-type(1)') as HTMLSelectElement;
+      const filtroEstado = document.querySelector('select[class*="select-bordered"]:nth-of-type(2)') as HTMLSelectElement;
+      const inputBusqueda = document.querySelector('input[placeholder*="Nombre"]') as HTMLInputElement;
+
+      function aplicarFiltros() {
+        const tipoSeleccionado = filtroTipo?.value || '';
+        const estadoSeleccionado = filtroEstado?.value || '';
+        const textoBusqueda = inputBusqueda?.value.toLowerCase() || '';
+        
+        console.log('Aplicando filtros:', {
+          tipo: tipoSeleccionado,
+          estado: estadoSeleccionado,
+          busqueda: textoBusqueda
+        });
+        
+        // Aquí iría la lógica de filtrado real
+      }
+
+      // Event listeners para filtros
+      if (filtroTipo) {
+        filtroTipo.addEventListener('change', aplicarFiltros);
+      }
+      
+      if (filtroEstado) {
+        filtroEstado.addEventListener('change', aplicarFiltros);
+      }
+      
+      if (inputBusqueda) {
+        inputBusqueda.addEventListener('input', aplicarFiltros);
+      }
+
+      // Efectos hover para las tarjetas
+      // const cards = document.querySelectorAll('.card');
+      // cards.forEach(card => {
+      //   card.addEventListener('mouseenter', function(this: HTMLElement) {
+      //     this.classList.add('scale-105');
+      //   });
+        
+      //   card.addEventListener('mouseleave', function(this: HTMLElement) {
+      //     this.classList.remove('scale-105');
+      //   });
+      // });
+
+      console.log('Áreas comunes cargadas: 6 áreas');
+    });
+  </script>
+</Layout>

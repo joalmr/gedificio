@@ -1,0 +1,491 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Gestión de Edificios">
+  <div class="min-h-screen bg-base-200">
+    <!-- Header -->
+    <div class="hero bg-base-100 shadow-lg border-b border-base-300 mb-8">
+      <div class="hero-content text-center py-8 w-full max-w-7xl">
+        <div class="w-full">
+          <div class="flex items-center justify-between">
+            <div class="text-left">
+              <h1 class="text-4xl font-bold text-base-content">Gestión de Edificios</h1>
+              <p class="py-2 text-base-content/70">Administra múltiples edificios y asigna administradores</p>
+            </div>
+            <div class="flex gap-3">
+              <a href="/configuracion" class="btn btn-outline btn-primary">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Volver a Configuración
+              </a>
+              <button id="nuevo-edificio" class="btn btn-primary">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                Nuevo Edificio
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Estadísticas -->
+      <div class="stats stats-vertical lg:stats-horizontal shadow-lg mb-8 w-full">
+        <div class="stat bg-base-100">
+          <div class="stat-figure text-primary">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+          </div>
+          <div class="stat-title">Total Edificios</div>
+          <div class="stat-value text-primary">12</div>
+          <div class="stat-desc">Registrados en el sistema</div>
+        </div>
+
+        <div class="stat bg-base-100">
+          <div class="stat-figure text-success">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="stat-title">Edificios Activos</div>
+          <div class="stat-value text-success">11</div>
+          <div class="stat-desc">↗︎ 91.7% operativos</div>
+        </div>
+
+        <div class="stat bg-base-100">
+          <div class="stat-figure text-warning">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="stat-title">Administradores</div>
+          <div class="stat-value text-warning">24</div>
+          <div class="stat-desc">Personal activo</div>
+        </div>
+
+        <div class="stat bg-base-100">
+          <div class="stat-figure text-secondary">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </div>
+          <div class="stat-title">Total Usuarios</div>
+          <div class="stat-value text-secondary">1,247</div>
+          <div class="stat-desc">Residentes registrados</div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="card bg-base-100 shadow-xl mb-8">
+        <div class="card-body">
+          <h3 class="card-title text-lg mb-4">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+            </svg>
+            Filtros de Búsqueda
+          </h3>
+          <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Nombre del Edificio</span>
+              </label>
+              <input type="text" class="input input-bordered input-primary w-full" placeholder="Buscar por nombre...">
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Estado</span>
+              </label>
+              <select class="select select-bordered select-primary w-full">
+                <option value="">Todos los estados</option>
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+                <option value="mantenimiento">En Mantenimiento</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Ciudad</span>
+              </label>
+              <select class="select select-bordered select-primary w-full">
+                <option value="">Todas las ciudades</option>
+                <option value="bogota">Bogotá</option>
+                <option value="medellin">Medellín</option>
+                <option value="cali">Cali</option>
+                <option value="barranquilla">Barranquilla</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text opacity-0">Buscar</span>
+              </label>
+              <button type="submit" class="btn btn-primary w-full">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                Buscar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Lista de Edificios -->
+      <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+          <h3 class="card-title text-lg mb-4">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+            Lista de Edificios
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="table table-zebra w-full">
+              <thead>
+                <tr>
+                  <th>Edificio</th>
+                  <th>Administrador</th>
+                  <th>Ubicación</th>
+                  <th>Unidades</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                 <td>
+                   <div class="flex items-center gap-3">
+                     <div class="avatar">
+                       <div class="mask mask-squircle w-12 h-12 bg-primary/20">
+                         <div class="flex items-center justify-center h-full">
+                           <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                           </svg>
+                         </div>
+                       </div>
+                     </div>
+                     <div>
+                       <div class="font-bold">Torres del Parque</div>
+                       <div class="text-sm opacity-50">Código: TDP-001</div>
+                     </div>
+                   </div>
+                 </td>
+                 <td>
+                   <div>
+                     <div class="font-medium">María González</div>
+                     <div class="text-sm opacity-50">maria.gonzalez@email.com</div>
+                   </div>
+                 </td>
+                 <td>
+                   <div>
+                     <div class="font-medium">Bogotá, Colombia</div>
+                     <div class="text-sm opacity-50">Zona Norte</div>
+                   </div>
+                 </td>
+                 <td>
+                   <span class="badge badge-ghost badge-lg">120</span>
+                 </td>
+                 <td>
+                   <div class="badge badge-success gap-2">
+                     <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                       <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                     </svg>
+                     Activo
+                   </div>
+                 </td>
+                 <td>
+                   <div class="dropdown dropdown-end">
+                     <div tabindex="0" role="button" class="btn btn-ghost btn-xs">
+                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                       </svg>
+                     </div>
+                     <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
+                       <li><a onclick="editarEdificio('TDP-001')" class="gap-2">
+                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                         </svg>
+                         Editar
+                       </a></li>
+                       <li><a onclick="verDetalles('TDP-001')" class="gap-2">
+                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                         </svg>
+                         Ver Detalles
+                       </a></li>
+                       <div class="divider my-1"></div>
+                       <li><a onclick="desactivarEdificio('TDP-001')" class="gap-2 text-error">
+                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636m12.728 12.728L18.364 5.636M5.636 18.364l12.728-12.728"></path>
+                         </svg>
+                         Desactivar
+                       </a></li>
+                     </ul>
+                   </div>
+                 </td>
+               </tr>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0 h-10 w-10">
+                      <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
+                        <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="ml-4">
+                      <div class="text-sm font-medium text-gray-900">Conjunto Residencial Alameda</div>
+                      <div class="text-sm text-gray-500">Código: CRA-002</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">Carlos Rodríguez</div>
+                  <div class="text-sm text-gray-500">carlos.rodriguez@email.com</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">Medellín, Colombia</div>
+                  <div class="text-sm text-gray-500">El Poblado</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">85</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Activo</span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <button class="text-blue-600 hover:text-blue-900 mr-3" onclick="editarEdificio('CRA-002')">Editar</button>
+                  <button class="text-green-600 hover:text-green-900 mr-3" onclick="verDetalles('CRA-002')">Ver</button>
+                  <button class="text-red-600 hover:text-red-900" onclick="desactivarEdificio('CRA-002')">Desactivar</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0 h-10 w-10">
+                      <div class="h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center">
+                        <svg class="h-6 w-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="ml-4">
+                      <div class="text-sm font-medium text-gray-900">Edificio Central Plaza</div>
+                      <div class="text-sm text-gray-500">Código: ECP-003</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">Ana Martínez</div>
+                  <div class="text-sm text-gray-500">ana.martinez@email.com</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm text-gray-900">Cali, Colombia</div>
+                  <div class="text-sm text-gray-500">Granada</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">95</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Mantenimiento</span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <button class="text-blue-600 hover:text-blue-900 mr-3" onclick="editarEdificio('ECP-003')">Editar</button>
+                  <button class="text-green-600 hover:text-green-900 mr-3" onclick="verDetalles('ECP-003')">Ver</button>
+                  <button class="text-green-600 hover:text-green-900" onclick="activarEdificio('ECP-003')">Activar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Paginación -->
+      <div class="mt-6 flex items-center justify-between">
+        <div class="flex-1 flex justify-between sm:hidden">
+          <div class="join">
+            <button class="join-item btn btn-outline">Anterior</button>
+            <button class="join-item btn btn-outline">Siguiente</button>
+          </div>
+        </div>
+        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+          <div class="text-sm opacity-70">
+            Mostrando <span class="font-medium">1</span> a <span class="font-medium">3</span> de <span class="font-medium">12</span> edificios
+          </div>
+          <div class="join">
+            <button class="join-item btn btn-outline">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+              Anterior
+            </button>
+            <button class="join-item btn btn-active">1</button>
+            <button class="join-item btn btn-outline">2</button>
+            <button class="join-item btn btn-outline">3</button>
+            <button class="join-item btn btn-outline">
+              Siguiente
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Nuevo Edificio -->
+    <dialog id="modal-nuevo-edificio" class="modal">
+      <div class="modal-box w-11/12 max-w-4xl">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-bold flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            Nuevo Edificio
+          </h3>
+          <form method="dialog">
+            <button class="btn btn-sm btn-circle btn-ghost">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+        
+        <form class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Nombre del Edificio</span>
+              </label>
+              <input type="text" class="input input-bordered w-full" placeholder="Ej: Torres del Parque" required>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Código</span>
+              </label>
+              <input type="text" class="input input-bordered w-full" placeholder="Ej: TDP-001" required>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Dirección</span>
+              </label>
+              <input type="text" class="input input-bordered w-full" placeholder="Ej: Calle 123 #45-67" required>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Ciudad</span>
+              </label>
+              <select class="select select-bordered w-full" required>
+                <option disabled selected>Seleccionar ciudad</option>
+                <option value="bogota">Bogotá</option>
+                <option value="medellin">Medellín</option>
+                <option value="cali">Cali</option>
+                <option value="barranquilla">Barranquilla</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Número de Unidades</span>
+              </label>
+              <input type="number" class="input input-bordered w-full" placeholder="Ej: 120" min="1" required>
+            </div>
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Administrador</span>
+              </label>
+              <select class="select select-bordered w-full" required>
+                <option disabled selected>Seleccionar administrador</option>
+                <option value="admin1">María González</option>
+                <option value="admin2">Carlos Rodríguez</option>
+                <option value="admin3">Ana Martínez</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">Descripción</span>
+            </label>
+            <textarea class="textarea textarea-bordered h-24" placeholder="Descripción opcional del edificio..."></textarea>
+          </div>
+          <div class="modal-action">
+            <form method="dialog">
+              <button type="button" class="btn btn-ghost">Cancelar</button>
+            </form>
+            <button type="submit" class="btn btn-primary">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+              </svg>
+              Crear Edificio
+            </button>
+          </div>
+        </form>
+      </div>
+      <form method="dialog" class="modal-backdrop">
+        <button>close</button>
+      </form>
+    </dialog>
+  </div>
+
+  <script>
+    // Funcionalidad del modal con tipado correcto para FlyonUI
+    const modalNuevoEdificio = document.getElementById('modal-nuevo-edificio') as HTMLDialogElement | null;
+    const btnNuevoEdificio = document.getElementById('nuevo-edificio') as HTMLButtonElement | null;
+
+    if (btnNuevoEdificio && modalNuevoEdificio) {
+      btnNuevoEdificio.addEventListener('click', function(): void {
+        modalNuevoEdificio.showModal();
+      });
+    }
+
+    // Funciones de gestión de edificios
+    function editarEdificio(codigo: string): void {
+      alert(`Editando edificio: ${codigo}`);
+      // Aquí se implementaría la lógica para editar
+    }
+
+    function verDetalles(codigo: string): void {
+      alert(`Ver detalles del edificio: ${codigo}`);
+      // Aquí se implementaría la navegación a detalles
+    }
+
+    function desactivarEdificio(codigo: string): void {
+      if (confirm(`¿Está seguro de desactivar el edificio ${codigo}?`)) {
+        alert(`Edificio ${codigo} desactivado`);
+        // Aquí se implementaría la lógica de desactivación
+      }
+    }
+
+    function activarEdificio(codigo: string): void {
+      if (confirm(`¿Está seguro de activar el edificio ${codigo}?`)) {
+        alert(`Edificio ${codigo} activado`);
+        // Aquí se implementaría la lógica de activación
+      }
+    }
+
+    // Funcionalidad de formularios
+    const formBusqueda = document.querySelector('form') as HTMLFormElement | null;
+    if (formBusqueda) {
+      formBusqueda.addEventListener('submit', function(e: Event): void {
+        e.preventDefault();
+        alert('Aplicando filtros de búsqueda...');
+        // Aquí se implementaría la lógica de filtrado
+      });
+    }
+
+    const formNuevoEdificio = document.querySelector('#modal-nuevo-edificio form') as HTMLFormElement | null;
+    if (formNuevoEdificio) {
+      formNuevoEdificio.addEventListener('submit', function(e: Event): void {
+        e.preventDefault();
+        alert('Edificio creado exitosamente');
+        if (modalNuevoEdificio) {
+          modalNuevoEdificio.classList.add('hidden');
+        }
+        // Aquí se implementaría la lógica de creación
+      });
+    }
+  </script>
+</Layout>

@@ -1,0 +1,466 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// Datos de ejemplo para plantillas de notificaciones
+const plantillasNotificaciones = [
+  {
+    id: 1,
+    nombre: 'Confirmación de Reserva',
+    tipo: 'confirmacion',
+    asunto: 'Reserva Confirmada - {{area}}',
+    contenido: 'Estimado/a {{nombre}},\n\nTu reserva para {{area}} ha sido confirmada exitosamente.\n\nDetalles de la reserva:\n- Fecha: {{fecha}}\n- Hora: {{horaInicio}} - {{horaFin}}\n- Área: {{area}}\n- Código de reserva: {{codigoReserva}}\n\nPor favor, presenta este código al momento de tu llegada.\n\nSaludos cordiales,\nEquipo de Gestión del Edificio',
+    variables: ['nombre', 'area', 'fecha', 'horaInicio', 'horaFin', 'codigoReserva'],
+    activa: true,
+    fechaCreacion: '2024-01-01T10:00:00',
+    ultimaModificacion: '2024-01-05T14:30:00'
+  },
+  {
+    id: 2,
+    nombre: 'Recordatorio 24h',
+    tipo: 'recordatorio',
+    asunto: 'Recordatorio: Tu reserva es mañana - {{area}}',
+    contenido: 'Hola {{nombre}},\n\nTe recordamos que tienes una reserva programada para mañana:\n\n- Área: {{area}}\n- Fecha: {{fecha}}\n- Hora: {{horaInicio}} - {{horaFin}}\n- Código: {{codigoReserva}}\n\nRecomendaciones:\n{{recomendaciones}}\n\nSi necesitas cancelar o modificar tu reserva, por favor hazlo con al menos 2 horas de anticipación.\n\n¡Te esperamos!',
+    variables: ['nombre', 'area', 'fecha', 'horaInicio', 'horaFin', 'codigoReserva', 'recomendaciones'],
+    activa: true,
+    fechaCreacion: '2024-01-01T10:00:00',
+    ultimaModificacion: '2024-01-03T09:15:00'
+  },
+  {
+    id: 3,
+    nombre: 'Cambio de Reserva',
+    tipo: 'cambio',
+    asunto: 'Cambio en tu reserva - {{area}}',
+    contenido: 'Estimado/a {{nombre}},\n\nTe informamos que ha habido un cambio en tu reserva:\n\nReserva original:\n- Área: {{areaOriginal}}\n- Fecha: {{fechaOriginal}}\n- Hora: {{horaOriginal}}\n\nNueva reserva:\n- Área: {{areaNueva}}\n- Fecha: {{fechaNueva}}\n- Hora: {{horaNueva}}\n- Nuevo código: {{codigoNuevo}}\n\nMotivo del cambio: {{motivoCambio}}\n\nLamentamos las molestias ocasionadas. Si tienes alguna pregunta, no dudes en contactarnos.',
+    variables: ['nombre', 'areaOriginal', 'fechaOriginal', 'horaOriginal', 'areaNueva', 'fechaNueva', 'horaNueva', 'codigoNuevo', 'motivoCambio'],
+    activa: true,
+    fechaCreacion: '2024-01-01T10:00:00',
+    ultimaModificacion: '2024-01-02T16:45:00'
+  },
+  {
+    id: 4,
+    nombre: 'Cancelación de Reserva',
+    tipo: 'cancelacion',
+    asunto: 'Reserva Cancelada - {{area}}',
+    contenido: 'Estimado/a {{nombre}},\n\nLamentamos informarte que tu reserva ha sido cancelada:\n\n- Área: {{area}}\n- Fecha: {{fecha}}\n- Hora: {{horaInicio}} - {{horaFin}}\n- Código: {{codigoReserva}}\n\nMotivo de la cancelación: {{motivoCancelacion}}\n\n{{alternativas}}\n\nSi tienes alguna pregunta o necesitas asistencia para hacer una nueva reserva, por favor contáctanos.\n\nDisculpas por las molestias.',
+    variables: ['nombre', 'area', 'fecha', 'horaInicio', 'horaFin', 'codigoReserva', 'motivoCancelacion', 'alternativas'],
+    activa: true,
+    fechaCreacion: '2024-01-01T10:00:00',
+    ultimaModificacion: '2024-01-04T11:20:00'
+  },
+  {
+    id: 5,
+    nombre: 'Recordatorio 2h',
+    tipo: 'recordatorio',
+    asunto: 'Tu reserva es en 2 horas - {{area}}',
+    contenido: 'Hola {{nombre}},\n\n¡Tu reserva es en 2 horas!\n\n- Área: {{area}}\n- Hora: {{horaInicio}} - {{horaFin}}\n- Código: {{codigoReserva}}\n\nUbicación: {{ubicacion}}\n\nRecuerda llegar 5 minutos antes para el check-in.\n\n¡Que disfrutes tu tiempo!',
+    variables: ['nombre', 'area', 'horaInicio', 'horaFin', 'codigoReserva', 'ubicacion'],
+    activa: false,
+    fechaCreacion: '2024-01-01T10:00:00',
+    ultimaModificacion: '2024-01-01T10:00:00'
+  }
+];
+
+// Tipos de notificaciones disponibles
+const tiposNotificacion = [
+  { value: 'confirmacion', label: 'Confirmación', color: 'green' },
+  { value: 'recordatorio', label: 'Recordatorio', color: 'blue' },
+  { value: 'cambio', label: 'Cambio', color: 'yellow' },
+  { value: 'cancelacion', label: 'Cancelación', color: 'red' }
+];
+
+// Variables disponibles para las plantillas
+const variablesDisponibles = [
+  'nombre', 'email', 'telefono',
+  'area', 'areaOriginal', 'areaNueva',
+  'fecha', 'fechaOriginal', 'fechaNueva',
+  'horaInicio', 'horaFin', 'horaOriginal', 'horaNueva',
+  'codigoReserva', 'codigoNuevo',
+  'motivoCambio', 'motivoCancelacion',
+  'recomendaciones', 'alternativas', 'ubicacion'
+];
+
+function formatearFecha(fecha: string) {
+  const date = new Date(fecha);
+  return date.toLocaleDateString('es-ES', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+function obtenerColorTipo(tipo: string) {
+  const tipoObj = tiposNotificacion.find(t => t.value === tipo);
+  const colores = {
+    green: 'bg-green-100 text-green-800',
+    blue: 'bg-blue-100 text-blue-800',
+    yellow: 'bg-yellow-100 text-yellow-800',
+    red: 'bg-red-100 text-red-800'
+  };
+  return colores[tipoObj?.color as keyof typeof colores] || 'bg-gray-100 text-gray-800';
+}
+---
+
+<Layout title="Plantillas de Notificaciones">
+  <!-- Contenido Principal -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+    <!-- Filtros -->
+    <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-6">
+      <div class="p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <select 
+              id="filtro-tipo"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            >
+              <option value="">Todos los tipos</option>
+              {tiposNotificacion.map(tipo => (
+                <option value={tipo.value}>{tipo.label}</option>
+              ))}
+            </select>
+            <select 
+              id="filtro-estado"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            >
+              <option value="">Todos los estados</option>
+              <option value="activa">Activas</option>
+              <option value="inactiva">Inactivas</option>
+            </select>
+          </div>
+          <div class="flex items-center space-x-2">
+            <input 
+              type="text" 
+              id="busqueda"
+              placeholder="Buscar plantillas..."
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de Plantillas -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {plantillasNotificaciones.map((plantilla) => (
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 plantilla-item" data-tipo={plantilla.tipo} data-activa={plantilla.activa}>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex-1">
+                <div class="flex items-center space-x-2 mb-2">
+                  <h3 class="text-lg font-medium text-gray-900">{plantilla.nombre}</h3>
+                  <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${obtenerColorTipo(plantilla.tipo)}`}>
+                    {tiposNotificacion.find(t => t.value === plantilla.tipo)?.label}
+                  </span>
+                  <span class={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                    plantilla.activa 
+                      ? 'bg-green-100 text-green-800' 
+                      : 'bg-gray-100 text-gray-800'
+                  }`}>
+                    {plantilla.activa ? 'Activa' : 'Inactiva'}
+                  </span>
+                </div>
+                <p class="text-sm text-gray-600 mb-2">
+                  <strong>Asunto:</strong> {plantilla.asunto}
+                </p>
+                <div class="text-sm text-gray-500">
+                  <p>Creada: {formatearFecha(plantilla.fechaCreacion)}</p>
+                  <p>Modificada: {formatearFecha(plantilla.ultimaModificacion)}</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2 ml-4">
+                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium" onclick={`editarPlantilla(${plantilla.id})`}>
+                  Editar
+                </button>
+                <button class="text-gray-600 hover:text-gray-800 text-sm font-medium" onclick={`duplicarPlantilla(${plantilla.id})`}>
+                  Duplicar
+                </button>
+                <button class={`text-sm font-medium ${
+                  plantilla.activa 
+                    ? 'text-red-600 hover:text-red-800' 
+                    : 'text-green-600 hover:text-green-800'
+                }`} onclick={`togglePlantilla(${plantilla.id})`}>
+                  {plantilla.activa ? 'Desactivar' : 'Activar'}
+                </button>
+              </div>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-4">
+              <h4 class="text-sm font-medium text-gray-900 mb-2">Vista previa del contenido:</h4>
+              <div class="bg-gray-50 p-3 rounded-md text-sm text-gray-700 max-h-32 overflow-y-auto">
+                {plantilla.contenido.substring(0, 200)}...
+              </div>
+            </div>
+            
+            <div class="mt-4">
+              <h4 class="text-sm font-medium text-gray-900 mb-2">Variables utilizadas:</h4>
+              <div class="flex flex-wrap gap-1">
+                {plantilla.variables.map(variable => (
+                  <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800">
+                    {`{{${variable}}}`}
+                  </span>
+                ))}
+              </div>
+            </div>
+            
+            <div class="mt-4 flex justify-end space-x-2">
+              <button class="bg-white py-1 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50" onclick={`previsualizarPlantilla(${plantilla.id})`}>
+                Vista Previa
+              </button>
+              <button class="bg-white py-1 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50" onclick={`probarPlantilla(${plantilla.id})`}>
+                Enviar Prueba
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <!-- Modal para Nueva/Editar Plantilla -->
+  <div id="modal-plantilla" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 id="modal-titulo" class="text-xl font-semibold text-gray-900">Nueva Plantilla</h2>
+            <button id="cerrar-modal" class="text-gray-400 hover:text-gray-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <form id="form-plantilla" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Nombre de la plantilla</label>
+                <input 
+                  type="text" 
+                  id="nombre-plantilla"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                  required
+                />
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de notificación</label>
+                <select 
+                  id="tipo-plantilla"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                  required
+                >
+                  <option value="">Seleccionar tipo</option>
+                  {tiposNotificacion.map(tipo => (
+                    <option value={tipo.value}>{tipo.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Asunto del email</label>
+              <input 
+                type="text" 
+                id="asunto-plantilla"
+                placeholder="Ej: Reserva Confirmada - {{area}}"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                required
+              />
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Contenido del mensaje</label>
+              <textarea 
+                id="contenido-plantilla"
+                rows="10"
+                placeholder="Escribe el contenido del mensaje aquí. Usa {{variable}} para insertar datos dinámicos."
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                required
+              ></textarea>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Variables disponibles</label>
+              <div class="bg-gray-50 p-4 rounded-md">
+                <p class="text-sm text-gray-600 mb-2">Haz clic en una variable para insertarla en el contenido:</p>
+                <div class="flex flex-wrap gap-2">
+                  {variablesDisponibles.map(variable => (
+                    <button 
+                      type="button" 
+                      class="variable-btn inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800 hover:bg-blue-200 cursor-pointer"
+                      data-variable={variable}
+                    >
+                      {`{{${variable}}}`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex items-center">
+              <input 
+                type="checkbox" 
+                id="activa-plantilla"
+                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                checked
+              />
+              <label for="activa-plantilla" class="ml-2 block text-sm text-gray-900">
+                Plantilla activa
+              </label>
+            </div>
+            
+            <div class="flex justify-end space-x-4">
+              <button type="button" id="cancelar-plantilla" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50">
+                Cancelar
+              </button>
+              <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                Guardar Plantilla
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('modal-plantilla') as HTMLElement;
+      const nuevaPlantillaBtn = document.getElementById('nueva-plantilla') as HTMLButtonElement;
+      const cerrarModalBtn = document.getElementById('cerrar-modal') as HTMLButtonElement;
+      const cancelarBtn = document.getElementById('cancelar-plantilla') as HTMLButtonElement;
+      const formPlantilla = document.getElementById('form-plantilla') as HTMLFormElement;
+      const contenidoTextarea = document.getElementById('contenido-plantilla') as HTMLTextAreaElement;
+      const busquedaInput = document.getElementById('busqueda') as HTMLInputElement;
+      const filtroTipo = document.getElementById('filtro-tipo') as HTMLSelectElement;
+      const filtroEstado = document.getElementById('filtro-estado') as HTMLSelectElement;
+      
+      // Abrir modal para nueva plantilla
+      nuevaPlantillaBtn.addEventListener('click', function() {
+        document.getElementById('modal-titulo')!.textContent = 'Nueva Plantilla';
+        formPlantilla.reset();
+        modal.classList.remove('hidden');
+      });
+      
+      // Cerrar modal
+      function cerrarModal() {
+        modal.classList.add('hidden');
+      }
+      
+      cerrarModalBtn.addEventListener('click', cerrarModal);
+      cancelarBtn.addEventListener('click', cerrarModal);
+      
+      // Cerrar modal al hacer clic fuera
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          cerrarModal();
+        }
+      });
+      
+      // Insertar variables en el contenido
+      const variableBtns = document.querySelectorAll('.variable-btn');
+      variableBtns.forEach(btn => {
+        btn.addEventListener('click', function(this: HTMLElement) {
+          const variable = this.dataset.variable;
+          const cursorPos = contenidoTextarea.selectionStart;
+          const textBefore = contenidoTextarea.value.substring(0, cursorPos);
+          const textAfter = contenidoTextarea.value.substring(cursorPos);
+          contenidoTextarea.value = textBefore + `{{${variable}}}` + textAfter;
+          contenidoTextarea.focus();
+          contenidoTextarea.setSelectionRange(cursorPos + variable!.length + 4, cursorPos + variable!.length + 4);
+        });
+      });
+      
+      // Guardar plantilla
+      formPlantilla.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Simular guardado
+        const submitBtn = this.querySelector('button[type="submit"]') as HTMLButtonElement;
+        const originalText = submitBtn.textContent;
+        
+        submitBtn.textContent = 'Guardando...';
+        submitBtn.disabled = true;
+        
+        setTimeout(() => {
+          submitBtn.textContent = 'Plantilla Guardada ✓';
+          submitBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+          submitBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+          
+          setTimeout(() => {
+            cerrarModal();
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+            submitBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+          }, 1500);
+        }, 1000);
+      });
+      
+      // Filtrar plantillas
+      function filtrarPlantillas() {
+        const busqueda = busquedaInput.value.toLowerCase();
+        const tipo = filtroTipo.value;
+        const estado = filtroEstado.value;
+        
+        const plantillas = document.querySelectorAll('.plantilla-item');
+        
+        plantillas.forEach(plantilla => {
+          const plantillaElement = plantilla as HTMLElement;
+          const nombre = plantillaElement.querySelector('h3')?.textContent?.toLowerCase() || '';
+          const tipoPlantilla = plantillaElement.dataset.tipo || '';
+          const activa = plantillaElement.dataset.activa === 'true';
+          
+          let mostrar = true;
+          
+          if (busqueda && !nombre.includes(busqueda)) {
+            mostrar = false;
+          }
+          
+          if (tipo && tipoPlantilla !== tipo) {
+            mostrar = false;
+          }
+          
+          if (estado === 'activa' && !activa) {
+            mostrar = false;
+          } else if (estado === 'inactiva' && activa) {
+            mostrar = false;
+          }
+          
+          plantillaElement.style.display = mostrar ? 'block' : 'none';
+        });
+      }
+      
+      busquedaInput.addEventListener('input', filtrarPlantillas);
+      filtroTipo.addEventListener('change', filtrarPlantillas);
+      filtroEstado.addEventListener('change', filtrarPlantillas);
+    });
+    
+    // Funciones globales para los botones de acción
+    function editarPlantilla(id: number) {
+      console.log('Editando plantilla:', id);
+      // Aquí se implementaría la lógica para cargar y editar la plantilla
+    }
+    
+    function duplicarPlantilla(id: number) {
+      console.log('Duplicando plantilla:', id);
+      // Aquí se implementaría la lógica para duplicar la plantilla
+    }
+    
+    function togglePlantilla(id: number) {
+      console.log('Cambiando estado de plantilla:', id);
+      // Aquí se implementaría la lógica para activar/desactivar la plantilla
+    }
+    
+    function previsualizarPlantilla(id: number) {
+      console.log('Previsualizando plantilla:', id);
+      // Aquí se implementaría la lógica para mostrar una vista previa
+    }
+    
+    function probarPlantilla(id: number) {
+      console.log('Enviando prueba de plantilla:', id);
+      // Aquí se implementaría la lógica para enviar una notificación de prueba
+    }
+  </script>
+</Layout>

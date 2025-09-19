@@ -9,6 +9,15 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.13.8"
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/bcryptjs": "^3.0.0",
+    "astro": "^5.13.8",
+    "bcryptjs": "^3.0.2",
+    "flyonui": "^2.4.0",
+    "tailwindcss": "^4.1.13"
+  },
+  "devDependencies": {
+    "@iconify/json": "^2.2.385",
+    "@iconify/tailwind4": "^1.0.6"
   }
 }

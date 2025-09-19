@@ -1,0 +1,267 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+// En una implementación real, aquí se obtendría la información del área por ID
+const { id } = Astro.params;
+
+// Datos de ejemplo para el área (en implementación real vendría de la base de datos)
+const areaData = {
+  id: id,
+  nombre: 'Salón Social',
+  permiteJuegos: true
+};
+
+// Datos de ejemplo para juegos existentes
+const juegosExistentes = [
+  {
+    id: 1,
+    nombre: 'Mesa de Billar',
+    descripcion: 'Mesa de billar profesional con tacos y bolas incluidas',
+    costoPorHora: 8000,
+    activo: true
+  },
+  {
+    id: 2,
+    nombre: 'Mesa de Ping Pong',
+    descripcion: 'Mesa de tenis de mesa con raquetas y pelotas',
+    costoPorHora: 5000,
+    activo: true
+  },
+  {
+    id: 3,
+    nombre: 'Futbolín',
+    descripcion: 'Mesa de futbolín para 4 jugadores',
+    costoPorHora: 3000,
+    activo: false
+  }
+];
+---
+
+<Layout title={`Juegos - ${areaData.nombre}`}>
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Juegos - {areaData.nombre}</h1>
+            <p class="mt-2 text-gray-600">Gestiona los juegos específicos disponibles en esta área</p>
+          </div>
+          <nav class="flex space-x-4">
+            <button id="nuevo-juego-btn" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Nuevo Juego
+            </button>
+            <a href="/areas-comunes" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Áreas
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      {!areaData.permiteJuegos ? (
+        <!-- Mensaje cuando el área no permite juegos -->
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-yellow-800">
+                Área no configurada para juegos
+              </h3>
+              <div class="mt-2 text-sm text-yellow-700">
+                <p>Esta área no está configurada para permitir juegos específicos. Para habilitar esta funcionalidad, edita la configuración del área y marca la opción "Permitir configuración de juegos específicos".</p>
+              </div>
+              <div class="mt-4">
+                <a href={`/areas-comunes/editar/${areaData.id}`} class="text-sm font-medium text-yellow-800 underline hover:text-yellow-600">
+                  Editar configuración del área
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div class="space-y-6">
+          <!-- Lista de Juegos Existentes -->
+          <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+            <div class="px-6 py-4 border-b border-gray-200">
+              <h2 class="text-lg font-medium text-gray-900">Juegos Configurados</h2>
+            </div>
+            <div class="divide-y divide-gray-200">
+              {juegosExistentes.map((juego) => (
+                <div class="p-6">
+                  <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                      <div class="flex items-center space-x-3">
+                        <h3 class="text-lg font-medium text-gray-900">{juego.nombre}</h3>
+                        <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                          juego.activo ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                        }`}>
+                          {juego.activo ? 'Activo' : 'Inactivo'}
+                        </span>
+                      </div>
+                      <p class="mt-1 text-gray-600">{juego.descripcion}</p>
+                      <div class="mt-2 flex items-center space-x-4 text-sm text-gray-500">
+                        <span>Costo: <span class="font-medium text-gray-900">${juego.costoPorHora.toLocaleString()}/hora</span></span>
+                      </div>
+                    </div>
+                    <div class="flex space-x-2">
+                      <button class="bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 editar-juego-btn" data-juego-id={juego.id}>
+                        Editar
+                      </button>
+                      <button class={`py-2 px-3 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                        juego.activo 
+                          ? 'text-red-700 bg-red-100 hover:bg-red-200 focus:ring-red-500' 
+                          : 'text-green-700 bg-green-100 hover:bg-green-200 focus:ring-green-500'
+                      } toggle-estado-btn`} data-juego-id={juego.id}>
+                        {juego.activo ? 'Desactivar' : 'Activar'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  </div>
+
+  <!-- Modal para Nuevo/Editar Juego -->
+  <div id="modal-juego" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+      <div class="mt-3">
+        <h3 class="text-lg font-medium text-gray-900 mb-4" id="modal-title">Nuevo Juego</h3>
+        <form id="form-juego" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Nombre del Juego *</label>
+            <input type="text" id="nombre-juego" required placeholder="Ej: Mesa de Billar, Ping Pong" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Descripción</label>
+            <textarea id="descripcion-juego" rows="3" placeholder="Describe el juego y sus características..." class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Costo por Hora *</label>
+            <input type="number" id="costo-juego" required min="0" step="1000" placeholder="0 para gratuito" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+          </div>
+          <div class="flex items-center">
+            <input type="checkbox" id="activo-juego" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
+            <label for="activo-juego" class="ml-2 block text-sm text-gray-700">
+              Juego activo (disponible para reservas)
+            </label>
+          </div>
+          <div class="flex justify-end space-x-3 pt-4">
+            <button type="button" id="cancelar-modal" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Cancelar
+            </button>
+            <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('modal-juego');
+      const modalTitle = document.getElementById('modal-title');
+      const form = document.getElementById('form-juego') as HTMLFormElement;
+      const nuevoJuegoBtn = document.getElementById('nuevo-juego-btn');
+      const cancelarModalBtn = document.getElementById('cancelar-modal');
+      const editarBtns = document.querySelectorAll('.editar-juego-btn');
+      const toggleBtns = document.querySelectorAll('.toggle-estado-btn');
+      
+      let editandoJuegoId: string | null = null;
+      
+      // Abrir modal para nuevo juego
+      if (nuevoJuegoBtn) {
+        nuevoJuegoBtn.addEventListener('click', function() {
+          editandoJuegoId = null;
+          if (modalTitle) modalTitle.textContent = 'Nuevo Juego';
+          if (form) form.reset();
+          if (modal) modal.classList.remove('hidden');
+        });
+      }
+      
+      // Abrir modal para editar juego
+      editarBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const juegoId = (btn as HTMLElement).dataset.juegoId;
+          editandoJuegoId = juegoId || null;
+          if (modalTitle) modalTitle.textContent = 'Editar Juego';
+          
+          // Aquí se cargarían los datos del juego desde la base de datos
+          // Por ahora usamos datos de ejemplo
+          const nombreInput = document.getElementById('nombre-juego') as HTMLInputElement;
+          const descripcionInput = document.getElementById('descripcion-juego') as HTMLTextAreaElement;
+          const costoInput = document.getElementById('costo-juego') as HTMLInputElement;
+          const activoInput = document.getElementById('activo-juego') as HTMLInputElement;
+          
+          if (nombreInput) nombreInput.value = 'Mesa de Billar';
+          if (descripcionInput) descripcionInput.value = 'Mesa de billar profesional';
+          if (costoInput) costoInput.value = '8000';
+          if (activoInput) activoInput.checked = true;
+          
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+      
+      // Cerrar modal
+      if (cancelarModalBtn) {
+        cancelarModalBtn.addEventListener('click', function() {
+          if (modal) modal.classList.add('hidden');
+        });
+      }
+      
+      // Cerrar modal al hacer clic fuera
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+          }
+        });
+      }
+      
+      // Manejar envío del formulario
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Aquí se enviarían los datos al servidor
+          console.log('Guardando juego...', editandoJuegoId ? 'Editando' : 'Creando');
+          
+          if (modal) modal.classList.add('hidden');
+          
+          // Mostrar mensaje de éxito (en implementación real se recargaría la página)
+          alert(editandoJuegoId ? 'Juego actualizado correctamente' : 'Juego creado correctamente');
+        });
+      }
+      
+      // Manejar toggle de estado
+      toggleBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const juegoId = (btn as HTMLElement).dataset.juegoId;
+          const isActive = btn.textContent?.trim() === 'Desactivar';
+          
+          // Aquí se enviaría la actualización al servidor
+          console.log(`${isActive ? 'Desactivando' : 'Activando'} juego ${juegoId}`);
+          
+          // Actualizar UI (en implementación real se recargaría la página)
+          btn.textContent = isActive ? 'Activar' : 'Desactivar';
+          btn.className = btn.className.replace(
+            isActive ? 'text-red-700 bg-red-100 hover:bg-red-200 focus:ring-red-500' : 'text-green-700 bg-green-100 hover:bg-green-200 focus:ring-green-500',
+            isActive ? 'text-green-700 bg-green-100 hover:bg-green-200 focus:ring-green-500' : 'text-red-700 bg-red-100 hover:bg-red-200 focus:ring-red-500'
+          );
+        });
+      });
+    });
+  </script>
+</Layout>

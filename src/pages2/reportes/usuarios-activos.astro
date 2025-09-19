@@ -1,0 +1,399 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para usuarios activos
+const usuariosActivos = [
+  {
+    id: 1,
+    nombre: 'María González',
+    apartamento: '101-A',
+    tipo: 'Propietario',
+    totalReservas: 28,
+    horasReservadas: 84,
+    areasPreferidas: ['Piscina', 'Gimnasio'],
+    ultimaActividad: '2024-01-30',
+    puntuacionActividad: 95,
+    ingresoGenerado: 420000,
+    avatar: 'MG'
+  },
+  {
+    id: 2,
+    nombre: 'Carlos Rodríguez',
+    apartamento: '205-B',
+    tipo: 'Residente',
+    totalReservas: 24,
+    horasReservadas: 72,
+    areasPreferidas: ['Salón Social', 'Terraza'],
+    ultimaActividad: '2024-01-29',
+    puntuacionActividad: 88,
+    ingresoGenerado: 360000,
+    avatar: 'CR'
+  },
+  {
+    id: 3,
+    nombre: 'Ana Martínez',
+    apartamento: '302-C',
+    tipo: 'Propietario',
+    totalReservas: 22,
+    horasReservadas: 66,
+    areasPreferidas: ['Cancha de Tenis', 'Piscina'],
+    ultimaActividad: '2024-01-28',
+    puntuacionActividad: 82,
+    ingresoGenerado: 330000,
+    avatar: 'AM'
+  },
+  {
+    id: 4,
+    nombre: 'Luis Fernández',
+    apartamento: '104-A',
+    tipo: 'Propietario',
+    totalReservas: 20,
+    horasReservadas: 60,
+    areasPreferidas: ['Gimnasio', 'Sala de Reuniones A1'],
+    ultimaActividad: '2024-01-27',
+    puntuacionActividad: 78,
+    ingresoGenerado: 300000,
+    avatar: 'LF'
+  },
+  {
+    id: 5,
+    nombre: 'Patricia Silva',
+    apartamento: '401-D',
+    tipo: 'Residente',
+    totalReservas: 18,
+    horasReservadas: 54,
+    areasPreferidas: ['Piscina', 'Terraza'],
+    ultimaActividad: '2024-01-26',
+    puntuacionActividad: 72,
+    ingresoGenerado: 270000,
+    avatar: 'PS'
+  },
+  {
+    id: 6,
+    nombre: 'Roberto Jiménez',
+    apartamento: '203-B',
+    tipo: 'Propietario',
+    totalReservas: 16,
+    horasReservadas: 48,
+    areasPreferidas: ['Salón Social'],
+    ultimaActividad: '2024-01-25',
+    puntuacionActividad: 68,
+    ingresoGenerado: 240000,
+    avatar: 'RJ'
+  },
+  {
+    id: 7,
+    nombre: 'Elena Castro',
+    apartamento: '305-C',
+    tipo: 'Residente',
+    totalReservas: 14,
+    horasReservadas: 42,
+    areasPreferidas: ['Gimnasio', 'Cancha de Tenis'],
+    ultimaActividad: '2024-01-24',
+    puntuacionActividad: 65,
+    ingresoGenerado: 210000,
+    avatar: 'EC'
+  },
+  {
+    id: 8,
+    nombre: 'Miguel Torres',
+    apartamento: '102-A',
+    tipo: 'Propietario',
+    totalReservas: 12,
+    horasReservadas: 36,
+    areasPreferidas: ['Piscina'],
+    ultimaActividad: '2024-01-23',
+    puntuacionActividad: 58,
+    ingresoGenerado: 180000,
+    avatar: 'MT'
+  }
+];
+
+// Estadísticas generales
+const estadisticasGenerales = {
+  totalUsuariosActivos: usuariosActivos.length,
+  totalReservas: usuariosActivos.reduce((sum, user) => sum + user.totalReservas, 0),
+  promedioReservasPorUsuario: Math.round(usuariosActivos.reduce((sum, user) => sum + user.totalReservas, 0) / usuariosActivos.length),
+  usuarioMasActivo: usuariosActivos[0],
+  ingresosTotales: usuariosActivos.reduce((sum, user) => sum + user.ingresoGenerado, 0)
+};
+
+// Datos para gráfico de actividad por tipo de usuario
+const actividadPorTipo = [
+  {
+    tipo: 'Propietarios',
+    usuarios: usuariosActivos.filter(u => u.tipo === 'Propietario').length,
+    reservas: usuariosActivos.filter(u => u.tipo === 'Propietario').reduce((sum, u) => sum + u.totalReservas, 0),
+    porcentaje: Math.round((usuariosActivos.filter(u => u.tipo === 'Propietario').length / usuariosActivos.length) * 100)
+  },
+  {
+    tipo: 'Residentes',
+    usuarios: usuariosActivos.filter(u => u.tipo === 'Residente').length,
+    reservas: usuariosActivos.filter(u => u.tipo === 'Residente').reduce((sum, u) => sum + u.totalReservas, 0),
+    porcentaje: Math.round((usuariosActivos.filter(u => u.tipo === 'Residente').length / usuariosActivos.length) * 100)
+  }
+];
+---
+
+<Layout title="Reportes de Usuarios Activos">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Reportes de Usuarios Activos</h1>
+            <p class="mt-2 text-gray-600">Ranking y estadísticas de actividad de usuarios</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/reportes" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Reportes
+            </a>
+            <button id="exportar-excel" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+              Exportar Excel
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Filtros -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-6">
+        <div class="p-6">
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">Filtros de Consulta</h2>
+          <form class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Tipo de Usuario</label>
+              <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option value="">Todos los tipos</option>
+                <option value="propietario">Propietarios</option>
+                <option value="residente">Residentes</option>
+                <option value="admin">Administradores</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Período</label>
+              <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option value="mes">Último mes</option>
+                <option value="trimestre">Último trimestre</option>
+                <option value="semestre">Último semestre</option>
+                <option value="año">Último año</option>
+                <option value="personalizado">Personalizado</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Mín. Reservas</label>
+              <input 
+                type="number" 
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                placeholder="0"
+                min="0"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Ordenar por</label>
+              <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option value="reservas">Total de reservas</option>
+                <option value="horas">Horas reservadas</option>
+                <option value="actividad">Puntuación actividad</option>
+                <option value="ingresos">Ingresos generados</option>
+                <option value="reciente">Actividad reciente</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Aplicar Filtros
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Estadísticas Generales -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-blue-600">{estadisticasGenerales.totalUsuariosActivos}</p>
+            <p class="text-sm font-medium text-gray-600">Usuarios Activos</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-green-600">{estadisticasGenerales.totalReservas}</p>
+            <p class="text-sm font-medium text-gray-600">Total Reservas</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-yellow-600">{estadisticasGenerales.promedioReservasPorUsuario}</p>
+            <p class="text-sm font-medium text-gray-600">Promedio/Usuario</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-purple-600">${estadisticasGenerales.ingresosTotales.toLocaleString()}</p>
+            <p class="text-sm font-medium text-gray-600">Ingresos Totales</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-lg font-bold text-indigo-600">{estadisticasGenerales.usuarioMasActivo.nombre}</p>
+            <p class="text-sm font-medium text-gray-600">Usuario + Activo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad por Tipo de Usuario -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-8">
+        <div class="p-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Actividad por Tipo de Usuario</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {actividadPorTipo.map(tipo => (
+              <div class="border border-gray-200 rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-lg font-semibold text-gray-900">{tipo.tipo}</h4>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    {tipo.porcentaje}% del total
+                  </span>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-blue-600">{tipo.usuarios}</p>
+                    <p class="text-sm text-gray-600">Usuarios</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-green-600">{tipo.reservas}</p>
+                    <p class="text-sm text-gray-600">Reservas</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Ranking de Usuarios Activos -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="p-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-6">Ranking de Usuarios Activos</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Posición</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Usuario</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reservas</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Horas</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Puntuación</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Áreas Preferidas</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Última Actividad</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ingresos</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                {usuariosActivos.map((usuario, index) => (
+                  <tr class={index < 3 ? 'bg-yellow-50' : ''}>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        {index < 3 && (
+                          <div class="flex-shrink-0 mr-2">
+                            {index === 0 && (
+                              <svg class="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                              </svg>
+                            )}
+                            {index === 1 && (
+                              <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                              </svg>
+                            )}
+                            {index === 2 && (
+                              <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                              </svg>
+                            )}
+                          </div>
+                        )}
+                        <span class="text-sm font-medium text-gray-900">#{index + 1}</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="flex-shrink-0 h-10 w-10">
+                          <div class="h-10 w-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-medium text-sm">
+                            {usuario.avatar}
+                          </div>
+                        </div>
+                        <div class="ml-4">
+                          <div class="text-sm font-medium text-gray-900">{usuario.nombre}</div>
+                          <div class="text-sm text-gray-500">{usuario.apartamento}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        usuario.tipo === 'Propietario' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'
+                      }`}>
+                        {usuario.tipo}
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      {usuario.totalReservas}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {usuario.horasReservadas}h
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="flex-1 bg-gray-200 rounded-full h-2 mr-2">
+                          <div 
+                            class="bg-blue-600 h-2 rounded-full" 
+                            style={`width: ${usuario.puntuacionActividad}%`}
+                          ></div>
+                        </div>
+                        <span class="text-sm font-medium text-gray-900">{usuario.puntuacionActividad}</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <div class="flex flex-wrap gap-1">
+                        {usuario.areasPreferidas.map(area => (
+                          <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                            {area}
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {new Date(usuario.ultimaActividad).toLocaleDateString('es-ES')}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-green-600">
+                      ${usuario.ingresoGenerado.toLocaleString()}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Funcionalidad para exportar Excel
+    document.getElementById('exportar-excel')?.addEventListener('click', function() {
+      alert('Funcionalidad de exportación Excel en desarrollo');
+      // Aquí se implementaría la lógica para generar y descargar el Excel
+    });
+
+    // Funcionalidad para aplicar filtros
+    document.querySelector('form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Filtros aplicados. En una implementación real, se actualizarían los datos.');
+      // Aquí se implementaría la lógica para filtrar los datos
+    });
+  </script>
+</Layout>

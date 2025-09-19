@@ -1,0 +1,174 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Gestión de Áreas Comunes">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Gestión de Áreas Comunes</h1>
+            <p class="mt-2 text-gray-600">Administra las áreas comunes del edificio</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/areas-comunes/nueva" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Nueva Área
+            </a>
+            <a href="/areas-comunes/bloqueos" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Gestionar Bloqueos
+            </a>
+            <a href="/" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver al Inicio
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Filtros -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6 mb-6">
+        <h2 class="text-lg font-medium text-gray-900 mb-4">Filtros</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Tipo de Reserva</label>
+            <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Todos</option>
+              <option value="dia_completo">Día Completo</option>
+              <option value="por_horas">Por Horas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Estado</label>
+            <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Todos</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Buscar</label>
+            <input type="text" placeholder="Nombre del área..." class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Áreas Comunes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Área Común 1 -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-medium text-gray-900">Piscina</h3>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+              Activo
+            </span>
+          </div>
+          <p class="text-gray-600 mb-4">Área de piscina con zona de descanso y duchas</p>
+          <div class="space-y-2 text-sm text-gray-600 mb-4">
+            <div class="flex justify-between">
+              <span>Tipo:</span>
+              <span class="font-medium">Día Completo</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Capacidad:</span>
+              <span class="font-medium">50 personas</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Horario:</span>
+              <span class="font-medium">6:00 - 22:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Costo:</span>
+              <span class="font-medium">$50.000/día</span>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <a href="/areas-comunes/editar/1" class="flex-1 bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-center">
+              Editar
+            </a>
+            <a href="/areas-comunes/juegos/1" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors text-center">
+              Juegos
+            </a>
+          </div>
+        </div>
+
+        <!-- Área Común 2 -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-medium text-gray-900">Salón Social</h3>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+              Activo
+            </span>
+          </div>
+          <p class="text-gray-600 mb-4">Salón para eventos sociales con cocina integrada</p>
+          <div class="space-y-2 text-sm text-gray-600 mb-4">
+            <div class="flex justify-between">
+              <span>Tipo:</span>
+              <span class="font-medium">Por Horas</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Capacidad:</span>
+              <span class="font-medium">80 personas</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Horario:</span>
+              <span class="font-medium">8:00 - 23:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Costo:</span>
+              <span class="font-medium">$15.000/hora</span>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <a href="/areas-comunes/editar/2" class="flex-1 bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-center">
+              Editar
+            </a>
+            <a href="/areas-comunes/juegos/2" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors text-center">
+              Juegos
+            </a>
+          </div>
+        </div>
+
+        <!-- Área Común 3 -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-medium text-gray-900">Gimnasio</h3>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+              Inactivo
+            </span>
+          </div>
+          <p class="text-gray-600 mb-4">Gimnasio equipado con máquinas de ejercicio</p>
+          <div class="space-y-2 text-sm text-gray-600 mb-4">
+            <div class="flex justify-between">
+              <span>Tipo:</span>
+              <span class="font-medium">Por Horas</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Capacidad:</span>
+              <span class="font-medium">20 personas</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Horario:</span>
+              <span class="font-medium">5:00 - 22:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Costo:</span>
+              <span class="font-medium">Gratuito</span>
+            </div>
+          </div>
+          <div class="flex space-x-2">
+            <a href="/areas-comunes/editar/3" class="flex-1 bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-center">
+              Editar
+            </a>
+            <a href="/areas-comunes/juegos/3" class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors text-center">
+              Juegos
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

@@ -1,0 +1,332 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import areas_comunes from '../../collections/areas_comunes.json';
+import juegos_areas from '../../collections/juegos_areas.json';
+import ListaReservas from '../../components/ListaReservas.astro';
+
+// Función para obtener datos del servidor
+async function fetchServerData() {
+  // Aquí iría la lógica para obtener datos del servidor
+  return {
+    areas: areas_comunes,
+    juegos: juegos_areas,
+    reservas: []
+  };
+}
+
+// Cargar datos del servidor (comentado para desarrollo)
+// const { areas, juegos, reservas } = await fetchServerData();
+---
+
+<Layout title="Reservas - Edificium">
+  <main class="min-h-screen bg-base-100">
+    <!-- Header Section -->
+    <div class="bg-gradient-to-r from-primary to-secondary text-primary-content">
+      <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-3xl font-bold mb-2">Gestión de Reservas</h1>
+            <p class="text-primary-content/80">Administra las reservas de áreas comunes del edificio</p>
+          </div>
+          <a href="/reservas/nueva-reserva" class="btn btn-accent btn-lg">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Nueva Reserva
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="container mx-auto px-4 py-6">
+      <div class="card bg-base-200 shadow-lg">
+        <div class="card-body">
+          <h2 class="card-title text-xl mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+            </svg>
+            Filtros de Búsqueda
+          </h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Área Común Filter -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Área Común</span>
+              </label>
+              <select class="select select-bordered w-full" id="areaFilter">
+                <option value="">Todas las áreas</option>
+                <option value="piscina">Piscina</option>
+                <option value="salon">Salón de Eventos</option>
+                <option value="gimnasio">Gimnasio</option>
+                <option value="terraza">Terraza</option>
+              </select>
+            </div>
+
+            <!-- Estado Filter -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Estado</span>
+              </label>
+              <select class="select select-bordered w-full" id="estadoFilter">
+                <option value="">Todos los estados</option>
+                <option value="confirmada">Confirmada</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="cancelada">Cancelada</option>
+              </select>
+            </div>
+
+            <!-- Fecha Desde -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Fecha Desde</span>
+              </label>
+              <input type="date" class="input input-bordered w-full" id="fechaDesde">
+            </div>
+
+            <!-- Fecha Hasta -->
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Fecha Hasta</span>
+              </label>
+              <input type="date" class="input input-bordered w-full" id="fechaHasta">
+            </div>
+          </div>
+
+          <!-- View Toggle -->
+          <div class="flex justify-between items-center mt-6">
+            <div class="flex gap-2">
+              <button class="btn btn-sm btn-outline" onclick="clearFilters()">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+                Limpiar Filtros
+              </button>
+            </div>
+            
+            <div class="join">
+              <button class="btn btn-sm join-item btn-active" id="vistaLista" onclick="cambiarVista('lista')">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                </svg>
+                Lista
+              </button>
+              <button class="btn btn-sm join-item" id="vistaCalendario" onclick="cambiarVista('calendario')">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Calendario
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="container mx-auto px-4 pb-8">
+      <!-- Lista View -->
+      <div id="vistaListaContent" class="block">
+        <div class="card bg-base-100 shadow-lg">
+          <div class="card-body">
+            <h3 class="card-title text-lg mb-4">Reservas Registradas</h3>
+            <ListaReservas />
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar View -->
+      <div id="vistaCalendarioContent" class="hidden">
+        <div class="card bg-base-100 shadow-lg">
+          <div class="card-body">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="card-title text-lg">Calendario de Reservas</h3>
+              <div class="flex gap-2">
+                <button class="btn btn-sm btn-outline" onclick="mesAnterior()">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                  </svg>
+                </button>
+                <span class="btn btn-sm btn-ghost" id="mesActual">Enero 2024</span>
+                <button class="btn btn-sm btn-outline" onclick="mesSiguiente()">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="grid grid-cols-7 gap-1 mb-2">
+              <div class="p-2 text-center font-semibold text-base-content/70">Dom</div>
+              <div class="p-2 text-center font-semibold text-base-content/70">Lun</div>
+              <div class="p-2 text-center font-semibold text-base-content/70">Mar</div>
+              <div class="p-2 text-center font-semibold text-base-content/70">Mié</div>
+              <div class="p-2 text-center font-semibold text-base-content/70">Jue</div>
+              <div class="p-2 text-center font-semibold text-base-content/70">Vie</div>
+              <div class="p-2 text-center font-semibold text-base-content/70">Sáb</div>
+            </div>
+
+            <!-- Calendar Days -->
+            <div class="grid grid-cols-7 gap-1" id="calendarioDias">
+              <!-- Los días se generarán dinámicamente con JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  // Interfaces TypeScript (para referencia)
+  interface AreaComun {
+    id: number;
+    nombre: string;
+    descripcion: string;
+    capacidad: number;
+    disponible: boolean;
+  }
+
+  interface Juego {
+    id: number;
+    nombre: string;
+    area_id: number;
+    descripcion: string;
+  }
+
+  interface Reserva {
+    id: number;
+    area_id: number;
+    usuario_id: number;
+    fecha: string;
+    hora_inicio: string;
+    hora_fin: string;
+    estado: 'confirmada' | 'pendiente' | 'cancelada';
+    observaciones?: string;
+  }
+
+  // Datos de ejemplo
+  const reservas: Reserva[] = [
+    {
+      id: 1,
+      area_id: 1,
+      usuario_id: 101,
+      fecha: '2024-01-15',
+      hora_inicio: '10:00',
+      hora_fin: '12:00',
+      estado: 'confirmada',
+      observaciones: 'Evento familiar'
+    },
+    {
+      id: 2,
+      area_id: 2,
+      usuario_id: 102,
+      fecha: '2024-01-16',
+      hora_inicio: '14:00',
+      hora_fin: '16:00',
+      estado: 'pendiente'
+    }
+  ];
+
+  // Funciones para cambiar vista
+  function cambiarVista(vista: string) {
+    const listaContent = document.getElementById('vistaListaContent');
+    const calendarioContent = document.getElementById('vistaCalendarioContent');
+    const btnLista = document.getElementById('vistaLista');
+    const btnCalendario = document.getElementById('vistaCalendario');
+
+    if (vista === 'lista') {
+      listaContent?.classList.remove('hidden');
+      listaContent?.classList.add('block');
+      calendarioContent?.classList.remove('block');
+      calendarioContent?.classList.add('hidden');
+      btnLista?.classList.add('btn-active');
+      btnCalendario?.classList.remove('btn-active');
+    } else {
+      listaContent?.classList.remove('block');
+      listaContent?.classList.add('hidden');
+      calendarioContent?.classList.remove('hidden');
+      calendarioContent?.classList.add('block');
+      btnCalendario?.classList.add('btn-active');
+      btnLista?.classList.remove('btn-active');
+      generarCalendario();
+    }
+  }
+
+  // Función para limpiar filtros
+  function clearFilters() {
+    const areaFilter = document.getElementById('areaFilter') as HTMLSelectElement;
+    const estadoFilter = document.getElementById('estadoFilter') as HTMLSelectElement;
+    const fechaDesde = document.getElementById('fechaDesde') as HTMLInputElement;
+    const fechaHasta = document.getElementById('fechaHasta') as HTMLInputElement;
+
+    if (areaFilter) areaFilter.value = '';
+    if (estadoFilter) estadoFilter.value = '';
+    if (fechaDesde) fechaDesde.value = '';
+    if (fechaHasta) fechaHasta.value = '';
+  }
+
+  // Variables para el calendario
+  let fechaActual = new Date();
+
+  function generarCalendario() {
+    const calendarioDias = document.getElementById('calendarioDias');
+    const mesActual = document.getElementById('mesActual');
+    
+    if (!calendarioDias || !mesActual) return;
+
+    const año = fechaActual.getFullYear();
+    const mes = fechaActual.getMonth();
+    
+    // Actualizar título del mes
+    const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                   'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    mesActual.textContent = `${meses[mes]} ${año}`;
+
+    // Limpiar calendario
+    calendarioDias.innerHTML = '';
+
+    // Primer día del mes y último día del mes
+    const primerDia = new Date(año, mes, 1);
+    const ultimoDia = new Date(año, mes + 1, 0);
+    const diasEnMes = ultimoDia.getDate();
+    const diaSemanaInicio = primerDia.getDay();
+
+    // Días vacíos al inicio
+    for (let i = 0; i < diaSemanaInicio; i++) {
+      const diaVacio = document.createElement('div');
+      diaVacio.className = 'p-2 h-20';
+      calendarioDias.appendChild(diaVacio);
+    }
+
+    // Días del mes
+    for (let dia = 1; dia <= diasEnMes; dia++) {
+      const diaElement = document.createElement('div');
+      diaElement.className = 'p-2 h-20 border border-base-300 hover:bg-base-200 cursor-pointer transition-colors';
+      diaElement.innerHTML = `
+        <div class="font-semibold text-sm">${dia}</div>
+        <div class="text-xs text-base-content/60 mt-1">
+          <!-- Aquí se mostrarían las reservas del día -->
+        </div>
+      `;
+      calendarioDias.appendChild(diaElement);
+    }
+  }
+
+  function mesAnterior() {
+    fechaActual.setMonth(fechaActual.getMonth() - 1);
+    generarCalendario();
+  }
+
+  function mesSiguiente() {
+    fechaActual.setMonth(fechaActual.getMonth() + 1);
+    generarCalendario();
+  }
+
+  // Inicializar calendario al cargar la página
+  document.addEventListener('DOMContentLoaded', () => {
+    generarCalendario();
+  });
+</script>

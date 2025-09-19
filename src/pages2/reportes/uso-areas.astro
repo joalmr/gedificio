@@ -1,0 +1,302 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos de ejemplo para áreas comunes
+const areasComunes = [
+  { id: 1, nombre: 'Piscina' },
+  { id: 2, nombre: 'Salón Social' },
+  { id: 3, nombre: 'Gimnasio' },
+  { id: 4, nombre: 'Cancha de Tenis' },
+  { id: 5, nombre: 'Sala de Reuniones A1' },
+  { id: 6, nombre: 'Terraza' }
+];
+
+// Datos de ejemplo para estadísticas de uso
+const estadisticasUso = [
+  {
+    area: 'Piscina',
+    totalReservas: 45,
+    horasTotales: 180,
+    ocupacionPromedio: 75,
+    usuariosUnicos: 28,
+    ingresosTotales: 450000,
+    picos: {
+      diaMayor: 'Sábado',
+      horaMayor: '15:00-17:00',
+      diaMenor: 'Lunes',
+      horaMenor: '08:00-10:00'
+    }
+  },
+  {
+    area: 'Salón Social',
+    totalReservas: 32,
+    horasTotales: 256,
+    ocupacionPromedio: 68,
+    usuariosUnicos: 18,
+    ingresosTotales: 800000,
+    picos: {
+      diaMayor: 'Viernes',
+      horaMayor: '18:00-22:00',
+      diaMenor: 'Miércoles',
+      horaMenor: '10:00-14:00'
+    }
+  },
+  {
+    area: 'Gimnasio',
+    totalReservas: 28,
+    horasTotales: 84,
+    ocupacionPromedio: 45,
+    usuariosUnicos: 22,
+    ingresosTotales: 280000,
+    picos: {
+      diaMayor: 'Martes',
+      horaMayor: '06:00-08:00',
+      diaMenor: 'Domingo',
+      horaMenor: '20:00-22:00'
+    }
+  },
+  {
+    area: 'Cancha de Tenis',
+    totalReservas: 24,
+    horasTotales: 72,
+    ocupacionPromedio: 38,
+    usuariosUnicos: 16,
+    ingresosTotales: 360000,
+    picos: {
+      diaMayor: 'Domingo',
+      horaMayor: '16:00-18:00',
+      diaMenor: 'Jueves',
+      horaMenor: '12:00-14:00'
+    }
+  }
+];
+
+// Datos para gráfico de uso semanal
+const usoSemanal = [
+  { dia: 'Lun', reservas: 12, horas: 36 },
+  { dia: 'Mar', reservas: 18, horas: 54 },
+  { dia: 'Mié', reservas: 15, horas: 45 },
+  { dia: 'Jue', reservas: 14, horas: 42 },
+  { dia: 'Vie', reservas: 22, horas: 66 },
+  { dia: 'Sáb', reservas: 28, horas: 84 },
+  { dia: 'Dom', reservas: 20, horas: 60 }
+];
+---
+
+<Layout title="Reportes de Uso por Área">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Reportes de Uso por Área</h1>
+            <p class="mt-2 text-gray-600">Estadísticas detalladas de utilización de áreas comunes</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/reportes" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Reportes
+            </a>
+            <button id="exportar-pdf" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Exportar PDF
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Filtros -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-6">
+        <div class="p-6">
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">Filtros de Consulta</h2>
+          <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Área Común</label>
+              <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option value="">Todas las áreas</option>
+                {areasComunes.map(area => (
+                  <option value={area.id}>{area.nombre}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Fecha Inicio</label>
+              <input 
+                type="date" 
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                value="2024-01-01"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Fecha Fin</label>
+              <input 
+                type="date" 
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                value="2024-01-31"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Tipo de Usuario</label>
+              <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                <option value="">Todos los tipos</option>
+                <option value="propietario">Propietarios</option>
+                <option value="residente">Residentes</option>
+                <option value="admin">Administradores</option>
+              </select>
+            </div>
+            <div class="md:col-span-4 flex justify-end space-x-3">
+              <button type="button" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Limpiar Filtros
+              </button>
+              <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Aplicar Filtros
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Resumen General -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-blue-600">{estadisticasUso.reduce((sum, area) => sum + area.totalReservas, 0)}</p>
+            <p class="text-sm font-medium text-gray-600">Total Reservas</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-green-600">{estadisticasUso.reduce((sum, area) => sum + area.horasTotales, 0)}</p>
+            <p class="text-sm font-medium text-gray-600">Horas Totales</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-yellow-600">{Math.round(estadisticasUso.reduce((sum, area) => sum + area.ocupacionPromedio, 0) / estadisticasUso.length)}%</p>
+            <p class="text-sm font-medium text-gray-600">Ocupación Promedio</p>
+          </div>
+        </div>
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-purple-600">${estadisticasUso.reduce((sum, area) => sum + area.ingresosTotales, 0).toLocaleString()}</p>
+            <p class="text-sm font-medium text-gray-600">Ingresos Totales</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Uso Semanal -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 mb-8">
+        <div class="p-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Uso Semanal - Todas las Áreas</h3>
+          <div class="grid grid-cols-7 gap-4">
+            {usoSemanal.map(dia => (
+              <div class="text-center">
+                <div class="bg-blue-100 rounded-lg p-4 mb-2">
+                  <div class="h-20 flex items-end justify-center">
+                    <div 
+                      class="bg-blue-600 rounded-t" 
+                      style={`width: 20px; height: ${(dia.reservas / 28) * 80}px`}
+                    ></div>
+                  </div>
+                </div>
+                <p class="text-sm font-medium text-gray-900">{dia.dia}</p>
+                <p class="text-xs text-gray-600">{dia.reservas} reservas</p>
+                <p class="text-xs text-gray-600">{dia.horas}h</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Estadísticas Detalladas por Área -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+        <div class="p-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-6">Estadísticas Detalladas por Área</h3>
+          <div class="space-y-6">
+            {estadisticasUso.map(area => (
+              <div class="border border-gray-200 rounded-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="text-xl font-semibold text-gray-900">{area.area}</h4>
+                  <div class="flex items-center space-x-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                      {area.ocupacionPromedio}% ocupación
+                    </span>
+                  </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-4">
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-blue-600">{area.totalReservas}</p>
+                    <p class="text-sm text-gray-600">Reservas</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-green-600">{area.horasTotales}</p>
+                    <p class="text-sm text-gray-600">Horas</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-purple-600">{area.usuariosUnicos}</p>
+                    <p class="text-sm text-gray-600">Usuarios</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-2xl font-bold text-yellow-600">${area.ingresosTotales.toLocaleString()}</p>
+                    <p class="text-sm text-gray-600">Ingresos</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-lg font-semibold text-gray-900">{area.picos.diaMayor}</p>
+                    <p class="text-sm text-gray-600">Día + Usado</p>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-lg font-semibold text-gray-900">{area.picos.horaMayor}</p>
+                    <p class="text-sm text-gray-600">Hora Pico</p>
+                  </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-4">
+                  <h5 class="text-sm font-medium text-gray-900 mb-2">Análisis de Demanda</h5>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <p class="text-gray-600">
+                        <span class="font-medium">Mayor demanda:</span> {area.picos.diaMayor} en horario {area.picos.horaMayor}
+                      </p>
+                    </div>
+                    <div>
+                      <p class="text-gray-600">
+                        <span class="font-medium">Menor demanda:</span> {area.picos.diaMenor} en horario {area.picos.horaMenor}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Funcionalidad para exportar PDF
+    document.getElementById('exportar-pdf')?.addEventListener('click', function() {
+      alert('Funcionalidad de exportación PDF en desarrollo');
+      // Aquí se implementaría la lógica para generar y descargar el PDF
+    });
+
+    // Funcionalidad para aplicar filtros
+    document.querySelector('form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Filtros aplicados. En una implementación real, se actualizarían los datos.');
+      // Aquí se implementaría la lógica para filtrar los datos
+    });
+
+    // Funcionalidad para limpiar filtros
+    document.querySelector('button[type="button"]')?.addEventListener('click', function() {
+      const form = document.querySelector('form');
+      if (form) {
+        form.reset();
+        alert('Filtros limpiados');
+      }
+    });
+  </script>
+</Layout>

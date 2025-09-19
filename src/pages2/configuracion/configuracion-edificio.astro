@@ -1,0 +1,497 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Configuración por Edificio">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 mb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">Configuración por Edificio</h1>
+            <p class="mt-2 text-gray-600">Personaliza horarios, tarifas y políticas específicas</p>
+          </div>
+          <nav class="flex space-x-4">
+            <a href="/configuracion" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition-colors">
+              Volver a Configuración
+            </a>
+            <button id="guardar-configuracion" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Guardar Cambios
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <!-- Selector de Edificio -->
+      <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-6 mb-8">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Seleccionar Edificio</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Edificio</label>
+            <select id="selector-edificio" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              <option value="">Seleccionar edificio</option>
+              <option value="TDP-001">Torres del Parque</option>
+              <option value="CRA-002">Conjunto Residencial Alameda</option>
+              <option value="ECP-003">Edificio Central Plaza</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Estado Actual</label>
+            <div class="mt-1 px-3 py-2 bg-gray-50 border border-gray-300 rounded-md">
+              <span id="estado-edificio" class="text-sm text-gray-500">Seleccione un edificio</span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Última Actualización</label>
+            <div class="mt-1 px-3 py-2 bg-gray-50 border border-gray-300 rounded-md">
+              <span id="ultima-actualizacion" class="text-sm text-gray-500">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuraciones -->
+      <div id="configuraciones-container" class="hidden space-y-8">
+        <!-- Configuración de Horarios -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Configuración de Horarios
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Define los horarios de funcionamiento y restricciones</p>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Horarios de Funcionamiento</h4>
+                <div class="space-y-4">
+                  <div class="grid grid-cols-3 gap-3">
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Día</label>
+                      <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        <option>Lunes a Viernes</option>
+                        <option>Sábados</option>
+                        <option>Domingos</option>
+                        <option>Festivos</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Hora Inicio</label>
+                      <input type="time" value="06:00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700">Hora Fin</label>
+                      <input type="time" value="22:00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-3">
+                    <div>
+                      <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        <option>Sábados</option>
+                      </select>
+                    </div>
+                    <div>
+                      <input type="time" value="08:00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                    <div>
+                      <input type="time" value="20:00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Restricciones Especiales</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tiempo máximo de reserva (horas)</label>
+                    <input type="number" value="4" min="1" max="24" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Anticipación mínima (horas)</label>
+                    <input type="number" value="2" min="0" max="168" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Anticipación máxima (días)</label>
+                    <input type="number" value="30" min="1" max="365" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configuración de Tarifas -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+              </svg>
+              Configuración de Tarifas
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Establece precios por área y tipo de usuario</p>
+          </div>
+          <div class="p-6">
+            <div class="space-y-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Tarifas por Área</h4>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Residentes</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Invitados</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Externos</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad</th>
+                      </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                      <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Salón Social</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="50000" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="75000" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="100000" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Por evento</td>
+                      </tr>
+                      <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Cancha de Tenis</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="15000" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="20000" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="25000" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Por hora</td>
+                      </tr>
+                      <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Piscina</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="0" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="5000" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                          <input type="number" value="10000" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Por día</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Configuración de Descuentos</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Descuento por reserva anticipada (%)</label>
+                    <input type="number" value="10" min="0" max="50" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Días mínimos para descuento</label>
+                    <input type="number" value="7" min="1" max="30" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Descuento por múltiples reservas (%)</label>
+                    <input type="number" value="5" min="0" max="25" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Políticas de Reserva -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              Políticas de Reserva
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Define reglas y restricciones específicas</p>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Políticas de Cancelación</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tiempo límite para cancelación gratuita (horas)</label>
+                    <input type="number" value="24" min="1" max="168" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Penalización por cancelación tardía (%)</label>
+                    <input type="number" value="50" min="0" max="100" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="reembolso-automatico" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    <label for="reembolso-automatico" class="ml-2 block text-sm text-gray-900">Reembolso automático para cancelaciones válidas</label>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Restricciones de Usuario</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Máximo reservas simultáneas por usuario</label>
+                    <input type="number" value="3" min="1" max="10" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Máximo reservas por mes</label>
+                    <input type="number" value="8" min="1" max="31" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="verificacion-pago" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    <label for="verificacion-pago" class="ml-2 block text-sm text-gray-900">Verificar estado de pagos antes de nueva reserva</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6">
+              <h4 class="text-md font-medium text-gray-900 mb-4">Reglas Especiales</h4>
+              <div class="space-y-3">
+                <div class="flex items-center">
+                  <input type="checkbox" id="deposito-garantia" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  <label for="deposito-garantia" class="ml-2 block text-sm text-gray-900">Requerir depósito de garantía para eventos</label>
+                </div>
+                <div class="flex items-center">
+                  <input type="checkbox" id="aprobacion-admin" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  <label for="aprobacion-admin" class="ml-2 block text-sm text-gray-900">Requerir aprobación del administrador para reservas de alto valor</label>
+                </div>
+                <div class="flex items-center">
+                  <input type="checkbox" id="notificacion-vecinos" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  <label for="notificacion-vecinos" class="ml-2 block text-sm text-gray-900">Notificar a vecinos sobre eventos en áreas comunes</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configuración de Notificaciones -->
+        <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900 flex items-center">
+              <svg class="h-5 w-5 text-yellow-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4 19h6v-2H4v2zM4 15h8v-2H4v2zM4 11h8V9H4v2zM4 7h8V5H4v2z"></path>
+              </svg>
+              Configuración de Notificaciones
+            </h3>
+            <p class="mt-1 text-sm text-gray-600">Personaliza las notificaciones automáticas</p>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Recordatorios de Reserva</h4>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <label class="text-sm text-gray-900">24 horas antes</label>
+                    <input type="checkbox" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-sm text-gray-900">2 horas antes</label>
+                    <input type="checkbox" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-sm text-gray-900">30 minutos antes</label>
+                    <input type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-md font-medium text-gray-900 mb-4">Notificaciones de Estado</h4>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <label class="text-sm text-gray-900">Confirmación de reserva</label>
+                    <input type="checkbox" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-sm text-gray-900">Cancelación de reserva</label>
+                    <input type="checkbox" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-sm text-gray-900">Cambios en la reserva</label>
+                    <input type="checkbox" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensaje cuando no hay edificio seleccionado -->
+      <div id="mensaje-sin-edificio" class="bg-white shadow-sm rounded-lg border border-gray-200 p-12 text-center">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">Selecciona un edificio</h3>
+        <p class="mt-1 text-sm text-gray-500">Elige un edificio del selector para ver y editar sus configuraciones específicas.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Tipos de datos
+    interface Edificio {
+      nombre: string;
+      estado: string;
+      ultimaActualizacion: string;
+    }
+
+    interface EdificiosData {
+      [key: string]: Edificio;
+    }
+
+    // Datos de ejemplo para edificios
+    const edificiosData: EdificiosData = {
+      'TDP-001': {
+        nombre: 'Torres del Parque',
+        estado: 'Activo',
+        ultimaActualizacion: '2024-01-15 14:30'
+      },
+      'CRA-002': {
+        nombre: 'Conjunto Residencial Alameda',
+        estado: 'Activo',
+        ultimaActualizacion: '2024-01-10 09:15'
+      },
+      'ECP-003': {
+        nombre: 'Edificio Central Plaza',
+        estado: 'En Mantenimiento',
+        ultimaActualizacion: '2024-01-08 16:45'
+      }
+    };
+
+    // Elementos del DOM con tipado correcto
+    const selectorEdificio = document.getElementById('selector-edificio') as HTMLSelectElement | null;
+    const estadoEdificio = document.getElementById('estado-edificio') as HTMLElement | null;
+    const ultimaActualizacion = document.getElementById('ultima-actualizacion') as HTMLElement | null;
+    const configuracionesContainer = document.getElementById('configuraciones-container') as HTMLElement | null;
+    const mensajeSinEdificio = document.getElementById('mensaje-sin-edificio') as HTMLElement | null;
+    const btnGuardar = document.getElementById('guardar-configuracion') as HTMLButtonElement | null;
+
+    // Manejar cambio de edificio
+    if (selectorEdificio) {
+      selectorEdificio.addEventListener('change', function(this: HTMLSelectElement): void {
+        const edificioId = this.value;
+        
+        if (edificioId && edificiosData[edificioId]) {
+          const edificio = edificiosData[edificioId];
+          
+          // Actualizar información del edificio
+          if (estadoEdificio) {
+            estadoEdificio.textContent = edificio.estado;
+            estadoEdificio.className = `text-sm ${
+              edificio.estado === 'Activo' ? 'text-green-600' : 
+              edificio.estado === 'En Mantenimiento' ? 'text-yellow-600' : 'text-red-600'
+            }`;
+          }
+          
+          if (ultimaActualizacion) {
+            ultimaActualizacion.textContent = edificio.ultimaActualizacion;
+          }
+          
+          // Mostrar configuraciones
+          if (configuracionesContainer) {
+            configuracionesContainer.classList.remove('hidden');
+          }
+          if (mensajeSinEdificio) {
+            mensajeSinEdificio.classList.add('hidden');
+          }
+        } else {
+          // Ocultar configuraciones
+          if (configuracionesContainer) {
+            configuracionesContainer.classList.add('hidden');
+          }
+          if (mensajeSinEdificio) {
+            mensajeSinEdificio.classList.remove('hidden');
+          }
+          
+          // Limpiar información
+          if (estadoEdificio) {
+            estadoEdificio.textContent = 'Seleccione un edificio';
+            estadoEdificio.className = 'text-sm text-gray-500';
+          }
+          if (ultimaActualizacion) {
+            ultimaActualizacion.textContent = '-';
+          }
+        }
+      });
+    }
+
+    // Manejar guardado de configuración
+    if (btnGuardar) {
+      btnGuardar.addEventListener('click', function(this: HTMLButtonElement): void {
+        const edificioId = selectorEdificio?.value;
+        
+        if (!edificioId) {
+          alert('Por favor seleccione un edificio antes de guardar.');
+          return;
+        }
+        
+        // Simular guardado
+        this.disabled = true;
+        this.textContent = 'Guardando...';
+        
+        setTimeout(() => {
+          alert('Configuración guardada exitosamente');
+          this.disabled = false;
+          this.textContent = 'Guardar Cambios';
+          
+          // Actualizar fecha de última actualización
+          if (ultimaActualizacion && edificiosData[edificioId]) {
+            const now = new Date();
+            const fechaFormateada = now.toISOString().slice(0, 16).replace('T', ' ');
+            edificiosData[edificioId].ultimaActualizacion = fechaFormateada;
+            ultimaActualizacion.textContent = fechaFormateada;
+          }
+        }, 2000);
+      });
+    }
+
+    // Validación de formularios
+    const inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach((input: Element) => {
+      const inputElement = input as HTMLInputElement;
+      inputElement.addEventListener('change', function(this: HTMLInputElement): void {
+        const min = parseFloat(this.min);
+        const max = parseFloat(this.max);
+        const value = parseFloat(this.value);
+        
+        if (value < min) {
+          this.value = min.toString();
+        } else if (value > max) {
+          this.value = max.toString();
+        }
+      });
+    });
+
+    // Funcionalidad de checkboxes dependientes
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach((checkbox: Element) => {
+      const checkboxElement = checkbox as HTMLInputElement;
+      checkboxElement.addEventListener('change', function(this: HTMLInputElement): void {
+        // Aquí se puede agregar lógica para checkboxes dependientes
+        console.log(`${this.id} cambiado a: ${this.checked}`);
+      });
+    });
+  </script>
+</Layout>

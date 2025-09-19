@@ -1,0 +1,90 @@
+[
+    {
+        "id": "usuarios",
+        "title": "Gestión de Usuarios",
+        "description": "Administrar propietarios, residentes y personal del edificio",
+        "icon": "users",
+        "href": "/usuarios",
+        "color": "from-bice-blue to-picton-blue",
+        "permissions": [
+            "admin",
+            "superadmin"
+        ]
+    },
+    {
+        "id": "areas",
+        "title": "Áreas Comunes",
+        "description": "Gestionar espacios compartidos y sus configuraciones",
+        "icon": "building",
+        "href": "/areas-comunes",
+        "color": "from-bice-blue to-picton-blue",
+        "permissions": [
+            "admin",
+            "superadmin"
+        ]
+    },
+    {
+        "id": "reservas",
+        "title": "Reservas",
+        "description": "Gestionar reservas de áreas comunes y eventos",
+        "icon": "calendar",
+        "href": "/reservas",
+        "color": "from-bice-blue to-picton-blue",
+        "permissions": [
+            "admin",
+            "superadmin",
+            "propietario",
+            "residente"
+        ]
+    },
+    {
+        "id": "bloqueos",
+        "title": "Bloqueos de Fechas",
+        "description": "Administrar fechas no disponibles para reservas",
+        "icon": "ban",
+        "href": "/bloqueos",
+        "color": "from-bice-blue to-picton-blue",
+        "permissions": [
+            "admin",
+            "superadmin"
+        ]
+    },
+    {
+        "id": "notificaciones",
+        "title": "Notificaciones",
+        "description": "Centro de mensajes y comunicaciones del edificio",
+        "icon": "bell",
+        "href": "/notificaciones",
+        "color": "from-bice-blue to-picton-blue",
+        "permissions": [
+            "admin",
+            "superadmin",
+            "propietario",
+            "residente"
+        ]
+    },
+    {
+        "id": "configuracion",
+        "title": "Configuración",
+        "description": "Ajustes del sistema y parámetros generales",
+        "icon": "cog",
+        "href": "/configuracion",
+        "color": "from-bice-blue to-picton-blue",
+        "permissions": [
+            "admin",
+            "superadmin"
+        ]
+    },
+    {
+        "id": "reportes",
+        "title": "Reportes",
+        "description": "Estadísticas y reportes del sistema",
+        "icon": "chart",
+        "href": "/reportes",
+        "color": "from-bice-blue to-picton-blue",
+        "permissions": [
+            "admin",
+            "superadmin"
+        ]
+    }
+]

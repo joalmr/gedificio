@@ -1,0 +1,57 @@
+[
+    {
+        "id": 1,
+        "nombre": "Sala SUM",
+        "tipo_reserva": [
+            "dia_completo",
+            "juego_especifico"
+        ],
+        "capacidad_maxima": 100,
+        "descripcion": "Sala de usos múltiples para eventos y reuniones"
+    },
+    {
+        "id": 2,
+        "nombre": "Sala de Niños",
+        "tipo_reserva": [
+            "por_horas"
+        ],
+        "capacidad_maxima": 10,
+        "descripcion": "Sala de uso exclusivo de niños"
+    },
+    {
+        "id": 3,
+        "nombre": "Zona de Parrillas",
+        "tipo_reserva": [
+            "dia_completo"
+        ],
+        "capacidad_maxima": 20,
+        "descripcion": "Zona de parrillas para eventos y reuniones"
+    },
+    {
+        "id": 4,
+        "nombre": "Sala Gourmet",
+        "tipo_reserva": [
+            "dia_completo"
+        ],
+        "capacidad_maxima": 20,
+        "descripcion": "Sala gourmet para eventos y reuniones"
+    },
+    {
+        "id": 5,
+        "nombre": "Gimnasio",
+        "tipo_reserva": [
+            "por_horas"
+        ],
+        "capacidad_maxima": 3,
+        "descripcion": "Gimnasio para uso de los residentes"
+    },
+    {
+        "id": 6,
+        "nombre": "Coworking",
+        "tipo_reserva": [
+            "por_horas"
+        ],
+        "capacidad_maxima": 15,
+        "descripcion": "Coworking para residentes e invitado"
+    }
+]

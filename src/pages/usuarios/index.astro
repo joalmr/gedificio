@@ -13,7 +13,7 @@ const usuarios = [
     tipo_usuario: "propietario",
     numero_unidad: "101",
     activo: true,
-    fecha_ultima_sesion: "2024-01-20"
+    fecha_ultima_sesion: "2024-01-20",
   },
   {
     id: 2,
@@ -25,7 +25,7 @@ const usuarios = [
     tipo_usuario: "residente",
     numero_unidad: "102",
     activo: true,
-    fecha_ultima_sesion: "2024-01-19"
+    fecha_ultima_sesion: "2024-01-19",
   },
   {
     id: 3,
@@ -37,7 +37,7 @@ const usuarios = [
     tipo_usuario: "admin",
     numero_unidad: null,
     activo: true,
-    fecha_ultima_sesion: "2024-01-21"
+    fecha_ultima_sesion: "2024-01-21",
   },
   {
     id: 4,
@@ -49,7 +49,7 @@ const usuarios = [
     tipo_usuario: "propietario",
     numero_unidad: "201",
     activo: false,
-    fecha_ultima_sesion: "2024-01-10"
+    fecha_ultima_sesion: "2024-01-10",
   },
   {
     id: 5,
@@ -61,7 +61,7 @@ const usuarios = [
     tipo_usuario: "residente",
     numero_unidad: "103",
     activo: true,
-    fecha_ultima_sesion: "2024-01-18"
+    fecha_ultima_sesion: "2024-01-18",
   },
   {
     id: 6,
@@ -73,8 +73,8 @@ const usuarios = [
     tipo_usuario: "superadmin",
     numero_unidad: null,
     activo: true,
-    fecha_ultima_sesion: "2024-01-21"
-  }
+    fecha_ultima_sesion: "2024-01-21",
+  },
 ];
 
 // Filtrar usuarios por tipo para mostrar estadísticas
@@ -115,7 +115,9 @@ function getColorTipoUsuario(tipo: string) {
     <!-- Header -->
     <div class="bg-base-100 shadow-sm">
       <div class="container mx-auto px-4 py-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div
+          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
+        >
           <div>
             <h1 class="text-3xl font-bold">Gestión de Usuarios</h1>
             <p class="text-base-content/70 mt-1">
@@ -124,14 +126,32 @@ function getColorTipoUsuario(tipo: string) {
           </div>
           <div class="flex gap-3">
             <a href="/usuarios/nuevo-propietario" class="btn btn-primary">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"></path>
               </svg>
               Nuevo Propietario
             </a>
             <a href="/usuarios/nuevo-residente" class="btn btn-outline">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"></path>
               </svg>
               Nuevo Residente
             </a>
@@ -147,8 +167,18 @@ function getColorTipoUsuario(tipo: string) {
         <div class="stats shadow">
           <div class="stat">
             <div class="stat-figure text-success">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                ></path>
               </svg>
             </div>
             <div class="stat-title">Propietarios</div>
@@ -160,8 +190,18 @@ function getColorTipoUsuario(tipo: string) {
         <div class="stats shadow">
           <div class="stat">
             <div class="stat-figure text-warning">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"
+                ></path>
               </svg>
             </div>
             <div class="stat-title">Residentes</div>
@@ -173,8 +213,18 @@ function getColorTipoUsuario(tipo: string) {
         <div class="stats shadow">
           <div class="stat">
             <div class="stat-figure text-info">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                ></path>
               </svg>
             </div>
             <div class="stat-title">Administradores</div>
@@ -186,8 +236,18 @@ function getColorTipoUsuario(tipo: string) {
         <div class="stats shadow">
           <div class="stat">
             <div class="stat-figure text-primary">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"
+                ></path>
               </svg>
             </div>
             <div class="stat-title">Total Usuarios</div>
@@ -200,26 +260,18 @@ function getColorTipoUsuario(tipo: string) {
       <!-- Filtros y búsqueda -->
       <div class="card bg-base-100 shadow-sm mb-6">
         <div class="card-body">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div class="form-control">
               <label class="label">
                 <span class="label-text">Buscar usuarios</span>
               </label>
-              <div class="input-group">
-                <input
-                  id="buscar"
-                  type="text"
-                  placeholder="Buscar por nombre, email o documento..."
-                  class="input input-bordered flex-1"
-                />
-                <span class="btn btn-square btn-ghost">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                  </svg>
-                </span>
-              </div>
+              <input
+                type="text"
+                placeholder="Buscar por nombre, email o documento..."
+                class="input w-full"
+              />
             </div>
-            
+
             <div class="form-control">
               <label class="label">
                 <span class="label-text">Tipo de usuario</span>
@@ -231,7 +283,7 @@ function getColorTipoUsuario(tipo: string) {
                 <option value="admin">Administradores</option>
               </select>
             </div>
-            
+
             <div class="form-control">
               <label class="label">
                 <span class="label-text">Estado</span>
@@ -241,6 +293,10 @@ function getColorTipoUsuario(tipo: string) {
                 <option value="activo">Activos</option>
                 <option value="inactivo">Inactivos</option>
               </select>
+            </div>
+
+            <div class="mt-auto">
+              <button class="btn w-full">Buscar</button>
             </div>
           </div>
         </div>
@@ -263,59 +319,99 @@ function getColorTipoUsuario(tipo: string) {
                 </tr>
               </thead>
               <tbody id="tabla-usuarios">
-                {usuarios.map((usuario) => (
-                  <tr class="hover">
-                    <td>
-                      <div class="flex items-center gap-3">
-                        <div class="avatar placeholder">
-                          <div class="bg-primary text-primary-content rounded-full w-12">
-                            <span class="text-sm font-bold">
-                              {usuario.nombres.charAt(0)}{usuario.apellidos.charAt(0)}
-                            </span>
+                {
+                  usuarios.map((usuario) => (
+                    <tr class="hover">
+                      <td>
+                        <div class="flex items-center gap-3">
+                          <div class="avatar avatar-placeholder">
+                            <div class="bg-primary text-primary-content w-10 rounded-full">
+                              <span class="text-md uppercase">
+                                {usuario.nombres.charAt(0)}
+                                {usuario.apellidos.charAt(0)}
+                              </span>
+                            </div>
+                          </div>
+                          <div>
+                            <div class="font-bold">
+                              {usuario.nombres} {usuario.apellidos}
+                            </div>
+                            <div class="text-sm opacity-50">
+                              {usuario.documento}
+                            </div>
                           </div>
                         </div>
-                        <div>
-                          <div class="font-bold">{usuario.nombres} {usuario.apellidos}</div>
-                          <div class="text-sm opacity-50">{usuario.documento}</div>
+                      </td>
+                      <td>
+                        <span
+                          class={`badge ${getColorTipoUsuario(usuario.tipo_usuario)}`}
+                        >
+                          {usuario.tipo_usuario.charAt(0).toUpperCase() +
+                            usuario.tipo_usuario.slice(1)}
+                        </span>
+                      </td>
+                      <td>{usuario.numero_unidad || "-"}</td>
+                      <td>
+                        <div class="text-sm">
+                          <div>{usuario.email}</div>
+                          <div class="opacity-50">{usuario.telefono}</div>
                         </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span class={`badge ${getColorTipoUsuario(usuario.tipo_usuario)}`}>
-                        {usuario.tipo_usuario.charAt(0).toUpperCase() + usuario.tipo_usuario.slice(1)}
-                      </span>
-                    </td>
-                    <td>{usuario.numero_unidad || "-"}</td>
-                    <td>
-                      <div class="text-sm">
-                        <div>{usuario.email}</div>
-                        <div class="opacity-50">{usuario.telefono}</div>
-                      </div>
-                    </td>
-                    <td>
-                      <span class={`badge ${usuario.activo ? 'badge-success' : 'badge-error'}`}>
-                        {usuario.activo ? "Activo" : "Inactivo"}
-                      </span>
-                    </td>
-                    <td>
-                      {usuario.fecha_ultima_sesion ? formatearFecha(usuario.fecha_ultima_sesion) : "Nunca"}
-                    </td>
-                    <td>
-                      <div class="flex gap-2">
-                        <button class="btn btn-ghost btn-xs" title="Editar usuario">
-                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                          </svg>
-                        </button>
-                        <button class="btn btn-ghost btn-xs text-error" title="Desactivar usuario">
-                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                          </svg>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td>
+                        <span
+                          class={`badge ${usuario.activo ? "badge-success" : "badge-error"}`}
+                        >
+                          {usuario.activo ? "Activo" : "Inactivo"}
+                        </span>
+                      </td>
+                      <td>
+                        {usuario.fecha_ultima_sesion
+                          ? formatearFecha(usuario.fecha_ultima_sesion)
+                          : "Nunca"}
+                      </td>
+                      <td>
+                        <div class="flex gap-2">
+                          <button
+                            class="btn btn-ghost btn-xs"
+                            title="Editar usuario"
+                          >
+                            <svg
+                              class="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                              />
+                            </svg>
+                          </button>
+                          <button
+                            class="btn btn-ghost btn-xs text-error"
+                            title="Desactivar usuario"
+                          >
+                            <svg
+                              class="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                }
               </tbody>
             </table>
           </div>
@@ -340,9 +436,15 @@ function getColorTipoUsuario(tipo: string) {
   // Funcionalidad de búsqueda en tiempo real
   document.addEventListener("DOMContentLoaded", function () {
     const searchInput = document.getElementById("buscar") as HTMLInputElement;
-    const filtroTipo = document.getElementById("filtro-tipo") as HTMLSelectElement;
-    const filtroEstado = document.getElementById("filtro-estado") as HTMLSelectElement;
-    const tableRows = document.querySelectorAll("#tabla-usuarios tr") as NodeListOf<HTMLTableRowElement>;
+    const filtroTipo = document.getElementById(
+      "filtro-tipo",
+    ) as HTMLSelectElement;
+    const filtroEstado = document.getElementById(
+      "filtro-estado",
+    ) as HTMLSelectElement;
+    const tableRows = document.querySelectorAll(
+      "#tabla-usuarios tr",
+    ) as NodeListOf<HTMLTableRowElement>;
 
     function filtrarTabla() {
       const searchTerm = searchInput?.value.toLowerCase() || "";
@@ -352,16 +454,22 @@ function getColorTipoUsuario(tipo: string) {
       tableRows.forEach((row) => {
         const texto = row.textContent?.toLowerCase() || "";
         const cumpleBusqueda = texto.includes(searchTerm);
-        
+
         // Obtener tipo y estado de la fila
-        const badgeTipo = row.querySelector('.badge:not(.badge-success):not(.badge-error)');
-        const badgeEstado = row.querySelector('.badge-success, .badge-error');
-        
+        const badgeTipo = row.querySelector(
+          ".badge:not(.badge-success):not(.badge-error)",
+        );
+        const badgeEstado = row.querySelector(".badge-success, .badge-error");
+
         const tipoFila = badgeTipo?.textContent?.toLowerCase() || "";
-        const estadoFila = badgeEstado?.classList.contains('badge-success') ? 'activo' : 'inactivo';
-        
-        const cumpleTipo = !tipoSeleccionado || tipoFila.includes(tipoSeleccionado);
-        const cumpleEstado = !estadoSeleccionado || estadoFila === estadoSeleccionado;
+        const estadoFila = badgeEstado?.classList.contains("badge-success")
+          ? "activo"
+          : "inactivo";
+
+        const cumpleTipo =
+          !tipoSeleccionado || tipoFila.includes(tipoSeleccionado);
+        const cumpleEstado =
+          !estadoSeleccionado || estadoFila === estadoSeleccionado;
 
         if (cumpleBusqueda && cumpleTipo && cumpleEstado) {
           row.style.display = "";
@@ -374,11 +482,11 @@ function getColorTipoUsuario(tipo: string) {
     if (searchInput) {
       searchInput.addEventListener("input", filtrarTabla);
     }
-    
+
     if (filtroTipo) {
       filtroTipo.addEventListener("change", filtrarTabla);
     }
-    
+
     if (filtroEstado) {
       filtroEstado.addEventListener("change", filtrarTabla);
     }

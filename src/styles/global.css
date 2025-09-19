@@ -5,6 +5,59 @@
 @source "../node_modules/flyonui/dist/accordion.js";
 @plugin "@iconify/tailwind4";
 
+@plugin "flyonui/theme" {
+    name: "maintheme";
+    default: true;
+    /* Set as default theme */
+    prefersdark: false;
+    /* Set dark mode for prefers-color-scheme: dark */
+    color-scheme: light;
+    /* Defines the color of browser UI */
+    --color-base-100: #F5F7FA;
+    --color-base-200: #E1E6EC;
+    --color-base-300: #C7D2DC;
+    --color-base-content: #1A1A1A;
+    --color-primary: #1C5D99;
+    --color-primary-content: #FFFFFF;
+    --color-secondary: #FF914D;
+    --color-secondary-content: #FFFFFF;
+    --color-accent: #6C63FF;
+    --color-accent-content: #FFFFFF;
+    --color-neutral: #374151;
+    --color-neutral-content: #F9FAFB;
+    --color-info: #3ABFF8;
+    --color-info-content: #FFFFFF;
+    --color-success: #36D399;
+    --color-success-content: #FFFFFF;
+    --color-warning: #FBBF24;
+    --color-warning-content: #1A1A1A;
+    --color-error: #F87272;
+    --color-error-content: #FFFFFF;
+
+
+
+    /* Colores base - tonos neutros claros */
+    /* --color-base-100: #FFFFFF;
+    --color-base-200: #F8FAFC;
+    --color-base-300: #E2E8F0;
+    --color-base-content: #1E293B;
+    --color-primary: #1C5D99;
+    --color-primary-content: #FFFFFF;
+    --color-secondary: #D97706;
+    --color-accent: #7C3AED;
+    --color-accent-content: #FFFFFF;
+    --color-neutral: #475569;
+    --color-neutral-content: #FFFFFF;
+    --color-info: #0EA5E9;
+    --color-info-content: #FFFFFF;
+    --color-success: #10B981;
+    --color-success-content: #FFFFFF;
+    --color-warning: #F59E0B;
+    --color-warning-content: #1F2937;
+    --color-error: #EF4444;
+    --color-error-content: #FFFFFF; */
+}
+
 /* Import Third-party override css */
 /* @import "flyonui/src/vendor/flatpickr.css"; */
 /* @import "flyonui/src/vendor/notyf.css"; */
